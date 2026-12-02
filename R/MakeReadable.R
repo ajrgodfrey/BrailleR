@@ -16,6 +16,7 @@ FinalMoveTo = paste0(MyVignettesFolder, pkg, "/")
 FinalMoveTo = MyVignettesFolder
 
 OriginalDir = getwd()
+on.exit(setwd(OriginalDir))
 
 MoveTo=pkg
 dir.create(MoveTo)

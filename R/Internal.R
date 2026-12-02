@@ -86,9 +86,10 @@ return(TextOut)
 .GetOldStyleResidualText = function(ModelName){
 TextOut=paste0('
 ```{r SimpleLinModResAnal, fig.cap="Residual analysis"}
-par(mfrow=c(2,2))
+oldpar <- par(mfrow=c(2,2))
 plot(',
               ModelName, ')
+par(oldpar)
 ```  \n\n')
 return(TextOut)
 }
