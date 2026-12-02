@@ -163,7 +163,7 @@ txtStart(tempfile())
 #> use txtStop() to end.
 txtComment('This is todays transcript')
 date()
-#> [1] "Sun Jul  5 01:26:53 2026"
+#> [1] "Wed Dec  2 22:45:42 2026"
 x <- rnorm(25)
 summary(x)
 #>     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
@@ -183,16 +183,16 @@ txtSkip(?hist)
 #> 
 #>   Package               Library
 #>   BrailleR              /home/runner/work/_temp/Library
-#>   graphics              /opt/R/4.6.1/lib/R/library
+#>   graphics              /opt/R/4.6.2/lib/R/library
 #> 
 #> 
 #> Using the first match ...
 hist(x)
 
 Sys.Date()
-#> [1] "2026-07-05"
+#> [1] "2026-12-02"
 Sys.time()
-#> [1] "2026-07-05 01:26:53 UTC"
+#> [1] "2026-12-02 22:45:42 UTC"
 txtStop()
 setwd(oldwd)
 # }
