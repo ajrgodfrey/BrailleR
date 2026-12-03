@@ -5,7 +5,8 @@ linters: linters_with_defaults(
     # skipped, as are R's .onLoad-style hooks. Exported names kept for
     # compatibility are listed here: functions that mask base R (boxplot,
     # grep, gsub, hist, history) and long-standing names (dotplot,
-    # nNonMissing). A capitalised function with a lower-case alias
+    # nNonMissing, and wtf, which differs from WTF). A capitalised function
+    # with a lower-case alias
     # (Notepad, then `notepad <- Notepad`) needs no exception.
     function_name_linter = lintr::make_linter_from_xpath(
       xpath = "//SYMBOL[
@@ -14,7 +15,8 @@ linters: linters_with_defaults(
         and not(contains(substring(., 2), '.'))
         and not(. = '.onLoad' or . = '.onAttach' or . = '.onUnload' or . = '.onDetach')
         and not(. = 'boxplot' or . = 'grep' or . = 'gsub' or . = 'hist'
-                or . = 'history' or . = 'dotplot' or . = 'nNonMissing')
+                or . = 'history' or . = 'dotplot' or . = 'nNonMissing'
+                or . = 'wtf')
         and not(contains('ABCDEFGHIJKLMNOPQRSTUVWXYZ',
                          substring(., 1 + number(starts-with(., '.')), 1)))
       ]",
