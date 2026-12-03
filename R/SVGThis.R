@@ -32,10 +32,13 @@
   }
 
 # method is mostly Jonathan's use of Paul/Simon's work
+#' @export
 SVGThis <- function(x, file = "test.svg", ...) {
   UseMethod("SVGThis")
 }
 
+#' @export SVGThis.default
+#' @exportS3Method SVGThis default
 SVGThis.default <-
   function(x, file = "test.svg", ...) {
     if (is.null(x)) { # must be running interactively
@@ -64,6 +67,8 @@ SVGThis.default <-
     return(invisible(NULL))
   }
 
+#' @export SVGThis.boxplot
+#' @exportS3Method SVGThis boxplot
 SVGThis.boxplot <-
   function(x, file = "test.svg", ...) {
     # really should check that the boxplot wasn't plotted already before...
@@ -76,6 +81,8 @@ SVGThis.boxplot <-
     return(invisible(NULL))
   }
 
+#' @export SVGThis.dotplot
+#' @exportS3Method SVGThis dotplot
 SVGThis.dotplot <-
   function(x, file = "test.svg", ...) {
     # really should check that the dotplot wasn't plotted already before...
@@ -88,6 +95,8 @@ SVGThis.dotplot <-
     return(invisible(NULL))
   }
 
+#' @export SVGThis.eulerr
+#' @exportS3Method SVGThis eulerr
 SVGThis.eulerr <-
   function(x, file = "test.svg", ...) {
     x <- Augment(x)
@@ -112,6 +121,52 @@ SVGThis.eulerr <-
 # if createDevice is TRUE (the default) SVGThis will create its own
 # (non-displaying) graphics device and destroy it when complete
 # if FALSE it will use the currently active device
+#' @title Save commonly used graphs as structured SVG files.
+#'
+#' @description Converts a graph object (as long as it has a class assigned) to an SVG file that can be viewed using a browser. At present, the SVG needs manual editing using the Tiger Transformer software before viewing in the Tiger Player.
+#'
+#' @usage SVGThis(x, file = "test.svg", ...)
+#' \method{SVGThis}{ggplot}(x, file = "test.svg", createDevice = TRUE, ...)
+#'
+#' @param x a graph object for which a method exists
+#' @param file The SVG file to be created.
+#' @param createDevice Whether this function should creates it own none displaying device and print the graph on it. If FALSE will print the graph on the current device.
+#' @param ... Arguments to be passed to the methods.
+#'
+#' @details Most of the work of the function is done `gridSVG::grid.export` function. After this there is a rewrite of the SVG so that it can work better with the XML and create a easy accessible experience of the graph.
+#'
+#' The produced SVG can also be used as just that a SVG. However note that quite possibly some rewriting will of been done. The rewriting does not change how the graph looks.
+#'
+#' To view your graph as a accessible svg you can use the `MakeAccessibleSVG()` function.
+#'
+#' The Cairo SVG device found in the \pkg{gr.devices} package does not create a structured SVG file that includes the semantics of the graphic being displayed. The SVG created by the \pkg{gridSVG} package does meet this need, but only works on graphs drawn using the \pkg{grid} package. Any graph created using functions from the more common \pkg{graphics} package can be converted to the \pkg{grid} package system using the \pkg{gridGraphics} package.
+#'
+#' @return NULL. This function is solely for the purpose of creating SVG files in the current working directory or in a path of the user's choosing.
+#'
+#' @author A. Jonathan R. Godfrey, Paul Murrell and James Thompson
+#'
+#' @references P. Murrell and S. Potter (2014) \dQuote{{The \pkg{gridSVG} package}} The R Journal 6/1, pp. 133-143. http://journal.r-project.org/archive/2014-1/RJournal_2014-1_murrell-potter.pdf
+#'
+#' P. Murrell (2015) \dQuote{The {\pkg{gridGraphics}} package},
+#' The R Journal 7/1 pp. 151-162. http://journal.r-project.org/archive/2015-1/murrell.pdf
+#'
+#' P. Dengler et al. (2011) Scalable vector graphics (SVG) 1.1, second edition. W3C recommendation, W3C. http://www.w3.org/TR/2011/REC-SVG11-20110816/
+#'
+#' @seealso [`MakeAccessibleSVG`]
+#'
+#' @examples
+#' # Save a custom ggplot object to an SVG file
+#' library(ggplot2)
+#' p = ggplot(mtcars, aes(x=wt, y=mpg)) + geom_point()
+#' SVGThis(p)
+#'
+#' # Cleaning up afterwards
+#' unlink("test.svg")
+#'
+#' @name SVGThis
+#' @aliases SVGThis.default SVGThis.boxplot SVGThis.dotplot SVGThis.eulerr SVGThis.histogram SVGThis.scatterplot SVGThis.tsplot MakeTigerReady addInfo
+#' @export SVGThis.ggplot
+#' @exportS3Method SVGThis ggplot
 SVGThis.ggplot <-
   function(x, file = "test.svg", createDevice = TRUE, ...) {
     if (length(x$data$x) > 10000) {
@@ -138,6 +193,8 @@ SVGThis.ggplot <-
 
 
 
+#' @export SVGThis.histogram
+#' @exportS3Method SVGThis histogram
 SVGThis.histogram <-
   function(x, file = "test.svg", ...) {
     # really should check that the histogram wasn't plotted already before...
@@ -194,6 +251,8 @@ SVGThis.histogram <-
   )
 }
 
+#' @export SVGThis.scatterplot
+#' @exportS3Method SVGThis scatterplot
 SVGThis.scatterplot <- function(x, file = "test.svg", ...) {
   x$x <- x$data$x
   x$y <- x$data$y
@@ -207,6 +266,8 @@ SVGThis.scatterplot <- function(x, file = "test.svg", ...) {
   return(invisible(NULL))
 }
 
+#' @export SVGThis.tsplot
+#' @exportS3Method SVGThis tsplot
 SVGThis.tsplot <- function(x, file = "test.svg", ...) {
   suppressWarnings(do.call(plot, x)) # ensure we create a plot on a new graphics device
   gridGraphics::grid.echo() # plot() uses graphics package

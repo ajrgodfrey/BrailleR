@@ -1,3 +1,4 @@
+#' @export
 txtOut =
     function(Filename = NULL) {
       if (is.null(Filename)) {

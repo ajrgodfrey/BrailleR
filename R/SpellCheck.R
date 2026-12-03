@@ -1,4 +1,20 @@
 # do we need this given spelling package now exists??
+#' @title A spell checking interface
+#'
+#' @description An terminal-based interface for dealing with words that appear to be misspelled in the specified files. Files for lists of words to ignore at local and global levels are augmented, or replacement text can be supplied.
+#'
+#' @usage SpellCheck(file)
+#'
+#' @param file A vector of files to be checked
+#'
+#' @details A backup file is created before any changes are made. This file is not overwritten each time the spell checking is done so it may end up becoming out of date. Users can delete the backup file anytime.
+#'
+#' @return NULL. This function is intended to affect only external files.
+#'
+#' @author A. Jonathan R. Godfrey
+#'
+#' @name SpellCheck
+#' @export
 SpellCheck =
     function(file) {
       if (interactive()) {

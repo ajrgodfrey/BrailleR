@@ -14,6 +14,30 @@
 
 # @export Premier100
 
+#' @title Prepare BrailleR settings for specific Braille embossers
+#'
+#' @description Convenience functions for setting package options based on experimentation using specific embossers.
+#'
+#' @usage Premier100()
+#'
+#' @details These functions are only relevant for owners of the specified embossers. Ownership of these models means the user has access to fonts that are licenced to the user.
+#'
+#' The Premier 100 embosser uses standard 11 by 11.5 inch fanfold Braille paper. Printing in landscape or portrait is possible.
+#'
+#' @return Nothing. The functions are only used to set package options.
+#'
+#' @author A. Jonathan R. Godfrey.
+#'
+#' @seealso [`ChooseEmbosser`]
+#'
+#' @examples
+#' \donttest{
+#' #Premier100() # Specify use of the Premier 100 embosser.
+#' #ChooseEmbosser() # reset to default: using no embosser.
+#' }
+#'
+#' @name Embossers
+#' @export
 Premier100 =
     function() {
       ChooseEmbosser("Premier100")

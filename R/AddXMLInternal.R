@@ -143,6 +143,7 @@
 #' You should use the .data$ prefix when references the value in the data frame. This helps prevent a note in the cmd check
 #'
 #' @return A list of length <= 5 that has each element as summary of the section of data.
+#' @noRd
 .AddXMLSummariseGGPlotLayer <- function(data, FUN = function(x) {
                                           x
                                         }, overlap = FALSE) {
@@ -175,6 +176,7 @@
 #' However due to how this is called in the AddXML it isnt used.
 #'
 #' @return The annotation that covers this graph layer
+#' @noRd
 .AddXMLAddGGPlotLayer <- function(root, layerRoot, graphObjectStruct, geomID, panel = 1, summarisedSections = 5, ...) {
   UseMethod(".AddXMLAddGGPlotLayer", graphObjectStruct)
 }
@@ -617,6 +619,7 @@
 #'
 #' @return Wil return invisibly the annotation object as there are cases where it is
 #' just the side effects you are after.
+#' @noRd
 .AddXMLGGplotGeomItem <- function(root, graphObject, position = 1, id = NULL, speech, speech2 = speech, ...) {
   UseMethod(".AddXMLGGplotGeomItem", graphObject)
 }

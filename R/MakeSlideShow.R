@@ -143,6 +143,7 @@ MakeSlideShow =
       return(invisible(NULL))
     }
 
+#' @export MakeAllInOneSlide MakeSlidy MakeSlideShow
 MakeAllInOneSlide = MakeSlidy = MakeSlideShow =
     function(...){
 .DeprecatedFunction() 

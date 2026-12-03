@@ -18,16 +18,82 @@
 
 ###VI methods
 
+#' @title Extract information from a graphical object
+#'
+#' @description A method that extracts the most relevant information from a graphical object (or implied set of graphical objects) and display the interpreted results in text or HTML form.
+#'
+#' The method includes representations of summary methods that are more suitable for blind users. For example, the method for a data.frame uses a single line for each variable instead of the normal column layout used by the `summary` method.
+#'
+#' @usage VI(x, Describe=FALSE, ...)
+#'
+#' \method{VI}{histogram}(x, Describe=FALSE, ...)
+#'
+#' \method{VI}{aov}(x, Describe=FALSE, ...)
+#'
+#' \method{VI}{htest}(x, Describe=FALSE, digits = getOption("digits"),  ...)
+#'
+#' \method{VI}{lm}(x, Describe=FALSE, ...)
+#'
+#' \method{VI}{ggplot}(x, Describe=FALSE, threshold=10,
+#'    template=system.file("whisker/VIdefault.txt", package="BrailleR"),
+#'    ...)
+#'
+#' @param x any \R object
+#' @param Describe Should the `Describe()` function be called at the same time
+#' @param digits number of decimal places to show
+#' @param threshold Only for ggplot. Maximum number of data items that should be individually listed in the output.
+#' @param template Only for ggplot. Template file, in mustache format, to be used in creating the text
+#' @param ... other arguments, currently ignored
+#'
+#' @details VI() is intended to extract the specific details for the particular graph or output.
+#'
+#' It will provide the information as a printout to the console/terminal window.
+#'
+#' @return Nothing is returned when working with most of the functions functionality.
+#'
+#' The `VI.lm()` method is the first to move away from this idea and use a process that builds on the `UniDesc()` function. In this case, the method creates an R markdown file and compiles it into HTML. The HTML document is opened if the R session is interactive.
+#'
+#' `VI.ggplot` returns a structure containing a hierarchical representation of the graph as well as the text description as a character vector.  When run interactively, the text
+#' description is printed.
+#'
+#' @note The `VI.lm` method fails if you use  the one line `VI(lm(...))` even if the model is named using `VI(Model1 <- lm(...))`. It does work if two explicit commands are used. For example `Model1 = lm(...)` followed by `VI(Model1)`.
+#'
+#' The ggplot2 package contains many layers and not all of them have a VI output yet. However most of the commonly used ones do. Regardless the VI output should be considered experimental with some results being potentially misleading.
+#'
+#' @author A. Jonathan R. Godfrey, Debra Warren, Sophie Banks, Tony Hirst, Timothy P. Bilton and James A. Thompson
+#'
+#' @examples
+#' # Base R
+#' RandomX=rnorm(500)
+#' PlottedFig=hist(RandomX)
+#' VI(PlottedFig)
+#'
+#' # ggplot
+#' if(require(ggplot2)){
+#' ggplot(economics_long, aes(date, value01, colour = variable)) +
+#'   geom_line() +
+#'   ggtitle('dummy title')
+#' }
+#'
+#' @name VI
+#' @aliases VI.ggplot print.VIgraph print.VI VI.default VI.aov VI.boxplot VI.data.frame VI.dotplot VI.histogram VI.hist VI.htest VI.list VI.lm VI.matrix VI.qcc VI.summary.lm VI.tsplot VI.TukeyHSD
+NULL
+
+#' @export
 VI = function(x, Describe=FALSE, ...) {
        UseMethod("VI")
      }
 
+#' @export print.VI
+#' @exportS3Method print VI
 print.VI = function(x, ...){
 cat(x, sep="\n")
 return(invisible(x))
 }
 
 
+#' @export VI.default
+#' @exportS3Method VI default
 VI.default =
     function(x, Describe=FALSE, ...) {
       .NoVIMethod()
@@ -36,6 +102,8 @@ VI.default =
 
 
 
+#' @export VI.boxplot
+#' @exportS3Method VI boxplot
 VI.boxplot =
     function(x, Describe=FALSE, ...) {
 x=Augment(x)
@@ -76,6 +144,8 @@ x=Augment(x)
       cat('\n')
     }
 
+#' @export VI.data.frame
+#' @exportS3Method VI data.frame
 VI.data.frame =
     function(x, Describe=FALSE, ...) {
       ThisDF = x
@@ -91,6 +161,8 @@ VI.data.frame =
       cat("\n")
     }
 
+#' @export VI.dotplot
+#' @exportS3Method VI dotplot
 VI.dotplot =
     function(x, Describe=FALSE, ...) {
       MinVal = min(unlist(x$vals))
@@ -124,6 +196,8 @@ VI.dotplot =
     }
 
 
+#' @export VI.histogram
+#' @exportS3Method VI histogram
 VI.histogram =
     function(x, Describe=FALSE, ...) {
       cat(paste0('This is a histogram, with the title: ',
@@ -150,6 +224,8 @@ VI.histogram =
     }
 
 
+#' @export VI.htest
+#' @exportS3Method VI htest
 VI.htest = function (x, Describe=FALSE, digits = getOption("digits"),  ...) 
 {
     cat("\n")
@@ -180,6 +256,8 @@ cat("\n\n")
 
 
 
+#' @export VI.list
+#' @exportS3Method VI list
 VI.list =
     function(x, Describe=FALSE, ...) {
       cat("No VI method has yet been written for this type of object so it has been printed for you in its entirety.\n")
@@ -187,6 +265,8 @@ VI.list =
     }
 
 
+#' @export VI.lm
+#' @exportS3Method VI lm
 VI.lm =
     function(x, Describe=FALSE, ...) {
       ModelName <- match.call(expand.dots = FALSE)$x
@@ -275,12 +355,16 @@ kable(InflObs)
       return(invisible(TRUE))
     }
 
+#' @export VI.matrix
+#' @exportS3Method VI matrix
 VI.matrix = function(x, Describe=FALSE, ...) {
               VI(as.data.frame.matrix(x), Describe=Describe, ...)
             }
 
 
 
+#' @export VI.qcc
+#' @exportS3Method VI qcc
 VI.qcc = function (x, ...) 
 {
 TypeText = paste("This control chart is a", x$type, "chart.")
@@ -303,7 +387,29 @@ return(Out)
 }
 
 
+#' @export VI.tsplot
+#' @exportS3Method VI tsplot
 VI.tsplot =
     function(x, Describe=FALSE, ...) {
       x
     }
+
+#' @title Unfinished Methods to help vision impaired useRs
+#'
+#' @description A set of methods that will (once coded) extract the most relevant information from a graphical object (or implied set of graphical objects) and display the interpreted results in text form.
+#'
+#' The method includes representations of summary methods that are more suitable for blind useRs. For example, the method for a data.frame uses a single line for each variable instead of the normal column layout used by the `summary` method.
+#'
+#' @details This is the help page for the VI() functions that are not fully functional or below par in some way.
+#'
+#' @return This will vary according to the needs of vision impaired useRs and the specific objects that need to be interpreted.
+#'
+#' In general, the output is a series of text strings printed in the console/terminal window in addition to the embedded command's normal functionality.
+#'
+#' These functions do not create objects as do many \R commands. Manipulations on the objects created by regular \R expressions will need those regular expressions issued in addition to those of the VI family of functions.
+#'
+#' @author Jonathan Godfrey
+#'
+#' @name unfinished
+#' @aliases NULL VI.barplot VI.density VI.aovlist VI.Date VI.factor VI.glm VI.manova VI.mlm VI.stepfun VI.table
+NULL

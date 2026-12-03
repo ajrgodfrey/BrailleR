@@ -1,4 +1,6 @@
 
+#' @export VI.hist
+#' @exportS3Method VI hist
 VI.hist =
     function(...) {
       args = list(...)

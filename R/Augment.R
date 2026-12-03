@@ -1,20 +1,48 @@
 
 
+#' @title add additional detail to the stored object for a graph
+#'
+#' @description Creates the necessary details that feed into the text descriptions in the VI() function and into the descriptions used in the accessible online versions of the graphs.
+#'
+#' @usage Augment(x)
+#'
+#' @param x a graph object for which a method exists, or the current graphics device if set to NULL.
+#'
+#' @details Ought to be treated as an internal function and not used interactively.
+#'
+#' @return The input object is returned with additions to the object. This does not break the S3 class.
+#'
+#' @author A. Jonathan R. Godfrey and Volker Sorge
+#'
+#' @examples
+#' x=rnorm(1000)
+#' MyHist=Augment(hist(x))
+#' MyHist
+#'
+#' @name AugmentMethod
+#' @aliases NULL Augment Augment.default Augment.Augmented Augment.boxplot Augment.dotplot Augment.eulerr Augment.gg Augment.ggplot Augment.histogram Augment.scatterplot Augment.tsplot .Augment .AugmentGrid
+#' @export
 Augment = function(x) {
             UseMethod("Augment")
           }
 
+#' @export Augment.default
+#' @exportS3Method Augment default
 Augment.default =
     function(x) {
 .NothingDoneGraph()
     return(invisible(x))
 }
 
+#' @export Augment.Augmented
+#' @exportS3Method Augment Augmented
 Augment.Augmented =
     function(x) {
 return(invisible(x))
 }
 
+#' @export Augment.boxplot
+#' @exportS3Method Augment boxplot
 Augment.boxplot = function(x) {
       x=.AugmentBase(x)
       x$NBox = length(x$n)
@@ -33,6 +61,8 @@ Augment.boxplot = function(x) {
       return(invisible(x))
 }
 
+#' @export Augment.dotplot
+#' @exportS3Method Augment dotplot
 Augment.dotplot = function(x) {
       x=.AugmentBase(x)
       x$NPlot = length(x$vals)
@@ -44,6 +74,8 @@ Augment.dotplot = function(x) {
 return(invisible(x))
 }
 
+#' @export Augment.eulerr
+#' @exportS3Method Augment eulerr
 Augment.eulerr = 
     function(x) {
       X <- x[["coefficients"]][, 1L]
@@ -55,6 +87,9 @@ x$TextPositions=list(x=X, y=Y)
     }
 
 
+#' @export Augment.gg Augment.ggplot
+#' @rawNamespace S3method(Augment, ggplot)
+#' @rawNamespace S3method(Augment, gg)
 Augment.gg = Augment.ggplot = function(x) {
       x$ExtraArgs$main <- .ifelse(is.null(x$labels$title), "", x$labels$title)
       x$ExtraArgs$sub <- .ifelse(is.null(x$labels$subtitle), "", x$labels$subtitle)
@@ -65,6 +100,8 @@ Augment.gg = Augment.ggplot = function(x) {
 }
 
 
+#' @export Augment.histogram
+#' @exportS3Method Augment histogram
 Augment.histogram = function(x) {
     x$ExtraArgs$main <- if (is.null(x$ExtraArgs$main)) {paste("Histogram of", x$xname)} else {x$ExtraArgs$main}
     x$ExtraArgs$xlab <- if (is.null(x$ExtraArgs$xlab)) {x$xname} else {x$ExtraArgs$xlab}
@@ -74,6 +111,8 @@ Augment.histogram = function(x) {
 return(invisible(x))
 }
 
+#' @export Augment.scatterplot
+#' @exportS3Method Augment scatterplot
 Augment.scatterplot = 
     function(x) {
       x=.AugmentBase(x)
@@ -103,6 +142,8 @@ NBreaks= 6 #specified as something from 6 to 10 depending on how many obs there 
     }
 
 
+#' @export Augment.tsplot
+#' @exportS3Method Augment tsplot
 Augment.tsplot = 
   function(x) {
     x$ExtraArgs$xlab <- if (is.null(x$ExtraArgs$xlab)) {"Time"} else {x$ExtraArgs$xlab}

@@ -1,3 +1,4 @@
+#' @export
 FindReplace =
     function(file, find, replace) {
       if (file.exists(file)) {

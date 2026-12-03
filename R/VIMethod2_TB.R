@@ -1,4 +1,6 @@
 
+#' @export VI.aov
+#' @exportS3Method VI aov
 VI.aov <- function(x, Describe=FALSE, ...)  # Last Edited: 18/02/15
     {
   GroupL <- interaction(x$model[, -1], sep = ":")
@@ -15,6 +17,8 @@ VI.aov <- function(x, Describe=FALSE, ...)  # Last Edited: 18/02/15
   return(invisible(NULL))
 }
 
+#' @export VI.summary.lm
+#' @exportS3Method VI summary.lm
 VI.summary.lm <- function(x, Describe=FALSE, ...) {
   CoeTable <- x$coe  # Gives us the table
 
@@ -72,6 +76,8 @@ VI.summary.lm <- function(x, Describe=FALSE, ...) {
 
 
 
+#' @export VI.TukeyHSD
+#' @exportS3Method VI TukeyHSD
 VI.TukeyHSD <- function(x, Describe=FALSE, ...)  # Last Edited: 25/02/15
     {
   CI <- attr(x, 'conf.level')
