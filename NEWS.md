@@ -1,4 +1,9 @@
 # BrailleR 1.2.2
+Changes at Melbourne Hackathon
+- re-factored help pages to use Roxygen style (Michael)
+- fixed commented out code in examples (Rachel)
+- Sorted file writing in examples (Maliny)
+- added RHub and removed old style package checking (Di + Jonathan)
  making changes on CRAN submission rejection.
 - added don't test" flag to five examples- removed don't run from examples
 - ensured use of a temporary directory and/or file where possible. N.B. Some commands are designed with the express purpose of writing to the user's working directory.
