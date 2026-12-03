@@ -1,6 +1,7 @@
 ^.*\.Rproj$
 ^CONDUCT\.md$
 ^\.Rproj\.user$
+^\.git-blame-ignore-revs$
 ^\.github$
 ^\.lintr$
 ^\.pre-commit-config\.yaml$
