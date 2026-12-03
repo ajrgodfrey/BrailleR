@@ -51,6 +51,7 @@ library(ggplot2)
 
 # Make a few svg webpages
 tsplot = TimeSeriesPlot(airquality, x=airquality$Temp)
+#> Warning: TSPlot() is deprecated and will be removed in a future release. Please use ggplot() instead.
 MakeAccessibleSVG(tsplot, file = "tsplot")
 #> This is an untitled chart with no subtitle or caption.
 #> It has x-axis 'Time' with labels 0, 50, 100 and 150.

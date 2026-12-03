@@ -70,34 +70,3 @@ Perspective: R is the Best, but we can make it better’, The R Journal
 ## Author
 
 A. Jonathan R. Godfrey
-
-## Examples
-
-``` r
-# \donttest{
-attach(airquality)
-op = par(mfcol=c(3,2))
-plot(x=Wind, y=Ozone, pch=4)
-test1 = ScatterPlot(x=Wind, y=Ozone, pch=4, base=TRUE)
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-test1 #does the plot method work?
-plot(x=Wind,y= Ozone)
-abline(coef(lm(Ozone~Wind)), col=4)
-test2 = FittedLinePlot(x=Wind, y=Ozone, line.col=4, base=TRUE)
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-test2 #does the plot method work?
-
-par(op)
-detach(airquality)
-# }
-```

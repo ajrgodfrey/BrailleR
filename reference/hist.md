@@ -66,18 +66,18 @@ MyHist=graphics::hist(x, xlab="random normal values", main="Example histogram (g
 
 MyHist
 #> $breaks
-#>  [1] -3.5 -3.0 -2.5 -2.0 -1.5 -1.0 -0.5  0.0  0.5  1.0  1.5  2.0  2.5  3.0  3.5
+#>  [1] -3.0 -2.5 -2.0 -1.5 -1.0 -0.5  0.0  0.5  1.0  1.5  2.0  2.5  3.0  3.5  4.0
 #> 
 #> $counts
-#>  [1]   2   7  14  45  93 137 167 196 163 112  38  17   8   1
+#>  [1]   4  25  31  95 140 212 205 155  67  39  22   3   1   1
 #> 
 #> $density
-#>  [1] 0.004 0.014 0.028 0.090 0.186 0.274 0.334 0.392 0.326 0.224 0.076 0.034
-#> [13] 0.016 0.002
+#>  [1] 0.008 0.050 0.062 0.190 0.280 0.424 0.410 0.310 0.134 0.078 0.044 0.006
+#> [13] 0.002 0.002
 #> 
 #> $mids
-#>  [1] -3.25 -2.75 -2.25 -1.75 -1.25 -0.75 -0.25  0.25  0.75  1.25  1.75  2.25
-#> [13]  2.75  3.25
+#>  [1] -2.75 -2.25 -1.75 -1.25 -0.75 -0.25  0.25  0.75  1.25  1.75  2.25  2.75
+#> [13]  3.25  3.75
 #> 
 #> $xname
 #> [1] "x"
@@ -93,18 +93,18 @@ MyHist=hist(x, xlab="random normal values", main="Example histogram (BrailleR pa
 
 MyHist
 #> $breaks
-#>  [1] -3.5 -3.0 -2.5 -2.0 -1.5 -1.0 -0.5  0.0  0.5  1.0  1.5  2.0  2.5  3.0  3.5
+#>  [1] -3.0 -2.5 -2.0 -1.5 -1.0 -0.5  0.0  0.5  1.0  1.5  2.0  2.5  3.0  3.5  4.0
 #> 
 #> $counts
-#>  [1]   2   7  14  45  93 137 167 196 163 112  38  17   8   1
+#>  [1]   4  25  31  95 140 212 205 155  67  39  22   3   1   1
 #> 
 #> $density
-#>  [1] 0.004 0.014 0.028 0.090 0.186 0.274 0.334 0.392 0.326 0.224 0.076 0.034
-#> [13] 0.016 0.002
+#>  [1] 0.008 0.050 0.062 0.190 0.280 0.424 0.410 0.310 0.134 0.078 0.044 0.006
+#> [13] 0.002 0.002
 #> 
 #> $mids
-#>  [1] -3.25 -2.75 -2.25 -1.75 -1.25 -0.75 -0.25  0.25  0.75  1.25  1.75  2.25
-#> [13]  2.75  3.25
+#>  [1] -2.75 -2.25 -1.75 -1.25 -0.75 -0.25  0.25  0.75  1.25  1.75  2.25  2.75
+#> [13]  3.25  3.75
 #> 
 #> $xname
 #> [1] "x"
@@ -137,14 +137,14 @@ MyHist
 #> 
 #> $par
 #> $par$xaxp
-#> [1] -3  3  6
+#> [1] -3  4  7
 #> 
 #> $par$yaxp
 #> [1]   0 200   4
 #> 
 #> 
 #> $xTicks
-#> [1] -3 -2 -1  0  1  2  3
+#> [1] -3 -2 -1  0  1  2  3  4
 #> 
 #> $yTicks
 #> [1]   0  50 100 150 200
@@ -156,23 +156,23 @@ MyHist
 VI(MyHist)
 #> This is a histogram, with the title: with the title: Example histogram (BrailleR package)
 #> "x" is marked on the x-axis.
-#> Tick marks for the x-axis are at: -3, -2, -1, 0, 1, 2, and 3 
+#> Tick marks for the x-axis are at: -3, -2, -1, 0, 1, 2, 3, and 4 
 #> There are a total of 1000 elements for this variable.
 #> Tick marks for the y-axis are at: 0, 50, 100, 150, and 200 
-#> It has 14 bins with equal widths, starting at -3.5 and ending at 3.5 .
+#> It has 14 bins with equal widths, starting at -3 and ending at 4 .
 #> The mids and counts for the bins are:
-#> mid = -3.25  count = 2 
-#> mid = -2.75  count = 7 
-#> mid = -2.25  count = 14 
-#> mid = -1.75  count = 45 
-#> mid = -1.25  count = 93 
-#> mid = -0.75  count = 137 
-#> mid = -0.25  count = 167 
-#> mid = 0.25  count = 196 
-#> mid = 0.75  count = 163 
-#> mid = 1.25  count = 112 
-#> mid = 1.75  count = 38 
-#> mid = 2.25  count = 17 
-#> mid = 2.75  count = 8 
-#> mid = 3.25  count = 1
+#> mid = -2.75  count = 4 
+#> mid = -2.25  count = 25 
+#> mid = -1.75  count = 31 
+#> mid = -1.25  count = 95 
+#> mid = -0.75  count = 140 
+#> mid = -0.25  count = 212 
+#> mid = 0.25  count = 205 
+#> mid = 0.75  count = 155 
+#> mid = 1.25  count = 67 
+#> mid = 1.75  count = 39 
+#> mid = 2.25  count = 22 
+#> mid = 2.75  count = 3 
+#> mid = 3.25  count = 1 
+#> mid = 3.75  count = 1
 ```

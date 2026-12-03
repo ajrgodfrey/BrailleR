@@ -1,7 +1,8 @@
 # extract or alter graph parameters
 
-Either grabs the specified label or sets it to a newly specified value.
-In this case the graph is re-drawn and the graph object is updated.
+This has been deprecated. Either grabs the specified label or sets it to
+a newly specified value. In this case the graph is re-drawn and the
+graph object is updated.
 
 ## Usage
 
@@ -44,24 +45,3 @@ the current label.
 ## Author
 
 A. Jonathan R. Godfrey
-
-## Examples
-
-``` r
-# \donttest{
-attach(airquality)
-op = par(mfcol=c(3,2))
-#test1 = TimeSeriesPlot(x=Wind, col=4, base=TRUE)
-#XLab(test1, "Day")
-# check the change is permanent by doing another change
-#test1 |> Main("titles are important") # nice that the pipe works!
-
-#test2 = TimeSeriesPlot(x=Ozone, base=TRUE)
-# using the update method
-#update(test2, main="important title", sub="subtitles aren't always present", ylab="Ozone (ppb)")
-# finally, change the graph to use different plotting characters/line types
-#update(test2) # to fix
-par(op)
-detach(airquality)
-# }
-```

@@ -1,9 +1,9 @@
 # Create a standard time series plot with a few extra elements added to the output object
 
-This function is a wrapper to the standard `plott()` function in the
-graphics package. It is tailored to generating a time series plot, and
-adds detail to the stored object so that a better text description can
-be formulated using the
+This function has been deprecated. This function is a wrapper to the
+standard `plott()` function in the graphics package. It is tailored to
+generating a time series plot, and adds detail to the stored object so
+that a better text description can be formulated using the
 [`VI()`](http://ajrgodfrey.github.io/BrailleR/reference/VI.md) method in
 the BrailleR package. The function will become redundant once all other
 BrailleR functionality is working well with ggplot style graphics.
@@ -74,31 +74,6 @@ A. Jonathan R. Godfrey and James A. Thompson
 ## Examples
 
 ``` r
-# \donttest{
-# with base
-attach(airquality)
-op = par(mfcol=c(3,2))
-plot(as.ts(Wind), ylab="Wind", col=4)
-test1 = TimeSeriesPlot(x=Wind, col=4, base=TRUE)
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-test1 #does the plot method work?
-plot(as.ts(Ozone), ylab="Ozone")
-test2 = TimeSeriesPlot(x=Ozone, base=TRUE)
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-#> Warning: "base" is not a graphical parameter
-test2 # does the plot method work?
-
-par(op)
-detach(airquality)
-
-# with ggplot
 if(require(ggplot2)){
    basic = TimeSeriesPlot(airquality, x=airquality$Temp)
    basic
@@ -110,6 +85,9 @@ if(require(ggplot2)){
    withLabs = TimeSeriesPlot(sunspots, ylab="Number of spots", xlab="Year")
    withLabs
 }
+#> Warning: TSPlot() is deprecated and will be removed in a future release. Please use ggplot() instead.
+#> Warning: TSPlot() is deprecated and will be removed in a future release. Please use ggplot() instead.
+#> Warning: TSPlot() is deprecated and will be removed in a future release. Please use ggplot() instead.
 #> Don't know how to automatically pick scale for object of type <ts>. Defaulting
 #> to continuous.
 
@@ -118,5 +96,4 @@ if(require(ggplot2)){
 #> It has y-axis 'Number of spots' with labels 0, 50, 100, 150, 200 and 250.
 #> The chart is a set of 1 line.
 #> Line 1 connects 2820 points.
-# }
 ```

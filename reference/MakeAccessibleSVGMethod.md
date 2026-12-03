@@ -84,11 +84,11 @@ A. Jonathan R. Godfrey, Volker Sorge and James A. Thompson
 ## Examples
 
 ``` r
-# \donttest{
 data(airquality)
 #ggplot2
 library(ggplot2)
 tsplot = TimeSeriesPlot(airquality, x=airquality$Temp)
+#> Warning: TSPlot() is deprecated and will be removed in a future release. Please use ggplot() instead.
 MakeAccessibleSVG(tsplot)
 #> This is an untitled chart with no subtitle or caption.
 #> It has x-axis 'Time' with labels 0, 50, 100 and 150.
@@ -132,5 +132,4 @@ MakeAccessibleSVG(histogram)
 unlink("barChart-SVG.html")
 unlink("histogram-SVG.html")
 unlink("tsplot-SVG.html")
-# }
 ```
