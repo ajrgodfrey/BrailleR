@@ -127,7 +127,7 @@ TwoFactors <-
       Folder <- DataName
     }
 
-    if (Folder != "" & !file.exists(Folder)) {
+    if (Folder != "" && !file.exists(Folder)) {
       dir.create(Folder)
     }
 

@@ -173,7 +173,7 @@
   if (length(values) <= 0) {
     return(invisible(annotations))
   }
-  for (i in 1:length(values)) {
+  for (i in seq_along(values)) {
     valueId <- ifelse(
       is.null(fullTickLabelId),
       .AddXMLmakeId(id, "axis", "labels", paste("1.1", i, sep = ".")),
@@ -218,7 +218,7 @@
     type = "Center"
   )
   annotations <- list()
-  for (i in 1:length(hist$mids)) {
+  for (i in seq_along(hist$mids)) {
     annotations[[i]] <- .AddXMLGGplotGeomItem.bar(
       root,
       position = i,
@@ -348,7 +348,7 @@
 
     id <- NULL # silence the static analysis warning below
     # Get the order of points
-    orderOfIDs <- data.frame(x = data$x, id = 1:length(data$x)) |>
+    orderOfIDs <- data.frame(x = data$x, id = seq_along(data$x)) |>
       dplyr::arrange(.data$x) |>
       select(id) |>
       unlist()
@@ -1560,7 +1560,7 @@
 
 .AddXMLFormatNumber <- function(x) {
   if (
-    !is.nan(x) &
+    !is.nan(x) &&
       ifelse(
         abs(x) < 1,
         nchar(as.character((abs(x)))) - 2,

@@ -106,10 +106,10 @@
 .findBarOrientation <- function(x, xbuild, layeri) {
   layer <- xbuild$data[[layeri]]
   #Vertical bars
-  if (sum(layer$flipped_aes == T) == 0) {
+  if (sum(layer$flipped_aes == TRUE) == 0) {
     return("vertical")
     #Horizontal bars
-  } else if (sum(layer$flipped_aes == T) == length(layer$count)) {
+  } else if (sum(layer$flipped_aes == TRUE) == length(layer$count)) {
     return("horizontal")
   } else {
     return("(error with orientation)")
@@ -128,7 +128,7 @@
     max <- data$ymax
   }
   widths <- vector()
-  for (i in 1:length(min)) {
+  for (i in seq_along(min)) {
     widths[length(widths) + 1] <- paste(
       toString(min[i]),
       " to ",
@@ -150,7 +150,11 @@
 
 .getGGScale <- function(x, xbuild, aes) {
   scalelist <- xbuild$plot$scales$scales
-  scale <- which(sapply(scalelist, function(x) aes %in% x$aesthetics))
+  scale <- which(vapply(
+    scalelist,
+    function(x) aes %in% x$aesthetics,
+    logical(1)
+  ))
   if (any(scale)) {
     return(scalelist[[scale]])
   } else {
@@ -160,7 +164,11 @@
 
 .getGGTransInverse <- function(x, xbuild, var) {
   scalelist <- x$scales$scales
-  scale <- which(sapply(scalelist, function(x) var %in% x$aesthetics))
+  scale <- which(vapply(
+    scalelist,
+    function(x) var %in% x$aesthetics,
+    logical(1)
+  ))
   if (is.null(scale) || is.null(scale$trans)) {
     return(NULL)
   } else {
@@ -183,7 +191,7 @@
   } else {
     scales <- list(xbuild$layout$panel_scales_x, xbuild$layout$panel_scales_y)
   }
-  findscale <- which(sapply(scales, .findScale, var, panel))
+  findscale <- which(vapply(scales, .findScale, logical(1), var, panel))
   if (length(findscale) == 1) {
     panelIndex <- min(panel, length(scales[[findscale]]))
     return(scales[[findscale]][[panelIndex]])
@@ -258,9 +266,13 @@
   data <- xbuild$data[[layer]]
   names <- names(data)
   data <- data[names[names %in% aeslist]]
-  data <- data[sapply(data, function(col) {
-    length(unique(col)) > 1
-  })]
+  data <- data[vapply(
+    data,
+    function(col) {
+      length(unique(col)) > 1
+    },
+    logical(1)
+  )]
   return(names(data))
 }
 
@@ -286,7 +298,7 @@
 # Will return null if there is no mapping (e.g. for y with stat_bin)
 .getGGMapping <- function(x, xbuild, layer, aes) {
   m <- xbuild$plot$layers[[layer]]$mapping
-  if (!is.null(m) & !is.null(m[[aes]])) {
+  if (!is.null(m) && !is.null(m[[aes]])) {
     return(m[[aes]])
   }
   m <- xbuild$plot$layers[[layer]]$aes_params[[aes]]

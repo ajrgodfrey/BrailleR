@@ -30,7 +30,7 @@ DataViewer <-
     # only for interactive sessions
     if (interactive()) {
       # check here that x is one of data.frame, matrix, or a vector.
-      if (!is.data.frame(x) & !is.matrix(x) & !is.vector(x)) {
+      if (!is.data.frame(x) && !is.matrix(x) && !is.vector(x)) {
         .NotViewable()
       }
       if (is.null(Filename)) {

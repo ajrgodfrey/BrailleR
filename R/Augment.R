@@ -192,7 +192,7 @@ Augment.tsplot <-
 .TsSplitDiscont <- function(series) {
   POI <- list(Mean = vector(), Median = vector(), SD = vector(), N = vector())
   current <- vector()
-  for (i in 1:length(series)) {
+  for (i in seq_along(series)) {
     if (!is.na(series[i])) {
       current <- append(current, series[i])
       next
@@ -208,9 +208,9 @@ Augment.tsplot <-
 }
 
 .TsSumSegment <- function(poi, segment, position = length(poi$N) + 1) {
-  poi$Mean[position] <- mean(segment, na.rm = T)
-  poi$Median[position] <- median(segment, na.rm = T)
-  poi$SD[position] <- sd(segment, na.rm = T)
+  poi$Mean[position] <- mean(segment, na.rm = TRUE)
+  poi$Median[position] <- median(segment, na.rm = TRUE)
+  poi$SD[position] <- sd(segment, na.rm = TRUE)
   poi$N[position] <- sum(!is.na(segment))
   return(invisible(poi))
 }

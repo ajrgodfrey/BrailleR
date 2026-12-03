@@ -111,7 +111,7 @@ TimeSeriesPlot <- function(.data, x, time = NULL, base = FALSE, ...) {
     }
 
     if (is.null(time)) {
-      time <- 1:length(x)
+      time <- seq_along(x)
     }
 
     Out <- ggplot(.data, aes(y = x, x = time)) +

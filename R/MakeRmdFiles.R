@@ -5,7 +5,7 @@ History2Rmd <-
       TempFile <- tempfile(fileext = "R")
       savehistory(TempFile)
       Lines <- readLines(TempFile)
-      LineNo <- 1:length(Lines)
+      LineNo <- seq_along(Lines)
       cat(
         paste0(
           '---\ntitle: "History from R session on ',

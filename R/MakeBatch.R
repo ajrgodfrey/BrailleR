@@ -130,7 +130,7 @@ mean(MySample)  \n",
           }
 
           FullFile <- unlist(strsplit(file, split = ".", fixed = TRUE))
-          if (endsWith(file, ".R") | endsWith(file, ".r")) {
+          if (endsWith(file, ".R") || endsWith(file, ".r")) {
             # write a batch file for processing the R script
             cat(
               paste0(
@@ -143,7 +143,7 @@ mean(MySample)  \n",
             )
             .NewFile(file = paste0(FullFile[1], ".bat"))
           }
-          if (endsWith(file, ".Qmd") | endsWith(file, ".qmd")) {
+          if (endsWith(file, ".Qmd") || endsWith(file, ".qmd")) {
             # write batch files for rendering and previewing the quarto file
             cat(
               paste0('quarto preview "', file, '"'),
@@ -156,7 +156,7 @@ mean(MySample)  \n",
             )
             .NewFile(file = paste0(FullFile[1], "Render.bat"))
           }
-          if (endsWith(file, ".Rmd") | endsWith(file, ".rmd")) {
+          if (endsWith(file, ".Rmd") || endsWith(file, ".rmd")) {
             # write a batch file for processing the R markdown file
             cat(
               paste0(

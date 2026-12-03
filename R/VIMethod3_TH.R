@@ -12,7 +12,7 @@
   templates <- as.list(gsub("\n", "", temp[, 2]))
   names(templates) <- temp[, 1]
   result <- list()
-  for (i in 1:length(x)) {
+  for (i in seq_along(x)) {
     if (is.null(x[[i]])) {
       result[[i]] <- character(0)
     } else {
@@ -75,7 +75,7 @@
     x$yaxis$ytickitems <- .listifyVars(list(label = x$yaxis$yticklabels))
   }
 
-  for (legendi in 1:length(x$legends)) {
+  for (legendi in seq_along(x$legends)) {
     if (!is.null(x$legends[[legendi]]$scalelevels)) {
       x$legends[[legendi]]$scalelevelitems <-
         .listifyVars(list(
@@ -110,7 +110,7 @@
         } else {
           if (layer$type == "line") {
             # Lines are special, items are within groups
-            for (i in 1:length(layer$lines)) {
+            for (i in seq_along(layer$lines)) {
               layer$lines[[i]]$linenum <- i
               npoints <- nrow(layer$lines[[i]]$scaledata)
               layer$lines[[i]]$npoints <- npoints
@@ -628,7 +628,7 @@ VI.ggplot <- function(
       layer <- .addAesVars(x, xbuild, cleandata, layeri, layer, panel)
 
       # BAR
-    } else if (layerClass == "GeomBar" | layerClass == "GeomCol") {
+    } else if (layerClass == "GeomBar" || layerClass == "GeomCol") {
       layer$type <- "bar"
       # Discard bars that go outside the bounds of the plot,
       # as they won't be displayed
@@ -691,9 +691,9 @@ VI.ggplot <- function(
             widthmin = cleandata$ymax
           )
         }
-        layer$varyingWidths <- T
+        layer$varyingWidths <- TRUE
       } else {
-        layer$varyingWidths <- F
+        layer$varyingWidths <- FALSE
       }
       # Also report on any aesthetic variables that vary across the layer
       layer <- .addAesVars(x, xbuild, cleandata, layeri, layer, panel)
@@ -785,7 +785,7 @@ VI.ggplot <- function(
       }
       layer$scaledata <- map$value
 
-      nOutliers <- sapply(cleandata$outliers, length)
+      nOutliers <- vapply(cleandata$outliers, length, integer(1))
       layer$scaledata[["nooutliers"]] <- nOutliers == 0
 
       # Outlier code made nicer with help from josliber on code review
@@ -820,7 +820,7 @@ VI.ggplot <- function(
       }
 
       # RIBBON
-    } else if (layerClass == "GeomRibbon" | layerClass == "GeomArea") {
+    } else if (layerClass == "GeomRibbon" || layerClass == "GeomArea") {
       layer$type <- "ribbon"
       data <- xbuild$data[[layeri]]
 
@@ -866,7 +866,7 @@ VI.ggplot <- function(
 
       # constant or nonconstant width
       if (length(unique(width)) != 1) {
-        layer$nonconstantribbonwidth <- T
+        layer$nonconstantribbonwidth <- TRUE
         width <- width[widthIntervals] |> signif()
       } else {
         width <- width[1]
@@ -885,7 +885,7 @@ VI.ggplot <- function(
 
       if (length(unique(centres)) == 1) {
         # Centre is constant
-        layer$constantcentre <- T
+        layer$constantcentre <- TRUE
         centres <- centres[1]
       }
       layer$centre <- .listifyVars(list(value = unlist(centres)))
@@ -894,7 +894,7 @@ VI.ggplot <- function(
       if (ybounds) {
         layer$shadedarea <- .getGGShadedArea(x, xbuild, layeri)
       } else {
-        layer$shadedarea <- .getGGShadedArea(x, xbuild, layeri, useX = F)
+        layer$shadedarea <- .getGGShadedArea(x, xbuild, layeri, useX = FALSE)
       }
 
       # expand_limits
@@ -955,28 +955,28 @@ VI.ggplot <- function(
         # x min
         for (loc in xLocations) {
           if (!is.null(currentLayer[[loc]])) {
-            xRange[1] <- min(min(currentLayer[[loc]]), xRange[1], na.rm = T)
+            xRange[1] <- min(min(currentLayer[[loc]]), xRange[1], na.rm = TRUE)
           }
         }
 
         # x max
         for (loc in xLocations) {
           if (!is.null(currentLayer[[loc]])) {
-            xRange[2] <- max(max(currentLayer[[loc]]), xRange[2], na.rm = T)
+            xRange[2] <- max(max(currentLayer[[loc]]), xRange[2], na.rm = TRUE)
           }
         }
 
         # y min
         for (loc in yLocations) {
           if (!is.null(currentLayer[[loc]])) {
-            yRange[1] <- min(min(currentLayer[[loc]]), yRange[1], na.rm = T)
+            yRange[1] <- min(min(currentLayer[[loc]]), yRange[1], na.rm = TRUE)
           }
         }
 
         # y max
         for (loc in yLocations) {
           if (!is.null(currentLayer[[loc]])) {
-            yRange[2] <- max(max(currentLayer[[loc]]), yRange[2], na.rm = T)
+            yRange[2] <- max(max(currentLayer[[loc]]), yRange[2], na.rm = TRUE)
           }
         }
       }
@@ -1198,7 +1198,7 @@ VI.ggplot <- function(
 .addLineAesVars <- function(x, xbuild, line, layeri, groupdata, panel) {
   aesvars <- .findVaryingAesthetics(x, xbuild, layeri)
   linedata <- groupdata[, aesvars, drop = FALSE]
-  nvals <- sapply(linedata, function(x) length(unique(x)))
+  nvals <- vapply(linedata, function(x) length(unique(x)), integer(1))
   nonconstantAes <- aesvars[nvals > 1]
   for (aes in seq_along(nonconstantAes)) {
     line[[paste0(nonconstantAes[aes], "varying")]] <- TRUE

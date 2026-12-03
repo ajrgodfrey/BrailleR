@@ -25,7 +25,7 @@ WTF <-
     MainTitle <- SubTitle <- XAxisLabel <- YAxisLabel <- NULL
 
     if (
-      !is.null(dev.list()) & # there must be an open graphics device
+      !is.null(dev.list()) && # there must be an open graphics device
         length(grid::grid.ls(print = FALSE)$name) == 0
     ) {
       # if not grid

@@ -29,7 +29,7 @@ WriteR <-
   function(file = NULL, math = c("webTeX", "MathJax")) {
     if (interactive()) {
       if (.Platform$OS.type == "windows") {
-        if (.IsWriteRAvailable() | Sys.which("WriteR") != "") {
+        if (.IsWriteRAvailable() || Sys.which("WriteR") != "") {
           if (!is.null(file)) {
             if (!file.exists(file)) {
               .FileCreated(file = file, where = "in the current directory.")

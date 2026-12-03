@@ -313,7 +313,7 @@ AddXML.histogram <- function(x, file) {
   )
 
   AboveY <- x$yTicks
-  for (i in 1:length(x$yTicks)) {
+  for (i in seq_along(x$yTicks)) {
     AboveY[i] <- length(x$counts[x$counts > x$yTicks[i]])
   }
   yValues <- x$yTicks

@@ -152,7 +152,7 @@
   if (numPoints > 5) {
     # For each section go through get all of the use tags that should be in
     # The section and move them there
-    for (sectionNum in 1:length(pointGroups)) {
+    for (sectionNum in seq_along(pointGroups)) {
       # Create new section tag
       newSectionGTag <- XML::newXMLNode(
         "g",
@@ -243,7 +243,7 @@
           parent = parentGTag
         )
       },
-      1:length(polygons),
+      seq_along(polygons),
       polygons,
       polylines,
       MoreArgs = list(parentGTag = geomGTag, IDBase = geomGTagID)
@@ -390,7 +390,7 @@
   coordinates <- strsplit(attr, " ")[[1]]
   count <- 1
   ## result <- list()
-  for (i in 1:length(points)) {
+  for (i in seq_along(points)) {
     node <- XML::newXMLNode("polyline", parent = root)
     end <- count + points[i]
     segment <- coordinates[count:end]

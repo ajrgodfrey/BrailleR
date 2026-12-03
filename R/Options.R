@@ -237,7 +237,7 @@ SetAuthor <-
 #' @export
 SetBRLPointSize <-
   function(pt, Permanent = FALSE, Local = interactive()) {
-    if ((10 < pt) & (pt < 40)) {
+    if ((10 < pt) && (pt < 40)) {
       options(BrailleR.BRLPointSize = pt)
       .OptionUpdated(
         "BRLPointSize (for the braille font)",
@@ -335,7 +335,7 @@ SetMakeUpper <-
 #' @export
 SetPaperHeight <-
   function(Inches, Permanent = FALSE, Local = interactive()) {
-    if ((5 < Inches) & (Inches < 14)) {
+    if ((5 < Inches) && (Inches < 14)) {
       options(BrailleR.PaperHeight = Inches)
       .UpdatedSettingMSG(
         What = "BrailleR.PaperHeight option for the height of the embossed images",
@@ -366,7 +366,7 @@ SetPaperHeight <-
 #' @export
 SetPaperWidth <-
   function(Inches, Permanent = FALSE, Local = interactive()) {
-    if ((5 < Inches) & (Inches < 14)) {
+    if ((5 < Inches) && (Inches < 14)) {
       options(BrailleR.PaperWidth = Inches)
       .UpdatedSettingMSG(
         What = "BrailleR.PaperWidth option for the width of the embossed images",
@@ -432,7 +432,7 @@ SetPValDigits <-
 #' @export
 SetSigLevel <-
   function(alpha, Permanent = interactive(), Local = interactive()) {
-    if ((0 < alpha) & (alpha < 1)) {
+    if ((0 < alpha) && (alpha < 1)) {
       options(BrailleR.SigLevel = alpha)
       .UpdatedSettingMSG(
         "BrailleR.SigLevel option for the level of alpha",

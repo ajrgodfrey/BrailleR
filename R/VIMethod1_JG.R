@@ -6,7 +6,7 @@
   noTitleMessage = "With no title"
 ) {
   if (length(graph$main) > 0) {
-    if (nchar(gsub(" ", "", graph$main, fixed = T)) != 0) {
+    if (nchar(gsub(" ", "", graph$main, fixed = TRUE)) != 0) {
       paste(titlePreamble, graph$main)
     } else {
       noTitleMessage
@@ -218,7 +218,7 @@ VI.dotplot <-
       .getGraphName(x),
       '\n'
     ))
-    if (!is.null(x$ExtraArgs$dlab) | !is.null(x$ExtraArgs$glab)) {
+    if (!is.null(x$ExtraArgs$dlab) || !is.null(x$ExtraArgs$glab)) {
       .OldCodeWarning(Old = "dlab or glab arguments", New = "xlab and ylab ")
     } else {
       cat(paste0(

@@ -3,7 +3,7 @@
 wtf <- function() {
   recordedPlot <- recordPlot()
   Out <- summary(recordedPlot) #now pass each list element through a whisker template by using .VI_*() below
-  for (Element in 1:length(names(Out))) {
+  for (Element in seq_along(names(Out))) {
     args <- lapply(Out[[Element]], function(x) if (is.null(x)) NA else x)
     do.call(paste0(".VI_", names(Out)[Element]), args)
   }

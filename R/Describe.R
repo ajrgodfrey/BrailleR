@@ -5,12 +5,12 @@
 .readTxtCSV <- function(location) {
   temp <- read.csv(
     system.file(paste0("whisker/", location), package = "BrailleR"),
-    header = T,
-    as.is = T
+    header = TRUE,
+    as.is = TRUE
   )
   sublists <- length(temp) > 2
   templates <- list()
-  for (plot in 1:length(temp[, 1])) {
+  for (plot in seq_len(nrow(temp))) {
     templates[[temp[plot, 1]]] <- if (sublists) {
       sublist <- as.list(gsub("\n", "", temp[plot, 2:length(temp)]))
       names(sublist) <- colnames(temp)[2:length(temp)]
@@ -22,7 +22,7 @@
   return(templates)
 }
 
-.renderDescription <- function(name, baseR = T) {
+.renderDescription <- function(name, baseR = TRUE) {
   if (baseR) {
     template <- .readTxtCSV("Describe/baseR.txt")
   } else {
@@ -186,16 +186,16 @@ Describe.ggplot <-
         unlist()
       # Default for non interactive is to print all layers
     } else if (!interactive() || whichLayer == "all") {
-      whichLayer <- 1:length(layers)
+      whichLayer <- seq_along(layers)
     }
 
     # Filter out any number that arent
-    whichLayer <- whichLayer[whichLayer %in% 1:length(layers)]
+    whichLayer <- whichLayer[whichLayer %in% seq_along(layers)]
     # Get the descriptions of the layers
     descriptions <- list()
     for (layer in whichLayer) {
       currentClass <- class(layers[[layer]]$geom)[1]
-      descriptions[[currentClass]] <- .renderDescription(currentClass, F)
+      descriptions[[currentClass]] <- .renderDescription(currentClass, FALSE)
     }
 
     # Make sure that all descriptions actually have a valid descriptions

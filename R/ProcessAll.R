@@ -62,7 +62,7 @@ ProcessAllMd <- function(dir = ".") {
 ) {
   for (i in FileSet) {
     Outfile <- sub(Extension, ".html", i)
-    if (file.mtime(i) > file.mtime(Outfile) | !file.exists(Outfile)) {
+    if (file.mtime(i) > file.mtime(Outfile) || !file.exists(Outfile)) {
       RemoveBOM(i)
       if (method == "render") {
         rmarkdown::render(i, output_format = "all")

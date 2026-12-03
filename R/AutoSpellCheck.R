@@ -22,7 +22,7 @@ AutoSpellCheck <-
           getOption("BrailleR.Folder"),
           "AutoSpellList.csv"
         ))
-        for (i in 1:length(ChangeList$OldString)) {
+        for (i in seq_along(ChangeList$OldString)) {
           FindReplace(file, ChangeList$OldString[i], ChangeList$NewString[i])
         }
       }

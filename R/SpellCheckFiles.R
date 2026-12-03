@@ -82,7 +82,7 @@ SpellCheckFiles <-
 #' @exportS3Method print wordlist
 print.wordlist <-
   function(x, ...) {
-    for (i in 1:length(x)) {
+    for (i in seq_along(x)) {
       cat(paste0("File: ", names(x)[i], "\n"))
       cat(paste0(names(x[[i]]), " ", gsub(",", " ", x[[i]]), "\n"))
     }

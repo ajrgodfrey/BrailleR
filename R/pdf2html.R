@@ -8,7 +8,7 @@
   function(htmlfile, outfile = htmlfile, LowestHeadingLevel) {
     InFile <- readLines(htmlfile)
     TagDetails <- .FindHeadingSizes(htmlfile)
-    for (i in 1:min(length(TagDetails$Sizes), LowestHeadingLevel)) {
+    for (i in seq_len(min(length(TagDetails$Sizes), LowestHeadingLevel))) {
       cat(
         "Font size",
         TagDetails$Sizes[i],
@@ -49,7 +49,7 @@
     HSizes <- SizesUsed[SizesUsed > BodySize]
     return(list(
       Sizes = sort(HSizes, TRUE),
-      HeadingTags = paste0("h", 1:length(HSizes))
+      HeadingTags = paste0("h", seq_along(HSizes))
     ))
   }
 

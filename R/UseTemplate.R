@@ -23,7 +23,7 @@ UseTemplate <- function(file, find = NULL, replace = NULL) {
       package = "BrailleR"
     ))
     if (!is.null(replace)) {
-      for (i in 1:length(replace)) {
+      for (i in seq_along(replace)) {
         TXT <- gsub(find[i], replace[i], TXT)
       }
     }

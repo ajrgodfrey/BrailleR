@@ -3,7 +3,7 @@
 # need to add bty,
 
 .ColourText <- function(x) {
-  for (Colour in 1:length(x)) {
+  for (Colour in seq_along(x)) {
     xx <- x[Colour]
     XXX <- as.integer(xx)
     if (!is.na(XXX)) {
@@ -32,7 +32,7 @@ names(.BaseColourText) <- .BaseColourText
 
 
 .LineTypeText <- function(x) {
-  for (LineType in 1:length(x)) {
+  for (LineType in seq_along(x)) {
     xx <- x[LineType]
     XXX <- as.integer(xx)
     if (!is.na(XXX)) {
@@ -59,7 +59,7 @@ names(.BaseLineTypeText) <- .BaseLineTypeText
 
 
 .SymbolText <- function(x) {
-  for (Symbol in 1:length(x)) {
+  for (Symbol in seq_along(x)) {
     xx <- x[Symbol]
     XXX <- as.integer(xx)
     if (!is.na(XXX)) {

@@ -39,7 +39,7 @@ VI.summary.lm <- function(x, Describe = FALSE, ...) {
 
   # Determine the significance of each model term
   SigPValues <- numeric(nrow(CoeTable) - IsInter)
-  for (Term in 1:length(SigPValues)) {
+  for (Term in seq_along(SigPValues)) {
     if (CoeTable[Term + IsInter, 4] <= 0.01) {
       SigPValues[Term] <- 0.01
     } else if (CoeTable[Term + IsInter, 4] <= 0.05) {
@@ -62,7 +62,7 @@ VI.summary.lm <- function(x, Describe = FALSE, ...) {
         '\n',
         sep = ""
       )
-      for (Term in 1:length(SigTerms)) {
+      for (Term in seq_along(SigTerms)) {
         Index <- SigTerms[Term] + IsInter
         cat(
           row.names(CoeTable)[Index],
@@ -108,7 +108,7 @@ VI.summary.lm <- function(x, Describe = FALSE, ...) {
 VI.TukeyHSD <- function(x, Describe = FALSE, ...) {
   # Last Edited: 25/02/15
   CI <- attr(x, 'conf.level')
-  for (Comparison in 1:length(x)) {
+  for (Comparison in seq_along(x)) {
     CTable <- x[[names(x)[Comparison]]]
     SignPValues <- (CTable[, 4] <= (1 - CI))
     if (any(SignPValues == TRUE)) {
@@ -120,7 +120,7 @@ VI.TukeyHSD <- function(x, Describe = FALSE, ...) {
         "% are:\n",
         sep = ""
       )
-      for (DRow in 1:length(SignPValues)) {
+      for (DRow in seq_along(SignPValues)) {
         if (SignPValues[DRow] == TRUE) {
           SComp <- strsplit(rownames(CTable)[DRow], "-")[[1]]
           cat(
