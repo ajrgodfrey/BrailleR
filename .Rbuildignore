@@ -1,6 +1,11 @@
+(^|/)__pycache__$
 ^.*\.Rproj$
+^AGENTS\.md$
+^CLAUDE\.md$
 ^CONDUCT\.md$
 ^\.Rproj\.user$
+^\.claude$
+^\.git$
 ^\.git-blame-ignore-revs$
 ^\.github$
 ^\.lintr$
