@@ -15,6 +15,23 @@ else{ .NoBrailleRFolder()}
 return(Out)
 }
 
+#' @title Establish or open the BrailleR folder for the user
+#'
+#' @description Creates a permanent folder called MyBrailleR if the user agrees. Windows users can open this file easily using MyBrailleR().
+#'
+#' @usage SetupBrailleR()
+#'
+#' MyBrailleR()
+#'
+#' @details The user can establish a permanent MyBrailleR folder if the BrailleR package is loaded in an interactive session. If only used in batch mode, the user will only be able to use the default BrailleR settings.
+#'
+#' @return The path to the folder is returned invisibly.
+#'
+#' @author A. Jonathan R. Godfrey with suggestions from Henrik Bengtsson and Brian Ripley.
+#'
+#' @name SetupBrailleR
+#' @aliases MyBrailleR
+#' @export
 SetupBrailleR =
     function() {
 defaultPath = .DefaultPath()

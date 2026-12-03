@@ -1,3 +1,25 @@
+#' @title What's this figure?
+#'
+#' @description Determine what the current graphics device has on it so the blind user can be sure they have something they want, or find out what it might be that is contained in a graphics device.
+#'
+#' @usage WTF()
+#' wtf()
+#'
+#' @return Text describing what BrailleR was able to detect in the graphics window.
+#'
+#' @author A. Jonathan R. Godfrey and Paul Murrell.
+#'
+#' @examples
+#' attach(airquality)
+#' hist(Ozone)
+#' WTF()
+#' plot(Ozone~Wind)
+#' WTF()
+#' detach(airquality)
+#'
+#' @name WTF
+#' @aliases wtf
+#' @export
 WTF =
     function() {
       MainTitle = SubTitle = XAxisLabel = YAxisLabel = NULL

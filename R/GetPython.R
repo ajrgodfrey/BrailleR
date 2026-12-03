@@ -1,11 +1,38 @@
+#' @title Deprecated functions
+#'
+#' @description Functions that have become redundant courtesy of development outside the BrailleR package.
+#'
+#' @usage GetPython27(...)
+#' GetWxPython27(...)
+#'
+#' MakeAllInOneSlide(...)
+#' MakeSlidy(...)
+#' MakeSlideShow(...)
+#'
+#' @param ... cover for unnecessary arguments going to deprecated functions.
+#'
+#' @details These functions are redundant.
+#'
+#'
+#' A message is printed to inform the user if they are called.
+#'
+#' @return NULL.
+#'
+#' @author A. Jonathan R. Godfrey, is responsible for the deprecation.
+#'
+#' @name Deprecated
+#' @aliases NULL GetPython27 GetWxPython27 MakeSlideShow MakeSlidy MakeAllInOneSlide
+#' @export
 GetPython27 = function(...){
 .DeprecatedFunction() 
 }
 
+#' @export
 GetWxPython27 =  function(...){
 .DeprecatedFunction()
 }
 
+#' @export
 TestPython = function(){
 HasPython=nzchar(Sys.which("python"))
 if(HasPython){
@@ -18,6 +45,7 @@ return(invisible(HasPython))
 }
 
 
+#' @export
 TestWX = function(){
 if(TestPython()){
       if (interactive()) {
@@ -46,6 +74,7 @@ return(TestWx == 0)
 
 
 
+#' @export GetPython GetPython3
 GetPython = GetPython3 =
     function(x64=TRUE) {
       .GetPython(3, x64=x64)
@@ -86,6 +115,7 @@ bit = .ifelse(x64, 64, 32)
 
 
 
+#' @export GetWxPython GetWxPython3
 GetWxPython = GetWxPython3 =
     function() {
       Success = FALSE

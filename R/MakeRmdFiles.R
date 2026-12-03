@@ -1,3 +1,4 @@
+#' @export
 History2Rmd =
     function(file = "History.Rmd") {
       if (interactive()) {
@@ -20,6 +21,7 @@ opts_chunk$set(comment="", fig.cap="to fix")
     }
 
 
+#' @export
 R2Rmd =
     function(ScriptFile) {
       if (file.exists(ScriptFile)) {

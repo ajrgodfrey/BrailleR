@@ -3,6 +3,7 @@
 # getting some useful batch files for admin tasks
 # Windows users only
 
+#' @export
 MakeAdminBatch =
     function() {
       if (interactive()) {

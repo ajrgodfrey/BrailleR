@@ -1,7 +1,34 @@
+#' @title create a dotplot using stripchart
+#'
+#' @description A method for creating dotplots. The functions call the `stripchart` command from the \pkg{graphics} package and assign the output to have the class `dotplot`.
+#'
+#' @usage dotplot(x, ...)
+#'
+#' \method{dotplot}{formula}(x, ...)
+#'
+#' @param x a vector or formula, where the right hand side of the formula is a factor.
+#' @param ... other graphical parameters including those passed to `title`.
+#'
+#' @details This function was created as a result of being unable to assign all graphical parameters that are created when a formula is used in `stripchart`. Users not intending to use the `VI` method should use `stripchart` instead.
+#'
+#' @return An object of class dotplot. This class is just a placeholder for the contents of the object used to create a boxplot which would otherwise not be stored in a usable format. The class is not intended for the user; it is a tool that enables the BrailleR package to deliver a readable text version of the plot.
+#'
+#' @author A. Jonathan R. Godfrey
+#'
+#' @seealso This function is dependent on the [`stripchart`][graphics::stripchart] function from the \pkg{graphics} package. Consult its help page for more information.
+#'
+#' @examples
+#' VI(with(airquality, dotplot(Ozone~Month)))
+#'
+#' @name dotplot
+#' @aliases dotplot.default dotplot.formula
+#' @export
 dotplot = function(x, ...) {
             UseMethod("dotplot")
           }
 
+#' @export dotplot.default
+#' @exportS3Method dotplot default
 dotplot.default =
     function(x, ...) {
       .NotBaseRWarning("The dotplot command is a wrapper for stripchart,")
@@ -30,6 +57,8 @@ dotplot.default =
     }
 
 
+#' @export dotplot.formula
+#' @exportS3Method dotplot formula
 dotplot.formula =
     function(x, ...) {
       .NotBaseRWarning("The dotplot command is a wrapper for stripchart,")

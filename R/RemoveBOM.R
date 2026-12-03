@@ -1,3 +1,4 @@
+#' @export
 RemoveBOM = function(file){
       if (interactive()) {
 FileLines = readLines(file)

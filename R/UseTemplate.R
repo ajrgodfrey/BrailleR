@@ -1,3 +1,4 @@
+#' @export
 UseTemplateList = function(newfile, fileList, find=NULL, replace=NULL){
       if (interactive()) {
 for(Template in fileList){
@@ -10,6 +11,7 @@ return(invisible(TRUE))
 }
 
 
+#' @export
 UseTemplate = function(file, find=NULL, replace=NULL){
       if (interactive()) {
 TXT = readLines(system.file(paste0("Templates/", file), package="BrailleR"))

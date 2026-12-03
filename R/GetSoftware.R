@@ -1,4 +1,5 @@
 
+#' @export
 GetPandoc =
     function() {
       if (interactive()) {
@@ -24,6 +25,7 @@ GetPandoc =
 
 
 
+#' @export
 GetRStudio =
     function() {
       if (interactive()) {
@@ -49,6 +51,7 @@ GetRStudio =
 
 
 
+#' @export
 Get7zip =
     function() {
       if (interactive()) {
@@ -71,6 +74,7 @@ Get7zip =
       return(invisible(NULL))
     }
 
+#' @export
 GetCygwin =
     function(x64=TRUE) {
       if (interactive()) {

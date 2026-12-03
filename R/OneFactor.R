@@ -1,3 +1,34 @@
+#' @title Analysis for a continuous response for one group factor
+#'
+#' @description A convenience function that creates an analysis for a continuous response variable with one grouping factor. The function creates a number of graphs and tables relevant for the analysis.
+#'
+#' @usage OneFactor(Response, Factor, Data = NULL, HSD = TRUE, AlphaE = 0.05,
+#' Filename = NULL, Folder = NULL,
+#' VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"),
+#' View = getOption("BrailleR.View"), Modern=TRUE)
+#'
+#' @param Response Name of the continuous response variable.
+#' @param Factor The grouping factor.
+#' @param Data The data.frame that contains both the response and the factor.
+#' @param HSD Logical: Should Tukey's HSD be evaluated for the data?
+#' @param AlphaE The family-wise Type I error rate for Tukey's HSD calculations.
+#' @param Filename Name of the Rmarkdown and HTML files to be created. A default will be created that uses the names of the variables if this is left set to NULL.
+#' @param Folder Name of the folder to store graph and LaTeX files. A default will be created based on the name of the data.frame being used.
+#' @param VI Logical: Should the VI method for blind users be employed?
+#' @param Latex Logical: Should the tabulated sections be saved in LaTeX format?
+#' @param View Logical: Should the HTML file be opened for inspection?
+#' @param Modern Logical: Should the graphics be created using ggplot?
+#'
+#' @details This function writes an R markdown file that is knitted into HTML and purled into an R script. All graphs are saved in subdirectories in png, eps, pdf and svg formats. Tabulated results are stored in files suitable for importing into LaTeX documents.
+#'
+#' @return This function is used for creation of the files saved in the working directory and a few of its subdirectories.
+#'
+#' @author A. Jonathan R. Godfrey and Timothy P. Bilton
+#'
+#' @seealso Other convenience functions can be investigated via their help pages. See [`UniDesc`], [`OnePredictor`], and [`TwoFactors`]
+#'
+#' @name OneFactor
+#' @export
 OneFactor =
     function(Response, Factor, Data = NULL, HSD = TRUE, AlphaE = 0.05,
              Filename = NULL, Folder = NULL, VI = getOption("BrailleR.VI"),

@@ -1,5 +1,4 @@
 #' Rewrite a SVG so that it can be properly explored with diagcess via the XML.
-#' @rdname .RewriteSVG
 #' The Rewrite SVG is a wrapper around the .RewriteSVGGeom function. It will loop through each
 #' of the layers and do the necessary changes.
 #'
@@ -7,6 +6,8 @@
 #' @param file The file of the SVG
 #' @return NULL
 #'
+#' @rdname .RewriteSVG
+#' @noRd
 .RewriteSVG <- function(x, file, ...) {
   svgDoc <- XML::xmlParseDoc(file)
 
@@ -33,7 +34,6 @@
   return(invisible())
 }
 
-#' @rdname .RewriteSVG
 #'
 #' The internal workhorse of the RewriteSVG function. These functions have all the specific
 #' things that need to be done with the SVG to make it properly accessible.
@@ -43,6 +43,8 @@
 #' @param geomGTag This is the g tag with which all of this layers geom tags are inside
 #' @param ... Any other variables needed by the function.
 #'
+#' @rdname .RewriteSVG
+#' @noRd
 .RewriteSVGGeom <- function(x, type, geomGTagID, geomGTag, ...) {
   UseMethod(".RewriteSVGGeom", type)
 }
@@ -195,7 +197,6 @@
 }
 
 
-#' @rdname .RewriteSVG
 #'
 #' This is used to split both polylines and polygons. It will behave slightly differently depending on the parameter.
 #' However by default it will split a polyline.
@@ -209,6 +210,8 @@
 #'
 #' @return Returns nothing
 #'
+#' @rdname .RewriteSVG
+#' @noRd
 .RewriteSVG_SplitPoly <- function(parentGTag, originalPoly, id = "", type = "polyline") {
   ## Copy attributes from the original segment
   polyAttr <- XML::xmlAttrs(originalPoly)
@@ -247,7 +250,6 @@
   return(invisible())
 }
 
-#' @rdname .RewriteSVG
 #'
 #' These functions will take a vector of points and split them into a certain number of sections.
 #'
@@ -256,6 +258,8 @@
 #' @param nSections This is the number of resultant sections
 #'
 #' @return A list of vectors of points.
+#' @rdname .RewriteSVG
+#' @noRd
 .SplitPolyPoints <- function(points, polyType, nSections) {
   UseMethod(".SplitPolyPoints", polyType)
 }

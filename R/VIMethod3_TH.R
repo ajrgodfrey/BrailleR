@@ -162,6 +162,8 @@
 ### Print function for the object created by VI.ggplot
 ### Prints the text component of the object
 
+#' @export print.VIgraph
+#' @exportS3Method print VIgraph
 print.VIgraph <- function(x, ...) {
   cat(x$text, sep = "\n")
   return(invisible(x))
@@ -177,6 +179,29 @@ print.VIgraph <- function(x, ...) {
   }
 }
 
+#' @title Sort VI.ggplot points list
+#'
+#' @description Allows the list of data points listed by VI.ggplot to be sorted by x or y values, ascending or descending.  Currently only implemented for geom_points.  This function is experimental and has not been extensively tested.
+#'
+#' @usage \method{sort}{VIgraph}(x, decreasing = FALSE, by = "x", \dots)
+#'
+#' @param x object returned by `VI.ggplot`
+#' @param decreasing logical: should the sort be decreasing
+#' @param by value on which to sort, "x" or "y"
+#' @param ... further arguments passed to `base::sort`
+#'
+#' @return Returns a new object of the same type as that returned by VI.ggplot, but with data re-ordered.
+#'
+#' @author Debra Warren and Paul Murrell
+#'
+#' @examples
+#' if (require(ggplot2)) {
+#'     sort(VI(qplot(x=1:5, y=c(2,5,1,4,3))), decreasing=TRUE, by="y")
+#' }
+#'
+#' @name sort.VIgraph
+#' @export sort.VIgraph
+#' @exportS3Method sort VIgraph
 sort.VIgraph <- function(x, decreasing = FALSE, by = "x", ...) {
   if (!by %in% c("x", "y")) {
     message('Valid by parameters are "x" or "y".')
@@ -202,11 +227,14 @@ sort.VIgraph <- function(x, decreasing = FALSE, by = "x", ...) {
   return(VIgraph)
 }
 
+#' @export
 grep <- function(pattern, x, ...) {
   ## Dispatch on 'x' rather than 'pattern' !!!
   UseMethod("grep", x)
 }
 
+#' @export grep.default
+#' @exportS3Method grep default
 grep.default <- function(pattern, x, ignore.case = FALSE, perl = FALSE, value = FALSE, fixed = FALSE, useBytes = FALSE, invert = FALSE, ...) {
   base::grep(pattern, x, ignore.case, perl, value, fixed, useBytes, invert)
 }
@@ -215,16 +243,57 @@ grep.default <- function(pattern, x, ignore.case = FALSE, perl = FALSE, value = 
 # containing the specified pattern.  Passes extra parameters on to grepl.
 # Note that only the text portion of the VIgraph is modified; the complete
 # VIgg structure is still included
+#' @export grep.VIgraph
+#' @exportS3Method grep VIgraph
 grep.VIgraph <- function(pattern, x, ...) {
   x$text <- grep(pattern, x$text, value = TRUE, ...)
   x
 }
 
+#' @title String manipulation of the output produced by VI.ggplot
+#'
+#' @description Allows the output from VI.ggplot to be searched and replaced
+#' based on a search pattern.
+#'
+#' @usage \method{grep}{VIgraph}(pattern, x, \dots)
+#' \method{gsub}{VIgraph}(pattern, replacement, x, \dots)
+#'
+#' @param pattern Regular expression for matching, as per `grep`
+#' @param replacement Replacement text, as per `gsub`
+#' @param x object returned by `VI.ggplot`
+#' @param ... other arguments passed on to `grep` or `gsub`
+#' to control matching behaviour
+#'
+#' @details The \pkg{BrailleR} package redefines the `grep` and `gsub`
+#' functions as
+#' generic functions (that dispatch on the `x` argument),
+#' with `base::grep` and `base::gsub` as the default methods.
+#' This `grep.VIgraph`
+#' method behaves like `base::grep` with `value=TRUE`
+#' (i.e., it returns the matched values, not the indices).
+#'
+#' @return Returns a new object of the same type as that returned by VI.ggplot, but
+#' with the text component restricted to only those lines that matched the
+#' pattern or with the text component replaced.
+#'
+#' @author Debra Warren and Paul Murrell
+#'
+#' @examples
+#' if (require(ggplot2)) {
+#'     grep("axis", VI(qplot(1,1)))
+#'     gsub("labels", "tick labels", VI(qplot(1,1)))
+#' }
+#'
+#' @name grep.VIgraph
+#' @aliases grep grep.default gsub.default gsub.VIgraph
+#' @export
 gsub <- function(pattern, replacement, x, ...) {
   ## Dispatch on 'x' rather than 'pattern' !!!
   UseMethod("gsub", x)
 }
 
+#' @export gsub.default
+#' @exportS3Method gsub default
 gsub.default <-
   function(pattern, replacement, x,
            ignore.case = FALSE, perl = FALSE,
@@ -235,6 +304,8 @@ gsub.default <-
     )
   }
 
+#' @export gsub.VIgraph
+#' @exportS3Method gsub VIgraph
 gsub.VIgraph <- function(pattern, replacement, x, ...) {
   x$text <- gsub(pattern, replacement, x$text, ...)
   x
@@ -243,6 +314,8 @@ gsub.VIgraph <- function(pattern, replacement, x, ...) {
 # threshold specifies how many points, lines, etc will be explicitly listed.
 # Greater numbers will be summarised (e.g. "is a set of 32 horizontal lines" vs
 # "is a set of 3 horizontal lines at 5, 7.5, 10")
+#' @export VI.ggplot
+#' @exportS3Method VI ggplot
 VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.file("whisker/VIdefault.txt", package = "BrailleR"), ...) {
   VIstruct <- .VIstruct.ggplot(x)
   text <- .VItextify(list(VIgg = .VIpreprocess(VIstruct, threshold)), template)[[1]]

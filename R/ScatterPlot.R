@@ -1,5 +1,53 @@
 
 
+#' @title Create a standard scatter plot with a few extra elements added to the output object
+#'
+#' @description This function is a wrapper to the standard `plott()` function in the \pkg{graphics} package. It is tailored to generating a scatter plot, and adds detail to the stored object so that a better text description can be formulated using the `VI()` method in the \pkg{BrailleR} package. The function will become redundant once all other \pkg{BrailleR} functionality is working well with ggplot style graphics.
+#'
+#' @usage ScatterPlot(.data, x, y, base=FALSE, ...)
+#'
+#' FittedLinePlot(.data, x, y, line.col=2, base=FALSE, ...)
+#'
+#' @param .data the data.frame from which variables are drawn. Ignored if using base graphics.
+#' @param x,y numeric variables. N.B. you must explicitly specify them by naming the arguments.
+#' @param base Use base style graphics. Default is to use ggplot2 instead.
+#' @param line.col colour to be used for the fitted line; col is used to modify the colour of the points.
+#' @param ... additional arguments passed on to the plotting function.
+#'
+#' @details These wrapper functions will draw the graphics plots for a set of points. The only difference is that the fitted line is added for the FittedLinePlot()
+#'
+#' The original style used base graphics. Given the improved interaction of ggplot graphics for BrailleR users, the preferred style from v0.33.0 onwards was the ggplot style.
+#'
+#' @return Either:
+#'
+#' 1. An object of class scatterplot of fittedlineplot, with the addition of any calls to the main title or axis labels being explicitly stored even if a zero length character string, or
+#'
+#' 2. a ggplot object.
+#'
+#' @author A. Jonathan R. Godfrey
+#'
+#' @references Godfrey, A.J.R. (2013) \sQuote{Statistical Software from a Blind Person's Perspective: R is the Best, but we can make it better}, The R Journal 5(1), pp73-79.
+#'
+#' @examples
+#' \donttest{
+#' attach(airquality)
+#' op = par(mfcol=c(3,2))
+#' plot(x=Wind, y=Ozone, pch=4)
+#' test1 = ScatterPlot(x=Wind, y=Ozone, pch=4, base=TRUE)
+#' test1 #does the plot method work?
+#' plot(x=Wind,y= Ozone)
+#' abline(coef(lm(Ozone~Wind)), col=4)
+#' test2 = FittedLinePlot(x=Wind, y=Ozone, line.col=4, base=TRUE)
+#' test2 #does the plot method work?
+#' par(op)
+#' detach(airquality)
+#' }
+#'
+#' @name ScatterPlot
+#' @aliases FittedLinePlot plot.scatterplot plot.fittedlineplot print.scatterplot print.fittedlineplot
+NULL
+
+#' @export
 ScatterPlot = function(.data, x, y=NULL, base=FALSE, ...){
     MC <- match.call(expand.dots = TRUE)
 if(base){
@@ -25,6 +73,7 @@ Out=ggplot(.data, aes(x=x, y=y)) + geom_point()
 }
 
 
+#' @export
 FittedLinePlot = function(.data, x, y, line.col=2, base=FALSE, ...){
     MC <- match.call(expand.dots = TRUE)
 if(base){
@@ -55,6 +104,8 @@ Out=ggplot(.data, aes(x=x, y=y)) + geom_point() + geom_smooth(method="lm", col=l
 
 
 
+#' @export plot.fittedlineplot
+#' @exportS3Method plot fittedlineplot
 plot.fittedlineplot = function(x, ...){
     x$x= x$data$x
     x$y = x$data$y
@@ -66,6 +117,10 @@ plot.fittedlineplot = function(x, ...){
     return(invisible(x))
 }
 
+#' @export plot.scatterplot print.fittedlineplot print.scatterplot
+#' @rawNamespace S3method(plot, scatterplot)
+#' @rawNamespace S3method(print, fittedlineplot)
+#' @rawNamespace S3method(print, scatterplot)
 plot.scatterplot = print.fittedlineplot = print.scatterplot = plot.fittedlineplot
 
 .RemoveExtraGraphPars = function(x){

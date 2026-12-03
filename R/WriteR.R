@@ -23,6 +23,7 @@
 # Running the WriteR application
 # only for Windows users at present.
 
+#' @export
 WriteR =
     function(file = NULL, math = c("webTeX", "MathJax")) {
       if (interactive()) {

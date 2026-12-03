@@ -91,4 +91,5 @@ RdMacros:
 Encoding: UTF-8
 Language: en-GB
 SystemRequirements: Python 3 and wxPython 4.0
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0
+Roxygen: list(markdown = TRUE, roclets = c("namespace", "rd"))

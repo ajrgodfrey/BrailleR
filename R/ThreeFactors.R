@@ -1,5 +1,33 @@
 ## Last Edited: 30/08/16
 
+#' @title A convenience function for a Three-way analysis
+#'
+#' @description Prepares an analysis of a data set with one response and three predictors that are all factors. Interactions between the Three factors are also allowed for. The function creates a number of graphs and tables relevant for the analysis.
+#'
+#' @usage ThreeFactors(Response, Factor1, Factor2, Factor3, Data = NULL, Filename = NULL,
+#'     Folder = NULL, VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"),
+#'     View = getOption("BrailleR.View"), Modern=TRUE)
+#'
+#' @param Response Name of the continuous response variable.
+#' @param Factor1,Factor2,Factor3 Name the three factors to be included.
+#' @param Data Name the data.frame that includes the three variables of interest.
+#' @param Filename Name of the Rmarkdown and HTML files to be created. A default will be created that uses the names of the variables if this is left set to NULL.
+#' @param Folder Name of the folder to store graph and LaTeX files. A default will be created based on the name of the data.frame being used.
+#' @param VI Logical: Should the VI method for blind users be employed?
+#' @param Latex Logical: Should the tabulated sections be saved in LaTeX format?
+#' @param View Logical: Should the HTML file be opened for inspection?
+#' @param Modern Logical: Should the graphics be created using ggplot?
+#'
+#' @details to complete
+#'
+#' @return This function is used for creation of the files saved in the working directory and a few of its subdirectories.
+#'
+#' @author A. Jonathan R. Godfrey and Timothy P. Bilton
+#'
+#' @seealso The [`OneFactor`] script was the basis for this function;.
+#'
+#' @name ThreeFactors
+#' @export
 ThreeFactors =
     function(Response, Factor1, Factor2, Factor3, Data = NULL,
              Filename = NULL, Folder = NULL, VI = getOption("BrailleR.VI"),

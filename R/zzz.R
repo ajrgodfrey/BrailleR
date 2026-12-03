@@ -16,6 +16,7 @@
     }
 
 
+#' @export
 BrailleR <- NULL
 # the user's settings that .onLoad changes, kept so .onUnload can restore them
 .UserSettings <- new.env(parent = emptyenv())

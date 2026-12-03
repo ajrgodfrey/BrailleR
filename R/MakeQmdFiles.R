@@ -1,4 +1,5 @@
 
+#' @export
 History2Qmd =
     function(file = "History.Qmd") {
       if (interactive()) {
@@ -22,6 +23,7 @@ opts_chunk$set(comment="", fig.cap="to fix")
     }
 
 
+#' @export
 R2Qmd =
     function(ScriptFile) {
       if (file.exists(ScriptFile)) {
