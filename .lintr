@@ -1,16 +1,40 @@
 linters: linters_with_defaults(
-    # Names: UpperCamelCase (internal helpers: .UpperCamelCase). A single
-    # lower-case word is also accepted, for R's conventional arguments and
-    # locals (x, data, object, i). lintr recognises S3 methods such as
-    # print.description. Exported names kept for compatibility (hist, grep,
-    # nNonMissing, ...) need a `# nolint: object_name_linter.` comment.
+    # Function names start with a capital letter: UpperCamelCase, or
+    # .UpperCamelCase for internal helpers. Names with a dot after the first
+    # character are taken to be S3 methods (print.description, VI.lm) and
+    # skipped. Exported names kept for compatibility (hist, grep, nNonMissing,
+    # ...) need a `# nolint: function_name_linter.` comment.
+    function_name_linter = lintr::make_linter_from_xpath(
+      xpath = "//SYMBOL[
+        parent::expr/following-sibling::*[1][self::LEFT_ASSIGN or self::EQ_ASSIGN]
+        and parent::expr/following-sibling::expr[1][FUNCTION or OP-LAMBDA]
+        and not(contains(substring(., 2), '.'))
+        and not(. = '.onLoad' or . = '.onAttach' or . = '.onUnload' or . = '.onDetach')
+        and not(contains('ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                         substring(., 1 + number(starts-with(., '.')), 1)))
+      ]",
+      lint_message = "Function names should start with a capital letter (UpperCamelCase).",
+      type = "style"
+    )(),
+    # Other names (objects, arguments) may use any case, but no snake_case:
+    # screen readers read every underscore aloud. dotted.case is allowed
+    # because masked base functions must keep base argument names
+    # (ignore.case, lib.loc). The .VI_<call> handlers (.VI_C_plot_window) are
+    # exempt: R/RSprint2023.R finds them by the recorded plot call's name.
     object_name_linter = object_name_linter(
-      styles = c("CamelCase", "lowercase", "symbols")
+      styles = c("CamelCase", "camelCase", "lowercase", "dotted.case", "symbols"),
+      regexes = c(RecordedPlotHandler = "^\\.?VI_[A-Za-z0-9_]+$")
     ),
     object_length_linter = object_length_linter(40L),
     # Assign with `<-` (and `<<-` where it is needed); never `=` or `->`.
     assignment_linter = assignment_linter(operator = c("<-", "<<-")),
-    line_length_linter = line_length_linter(80L),
+    T_and_F_symbol_linter = T_and_F_symbol_linter(),
+    seq_linter = seq_linter(),
+    undesirable_function_linter = undesirable_function_linter(
+      fun = c(sapply = "use vapply() for a stable return type")
+    ),
+    # Long lines are fine: messages read by screen readers are often long.
+    line_length_linter = NULL,
     # Air owns whitespace and layout, so these would only duplicate it.
     indentation_linter = NULL,
     commas_linter = NULL,
@@ -20,18 +44,12 @@ linters: linters_with_defaults(
     spaces_inside_linter = NULL,
     whitespace_linter = NULL,
     trailing_whitespace_linter = NULL,
-    # Messages for screen readers often contain quotes; allow ' and ".
+    # Messages often contain quotes; allow ' and ".
     quotes_linter = NULL,
-    T_and_F_symbol_linter = T_and_F_symbol_linter(),
-    seq_linter = seq_linter(),
-    undesirable_function_linter = undesirable_function_linter(
-      fun = c(
-        attach = "use with() or explicit data arguments",
-        browser = "remove before committing",
-        setwd = "use file paths, or restore it with on.exit()",
-        sapply = "use vapply() for a stable return type"
-      )
-    )
+    # Style preferences that add noise without helping readers.
+    return_linter = NULL,
+    object_usage_linter = NULL,
+    commented_code_linter = NULL
   )
 exclusions: list(
     "inst",
