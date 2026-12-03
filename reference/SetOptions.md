@@ -136,10 +136,12 @@ NULL. These functions set package options.
 
 ``` r
 # SetSigLevel(5) # not a valid alpha
-SetSigLevel(0.05, Local=FALSE) # valid alpha value
+old <- options("BrailleR.SigLevel", "BrailleR.Author")
+SetSigLevel(0.05, Permanent=FALSE, Local=FALSE) # valid alpha value
 #> TheBrailleR.SigLevel option for the level of alphahas been changed to 0.05and saved in your settings file.
-SetAuthor(Local=FALSE)
+SetAuthor(Permanent=FALSE, Local=FALSE)
 #> The BrailleR.Author option has been updatedto BrailleR.
-SetAuthor("Jonathan Godfrey", Local=FALSE)
+SetAuthor("Jonathan Godfrey", Permanent=FALSE, Local=FALSE)
 #> The BrailleR.Author option has been updatedto Jonathan Godfrey.
+options(old) # restore your settings
 ```

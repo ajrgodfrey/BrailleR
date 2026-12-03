@@ -75,7 +75,7 @@ svgfile = SVGThis(simpleHist, paste0(file, ".svg"),createDevice=FALSE)
 #> The chart is a bar chart with 30 vertical bars.
 xmlfile = AddXML(simpleHist, paste0(file, ".xml")) 
 dev.off()  # destroy graphics device, now that we're done with it
-#> agg_record_1c057f52fca3 
+#> agg_record_1c026bc873fd 
 #>                       2 
 
 BrowseSVG(file)
