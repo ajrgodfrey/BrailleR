@@ -47,7 +47,7 @@ MakeAccessibleSVG.tsplot <-
   ) {
     svgfile <- SVGThis(x, paste0(file, ".svg"))
     if (x$Continuous) {
-      .RewriteSVG.tsplot(x, paste0(file, ".svg"))
+      .RewriteSVGTsplot(x, paste0(file, ".svg"))
     }
     xmlfile <- AddXML(x, paste0(file, ".xml"))
     BrowseSVG(file = file, view = view, ...)

@@ -59,7 +59,7 @@ SessionLog <- function(file = "", n = NULL) {
 }
 
 .SessionLogWorker <- function(file = "", n = NULL) {
-  df <- .get_session_log()
+  df <- .GetSessionLog()
   if (!is.null(n)) {
     NRows <- nrow(df)
     df <- df[(NRows + 1 - n):NRows, ]
@@ -79,7 +79,7 @@ SessionLog <- function(file = "", n = NULL) {
 }
 
 
-.callback <- function(expr, value, success, printed, env) {
+.Callback <- function(expr, value, success, printed, env) {
   if (!success) {
     return(TRUE)
   }
@@ -105,6 +105,6 @@ SessionLog <- function(file = "", n = NULL) {
 }
 
 
-.get_session_log <- function() {
+.GetSessionLog <- function() {
   do.call(rbind, BrailleR$session_log)
 }

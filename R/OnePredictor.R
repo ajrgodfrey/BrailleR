@@ -1,5 +1,5 @@
 ## add this back in when the VI.anova() is done
-#  ', .ifelse(VI, "VI(", ""), 'anova(', ModelName, .ifelse(VI,")", ""), ')
+#  ', .Ifelse(VI, "VI(", ""), 'anova(', ModelName, .Ifelse(VI,")", ""), ')
 
 #' @title Exploration of the relationship between a response and a single predictor
 #'
@@ -116,9 +116,9 @@ OnePredictor <-
     }
     if (is.null(Filename)) {
       Filename <- paste0(
-        .simpleCap(ResponseName),
+        .SimpleCap(ResponseName),
         ".",
-        .simpleCap(PredictorName),
+        .SimpleCap(PredictorName),
         "-OnePredictor.Rmd"
       )
     }
@@ -128,11 +128,11 @@ OnePredictor <-
     # start writing to the R markdown file
     cat(
       '# Analysis of the',
-      .simpleCap(DataName),
+      .SimpleCap(DataName),
       'data, using',
-      .simpleCap(ResponseName),
+      .SimpleCap(ResponseName),
       'as the response variable and',
-      .simpleCap(PredictorName),
+      .SimpleCap(PredictorName),
       'as the single predictor.
 #### Prepared by ',
       getOption("BrailleR.Author"),
@@ -144,17 +144,17 @@ OnePredictor <-
       paste0(
         '```{r setup2, purl=FALSE, include=FALSE}
 ',
-        .ifelse(VI, "library(BrailleR)", ""),
-        .ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
+        .Ifelse(VI, "library(BrailleR)", ""),
+        .Ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
         '
 library(knitr)
 opts_chunk$set(dev=c("png", "pdf", "postscript", "svg"))
 opts_chunk$set(echo=FALSE, comment="", fig.path="',
         Folder,
         '/',
-        .simpleCap(ResponseName),
+        .SimpleCap(ResponseName),
         '.',
-        .simpleCap(PredictorName),
+        .SimpleCap(PredictorName),
         '-", fig.width=7)
 ```
 
@@ -167,9 +167,9 @@ You will need to add a data import command of some description into the next R c
 ## Variable summaries
 
 The response variable is ',
-        .simpleCap(ResponseName),
+        .SimpleCap(ResponseName),
         ' and the predictor variable is ',
-        .simpleCap(PredictorName),
+        .SimpleCap(PredictorName),
         '.
 
 ```{r VariableSummary}
@@ -216,7 +216,7 @@ kable(t(SummaryTable), row.names=T, align=rep("c",8))
 
     cat('## Scatter Plot\n\n', file = Filename, append = TRUE)
 
-    ScatterText <- .ifelse(
+    ScatterText <- .Ifelse(
       Modern,
       .GetModernStyleScatterText(
         ResponseName = ResponseName,
@@ -248,10 +248,10 @@ kable(t(SummaryTable), row.names=T, align=rep("c",8))
         DataName,
         ')
 ',
-        .ifelse(VI, paste("VI(", ModelName, ")"), ""),
+        .Ifelse(VI, paste("VI(", ModelName, ")"), ""),
         '
 ',
-        .ifelse(VI, paste0("VI(summary(", ModelName, "))"), ""),
+        .Ifelse(VI, paste0("VI(summary(", ModelName, "))"), ""),
         '
 summary(',
         ModelName,
@@ -262,7 +262,7 @@ summary(',
       append = TRUE
     )
 
-    FittedText <- .ifelse(
+    FittedText <- .Ifelse(
       Modern,
       .GetModernStyleFittedText(
         ResponseName = ResponseName,
@@ -279,7 +279,7 @@ summary(',
     )
     cat(FittedText, file = Filename, append = TRUE)
 
-    ResidualText <- .ifelse(
+    ResidualText <- .Ifelse(
       Modern,
       .GetModernStyleResidualText(ModelName = ModelName),
       .GetOldStyleResidualText(ModelName = ModelName)
@@ -326,17 +326,17 @@ library(xtable)
 ThisTexFile = "',
           Folder,
           '/',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '.',
-          .simpleCap(PredictorName),
+          .SimpleCap(PredictorName),
           '-VariableSummary.tex"
 TabCapt = "Summary statistics for variables ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           ' and ',
-          .simpleCap(PredictorName),
+          .SimpleCap(PredictorName),
           '."
 print(xtable(t(SummaryTable), caption=TabCapt, label="',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '-VariableSummary", digits=4, align="lrrrrrrrr"), include.rownames = FALSE, file = ThisTexFile)
 ```
 
@@ -344,14 +344,14 @@ print(xtable(t(SummaryTable), caption=TabCapt, label="',
 ThisTexFile = "',
           Folder,
           '/',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '-',
-          .simpleCap(PredictorName),
+          .SimpleCap(PredictorName),
           '-lm.tex"
 TabCapt = "Linear regression model for ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           ' with the single Predictor ',
-          .simpleCap(PredictorName),
+          .SimpleCap(PredictorName),
           '."
 print(xtable(',
           ModelName,

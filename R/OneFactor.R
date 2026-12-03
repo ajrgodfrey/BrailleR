@@ -100,9 +100,9 @@ OneFactor <-
     }
     if (is.null(Filename)) {
       Filename <- paste0(
-        .simpleCap(ResponseName),
+        .SimpleCap(ResponseName),
         ".",
-        .simpleCap(FactorName),
+        .SimpleCap(FactorName),
         "-OneFactor.Rmd"
       )
     }
@@ -110,11 +110,11 @@ OneFactor <-
     # start writing to the R markdown file
     cat(
       '# Analysis of the',
-      .simpleCap(DataName),
+      .SimpleCap(DataName),
       'data, using',
-      .simpleCap(ResponseName),
+      .SimpleCap(ResponseName),
       'as the response variable and',
-      .simpleCap(FactorName),
+      .SimpleCap(FactorName),
       'as the single grouping factor.
 #### Prepared by',
       getOption("BrailleR.Author"),
@@ -126,16 +126,16 @@ OneFactor <-
       paste0(
         '```{r setup, purl=FALSE, include=FALSE}
 ',
-        .ifelse(VI, "library(BrailleR)", ""),
-        .ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
+        .Ifelse(VI, "library(BrailleR)", ""),
+        .Ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
         '
 knitr::opts_chunk$set(dev=c("png", "pdf", "postscript", "svg"))
 knitr::opts_chunk$set(echo=FALSE, comment="", fig.path="',
         Folder,
         '/',
-        .simpleCap(ResponseName),
+        .SimpleCap(ResponseName),
         '.',
-        .simpleCap(FactorName),
+        .SimpleCap(FactorName),
         '-", fig.width=7)
 ```
 
@@ -206,7 +206,7 @@ kable(as.matrix(DataSummary), row.names=FALSE)
 
 ```{r boxplots, fig.cap="Comparative boxplots"}  
             ',
-          .ifelse(VI, "VI(", ""),
+          .Ifelse(VI, "VI(", ""),
           'boxplot(',
           ResponseName,
           '~',
@@ -214,10 +214,10 @@ kable(as.matrix(DataSummary), row.names=FALSE)
           ', data=',
           DataName,
           ', ylab=',
-          InQuotes(.simpleCap(ResponseName)),
+          InQuotes(.SimpleCap(ResponseName)),
           ', xlab=',
-          InQuotes(.simpleCap(FactorName)),
-          .ifelse(VI, ")", ""),
+          InQuotes(.SimpleCap(FactorName)),
+          .Ifelse(VI, ")", ""),
           ')
 ``` \n\n'
         ),
@@ -242,15 +242,15 @@ with(',
         DataName,
         ',
 ',
-        .ifelse(VI, 'VI(dotplot(', 'stripchart('),
+        .Ifelse(VI, 'VI(dotplot(', 'stripchart('),
         ResponseName,
         '~',
         FactorName,
         ', xlab=',
-        InQuotes(.simpleCap(ResponseName)),
+        InQuotes(.SimpleCap(ResponseName)),
         ', ylab=',
-        InQuotes(.simpleCap(FactorName)),
-        .ifelse(VI, ')', ''),
+        InQuotes(.SimpleCap(FactorName)),
+        .Ifelse(VI, ')', ''),
         '))
 ``` \n\n'
       ),
@@ -264,7 +264,7 @@ with(',
 
 ```{r OneWayANOVA1}
 ',
-        .ifelse(VI, "VI(", ""),
+        .Ifelse(VI, "VI(", ""),
         '
 MyANOVA <- aov(',
         ResponseName,
@@ -273,7 +273,7 @@ MyANOVA <- aov(',
         ', data=',
         DataName,
         ')',
-        .ifelse(VI, ")", "")
+        .Ifelse(VI, ")", "")
       ),
       '
 summary(MyANOVA)
@@ -284,7 +284,7 @@ summary(MyANOVA)
 
     cat('\n\n## Residual Analysis\n\n', file = Filename, append = TRUE)
 
-    ResidualText <- .ifelse(
+    ResidualText <- .Ifelse(
       Modern,
       .GetModernStyleResidualText(ModelName = "MyANOVA"),
       .GetOldStyleResidualText(ModelName = "MyANOVA")
@@ -329,7 +329,7 @@ MyHSD <- TukeyHSD(MyANOVA, ordered=TRUE, conf.level=',
           1 - AlphaE,
           ')
 ',
-          .ifelse(VI, "VI(MyHSD)  \n", ""),
+          .Ifelse(VI, "VI(MyHSD)  \n", ""),
           '
 MyHSD
 plot(MyHSD)
@@ -352,14 +352,14 @@ library(xtable)
 ThisTexFile = "',
           Folder,
           '/',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '.',
-          .simpleCap(FactorName),
+          .SimpleCap(FactorName),
           '-GroupSummary.tex"
 TabCapt = "Summary statistics for ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           ' by level of ',
-          .simpleCap(FactorName),
+          .SimpleCap(FactorName),
           '"
 print(xtable(DataSummary, caption=TabCapt, label="',
           ResponseName,
@@ -370,19 +370,19 @@ print(xtable(DataSummary, caption=TabCapt, label="',
 ThisTexFile = "',
           Folder,
           '/',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '-',
-          .simpleCap(FactorName),
+          .SimpleCap(FactorName),
           '-ANOVA.tex"
 TabCapt = "One-way ANOVA for ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           ' with the group factor ',
-          .simpleCap(FactorName),
+          .SimpleCap(FactorName),
           '."
 print(xtable(MyANOVA, caption=TabCapt, label="',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '-',
-          .simpleCap(FactorName),
+          .SimpleCap(FactorName),
           '-ANOVA", digits=4), file = ThisTexFile)
 ```  \n\n'
         ),

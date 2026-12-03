@@ -90,9 +90,9 @@ GetPython <- GetPython3 <-
         if (requireNamespace("BrailleR")) {
           if (requireNamespace("installr")) {
             .DownloadAFile()
-            bit <- .ifelse(x64, 64, 32)
+            bit <- .Ifelse(x64, 64, 32)
             installr::install.python(
-              version_number = version,
+              versionNumber = version,
               download_dir = getOption("BrailleR.Folder"),
               keep_install_file = TRUE,
               x64 = x64

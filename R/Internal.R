@@ -1,4 +1,4 @@
-.ifelse <- function(condition, yes, no) {
+.Ifelse <- function(condition, yes, no) {
   if (condition) {
     return(yes)
   } else {
@@ -48,7 +48,7 @@ InQuotes <- function(x) {
 
 
 ### from examples for toupper() with slight alteration to allow for BrailleR options.
-.simpleCap <- function(x) {
+.SimpleCap <- function(x) {
   if (getOption("BrailleR.MakeUpper")) {
     s <- strsplit(x, " ")[[1]]
     out <- paste0(toupper(substring(s, 1, 1)), substring(s, 2))
@@ -73,9 +73,9 @@ plot(',
     ', data=',
     DataName,
     ', ylab=',
-    .simpleCap(ResponseName),
+    .SimpleCap(ResponseName),
     ', xlab=',
-    .simpleCap(PredictorName),
+    .SimpleCap(PredictorName),
     ')
 attach(',
     DataName,
@@ -128,9 +128,9 @@ plot(',
     ', data=',
     DataName,
     ', ylab=',
-    .simpleCap(ResponseName),
+    .SimpleCap(ResponseName),
     ', xlab=',
-    .simpleCap(PredictorName),
+    .SimpleCap(PredictorName),
     ')
 abline(',
     ModelName,

@@ -2,7 +2,7 @@
 # Interact with the mustache templates.
 
 # This method is somewhat inefficient as it will just get slower and slower as more templates are added.
-.readTxtCSV <- function(location) {
+.ReadTxtCSV <- function(location) {
   temp <- read.csv(
     system.file(paste0("whisker/", location), package = "BrailleR"),
     header = TRUE,
@@ -22,13 +22,13 @@
   return(templates)
 }
 
-.renderDescription <- function(name, baseR = TRUE) {
+.RenderDescription <- function(name, baseR = TRUE) {
   if (baseR) {
-    template <- .readTxtCSV("Describe/baseR.txt")
+    template <- .ReadTxtCSV("Describe/baseR.txt")
   } else {
-    template <- .readTxtCSV("Describe/ggplot.txt")
+    template <- .ReadTxtCSV("Describe/ggplot.txt")
   }
-  generics <- .readTxtCSV("Describe/generics.txt")
+  generics <- .ReadTxtCSV("Describe/generics.txt")
 
   rendered <- list(
     title = whisker::whisker.render(
@@ -87,7 +87,7 @@ Describe.default <-
     if (VI) {
       VI(x)
     }
-    .renderDescription("default")
+    .RenderDescription("default")
   }
 
 #' @export Describe.histogram
@@ -97,7 +97,7 @@ Describe.histogram <-
     if (VI) {
       VI(x)
     }
-    .renderDescription("histogram")
+    .RenderDescription("histogram")
   }
 
 #' @export Describe.scatterplot
@@ -107,7 +107,7 @@ Describe.scatterplot <-
     if (VI) {
       VI(x)
     }
-    .renderDescription("scatterplot")
+    .RenderDescription("scatterplot")
   }
 
 #' @export Describe.tsplot
@@ -117,7 +117,7 @@ Describe.tsplot <-
     if (VI) {
       VI(x)
     }
-    .renderDescription("tsplot")
+    .RenderDescription("tsplot")
   }
 
 #' @title Describe method to help visualize plot types.
@@ -195,7 +195,7 @@ Describe.ggplot <-
     descriptions <- list()
     for (layer in whichLayer) {
       currentClass <- class(layers[[layer]]$geom)[1]
-      descriptions[[currentClass]] <- .renderDescription(currentClass, FALSE)
+      descriptions[[currentClass]] <- .RenderDescription(currentClass, FALSE)
     }
 
     # Make sure that all descriptions actually have a valid descriptions

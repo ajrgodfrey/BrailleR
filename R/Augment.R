@@ -44,11 +44,11 @@ Augment.Augmented <-
 Augment.boxplot <- function(x) {
   x <- .AugmentBase(x)
   x$NBox <- length(x$n)
-  x$VarGroup <- .ifelse(x$NBox > 1, 'group', 'variable')
-  x$VarGroupUpp <- .ifelse(x$NBox > 1, 'Group', 'This variable')
-  x$IsAre <- .ifelse(x$NBox > 1, 'are', 'is')
-  x$Boxplots <- .ifelse(x$NBox > 1, paste(x$NBox, 'boxplots'), 'a boxplot')
-  x$VertHorz <- .ifelse(x$horizontal, 'horizontally', 'vertically')
+  x$VarGroup <- .Ifelse(x$NBox > 1, 'group', 'variable')
+  x$VarGroupUpp <- .Ifelse(x$NBox > 1, 'Group', 'This variable')
+  x$IsAre <- .Ifelse(x$NBox > 1, 'are', 'is')
+  x$Boxplots <- .Ifelse(x$NBox > 1, paste(x$NBox, 'boxplots'), 'a boxplot')
+  x$VertHorz <- .Ifelse(x$horizontal, 'horizontally', 'vertically')
   ##vs This should be done when one actually wants to use the names
   ##
   ## if (x$NBox > 1) {
@@ -64,11 +64,11 @@ Augment.boxplot <- function(x) {
 Augment.dotplot <- function(x) {
   x <- .AugmentBase(x)
   x$NPlot <- length(x$vals)
-  x$VarGroup <- .ifelse(x$NPlot > 1, 'group', 'variable')
-  x$VarGroupUpp <- .ifelse(x$NPlot > 1, 'Group', 'This variable')
-  x$IsAre <- .ifelse(x$NPlot > 1, 'are', 'is')
-  x$dotplots <- .ifelse(x$NPlot > 1, paste(x$NPlot, 'dotplots'), 'a dotplot')
-  x$VertHorz <- .ifelse(x$vertical, 'vertically', 'horizontally')
+  x$VarGroup <- .Ifelse(x$NPlot > 1, 'group', 'variable')
+  x$VarGroupUpp <- .Ifelse(x$NPlot > 1, 'Group', 'This variable')
+  x$IsAre <- .Ifelse(x$NPlot > 1, 'are', 'is')
+  x$dotplots <- .Ifelse(x$NPlot > 1, paste(x$NPlot, 'dotplots'), 'a dotplot')
+  x$VertHorz <- .Ifelse(x$vertical, 'vertically', 'horizontally')
   return(invisible(x))
 }
 
@@ -89,10 +89,10 @@ Augment.eulerr <-
 #' @rawNamespace S3method(Augment, ggplot)
 #' @rawNamespace S3method(Augment, gg)
 Augment.gg <- Augment.ggplot <- function(x) {
-  x$ExtraArgs$main <- .ifelse(is.null(x$labels$title), "", x$labels$title)
-  x$ExtraArgs$sub <- .ifelse(is.null(x$labels$subtitle), "", x$labels$subtitle)
-  x$ExtraArgs$xlab <- .ifelse(is.null(x$labels$x), "", x$labels$x)
-  x$ExtraArgs$ylab <- .ifelse(is.null(x$labels$y), "", x$labels$y)
+  x$ExtraArgs$main <- .Ifelse(is.null(x$labels$title), "", x$labels$title)
+  x$ExtraArgs$sub <- .Ifelse(is.null(x$labels$subtitle), "", x$labels$subtitle)
+  x$ExtraArgs$xlab <- .Ifelse(is.null(x$labels$x), "", x$labels$x)
+  x$ExtraArgs$ylab <- .Ifelse(is.null(x$labels$y), "", x$labels$y)
   class(x) <- c(class(x), "Augmented") # order change here means updates are possible using functions in UpdateGraphs.R
   return(invisible(x))
 }

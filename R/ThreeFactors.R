@@ -151,8 +151,8 @@ ThreeFactors <-
       paste0(
         '```{r setup, include=FALSE}
 ',
-        .ifelse(VI, "library(BrailleR)", ""),
-        .ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
+        .Ifelse(VI, "library(BrailleR)", ""),
+        .Ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
         '
 knitr::opts_chunk$set(dev=c("png", "pdf", "postscript", "svg"))
 knitr::opts_chunk$set(echo=FALSE, comment="", fig.path="',
@@ -607,7 +607,7 @@ MyANOVA <- aov(',
         DataName,
         ')
 ',
-        .ifelse(VI, "VI(MyANOVA)", ""),
+        .Ifelse(VI, "VI(MyANOVA)", ""),
         '
 summary(MyANOVA)
 ```  \n\n'
@@ -631,11 +631,11 @@ ThisTexFile = "',
           Factor2Name,
           '-ANOVA.tex"
 TabCapt = "Two-way ANOVA for ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           ' with the group factors ',
-          .simpleCap(Factor1Name),
+          .SimpleCap(Factor1Name),
           ' and ',
-          .simpleCap(Factor2Name),
+          .SimpleCap(Factor2Name),
           '."
 print(xtable(MyANOVA, caption=TabCapt, label="',
           ResponseName,

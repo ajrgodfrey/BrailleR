@@ -55,10 +55,10 @@ VI.summary.lm <- function(x, Describe = FALSE, ...) {
     if (length(SigTerms) != 0) {
       cat(
         'The',
-        .ifelse(length(SigTerms) == 1, " term which is ", " terms which are;"),
+        .Ifelse(length(SigTerms) == 1, " term which is ", " terms which are;"),
         'significant to ',
         SigLevel * 100,
-        .ifelse(length(SigTerms) == 1, "% is", "% are"),
+        .Ifelse(length(SigTerms) == 1, "% is", "% are"),
         '\n',
         sep = ""
       )

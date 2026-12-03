@@ -73,7 +73,7 @@
   layer = 1,
   ...
 ) {
-  struct <- .VIstruct.ggplot(x)[["panels"]][[1]][["panellayers"]][[layer]]
+  struct <- .VIStructGGPlot(x)[["panels"]][[1]][["panellayers"]][[layer]]
 
   # Need to figure out how many lines there are
   numLines <- struct[["lines"]] |>
@@ -117,7 +117,7 @@
           XML::addChildren(geomGTag, segmentParentGTag)
 
           # Split the line into smaller polylines
-          .RewriteSVG_SplitPoly(segmentParentGTag, line, id = segmentIDs)
+          .RewriteSVGSplitPoly(segmentParentGTag, line, id = segmentIDs)
         },
         line = _,
         i = seq_along(polylinesToBeSplit),
@@ -136,7 +136,7 @@
 ) {
   pointNodes <- XML::xmlChildren(geomGTag)
 
-  structLayer <- .VIstruct.ggplot(x)[["panels"]][[1]][["panellayers"]][[
+  structLayer <- .VIStructGGPlot(x)[["panels"]][[1]][["panellayers"]][[
     layer
   ]][["scaledata"]]
   numPoints <- structLayer$x |> length()
@@ -200,7 +200,7 @@
       value = c(`stroke-opacity` = 0.4, `stroke-width` = 0.4)
     )
 
-    .RewriteSVG_SplitPoly(
+    .RewriteSVGSplitPoly(
       polygonGTag,
       polygonTag,
       id = .CreateID(layer, "smoother_ci"),
@@ -218,7 +218,7 @@
 
   polylineTag <- XML::xmlChildren(polylineGTag)$polyline
 
-  .RewriteSVG_SplitPoly(
+  .RewriteSVGSplitPoly(
     polylineGTag,
     polylineTag,
     id = .CreateID(layer, "smoother_line")
@@ -270,7 +270,7 @@
 #'
 #' @rdname .RewriteSVG
 #' @noRd
-.RewriteSVG_SplitPoly <- function(
+.RewriteSVGSplitPoly <- function(
   parentGTag,
   originalPoly,
   id = "",
@@ -418,7 +418,7 @@
   return(invisible(NULL))
 }
 
-.RewriteSVG.tsplot <- function(x, file) {
+.RewriteSVGTsplot <- function(x, file) {
   svgDoc <- XML::xmlParseDoc(file) ## "Temperature.svg"
   nodes <- XML::getNodeSet(
     svgDoc,

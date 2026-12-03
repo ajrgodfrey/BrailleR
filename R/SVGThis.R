@@ -3,7 +3,7 @@
 
 # this from Paul via maps example
 ## chekc it is not already incorporated into new version of gridSVG.
-.addInfo <- function(name, title, desc) {
+.AddInfo <- function(name, title, desc) {
   grid::grid.set(
     name,
     grid::gTree(
@@ -224,12 +224,12 @@ SVGThis.histogram <-
       title = "the y axis"
     )
     # these titles are included in the <g> tag not a <title> tag
-    .addInfo(
+    .AddInfo(
       "graphics-plot-1-bottom-axis-line-1",
       title = "the x axis",
       desc = "need something much smarter in here"
     )
-    .addInfo(
+    .AddInfo(
       "graphics-plot-1-left-axis-line-1",
       title = "the y axis",
       desc = "need something much smarter in here"
@@ -256,12 +256,12 @@ SVGThis.histogram <-
     title = "the y axis"
   )
   # these titles are included in the <g> tag not a <title> tag
-  .addInfo(
+  .AddInfo(
     "graphics-plot-1-bottom-axis-line-1",
     title = "the x axis",
     desc = "need something much smarter in here"
   )
-  .addInfo(
+  .AddInfo(
     "graphics-plot-1-left-axis-line-1",
     title = "the y axis",
     desc = "need something much smarter in here"

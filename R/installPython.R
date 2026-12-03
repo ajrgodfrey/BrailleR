@@ -39,25 +39,25 @@
 # install.python(,2)
 # }
 .install.python <- function(
-  page_with_download_url = "https://www.python.org/downloads/windows/",
-  version_number = 3,
+  pageWithDownloadUrl = "https://www.python.org/downloads/windows/",
+  versionNumber = 3,
   x64 = .is.x64(),
   ...
 ) {
-  page <- readLines(page_with_download_url, warn = FALSE)
-  pat <- paste0("Latest Python ", version_number, " Release")
-  pat_exact_version <- paste0("Python ", version_number, "[0-9.]+")
-  target_line <- grep(pat, page, value = TRUE)
-  m <- regexpr(pat_exact_version, target_line)
-  VersionNo <- regmatches(target_line, m)[1]
+  page <- readLines(pageWithDownloadUrl, warn = FALSE)
+  pat <- paste0("Latest Python ", versionNumber, " Release")
+  patExactVersion <- paste0("Python ", versionNumber, "[0-9.]+")
+  targetLine <- grep(pat, page, value = TRUE)
+  m <- regexpr(patExactVersion, targetLine)
+  VersionNo <- regmatches(targetLine, m)[1]
   VersionNo <- gsub("Python ", "", VersionNo)
 
   # https://www.python.org/ftp/python/3.5.1/python-3.5.1.exe
   # "https://www.python.org/ftp/python/3.5.1/python-3.5.1.exe"
   # or annoyingly, the extension for the Python 2.7 installer is msi. and requires
   # https://www.python.org/ftp/python/2.7.11/python-2.7.11.msi
-  file_extension <- switch(
-    as.character(version_number),
+  fileExtension <- switch(
+    as.character(versionNumber),
     "2" = "msi",
     "3" = "exe"
   )
@@ -67,7 +67,7 @@
     "/python-",
     VersionNo,
     ".",
-    file_extension
+    fileExtension
   )[1]
   if (x64) {
     #different filenames for P3  Py27#Py3

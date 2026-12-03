@@ -1,57 +1,57 @@
-.R2txt.vars <- new.env()
-.R2txt.vars$env <- new.env()
+.R2TxtVars <- new.env()
+.R2TxtVars$env <- new.env()
 # A helper function that reset by replacing env with a new, empty environment
-.R2txt.vars$reset <- function() {
-  .R2txt.vars$env <- new.env()
+.R2TxtVars$Reset <- function() {
+  .R2TxtVars$env <- new.env()
 }
 
 
 #' @export
 R2txt <- function(cmd, res, s, vis) {
-  if (.R2txt.vars$env$first) {
-    .R2txt.vars$env$first <- FALSE
-    if (.R2txt.vars$env$res) {
+  if (.R2TxtVars$env$first) {
+    .R2TxtVars$env$first <- FALSE
+    if (.R2TxtVars$env$res) {
       sink()
-      close(.R2txt.vars$env$outcon)
-      .R2txt.vars$env$outcon <- textConnection(NULL, open = 'w')
-      sink(.R2txt.vars$env$outcon, split = TRUE)
+      close(.R2TxtVars$env$outcon)
+      .R2TxtVars$env$outcon <- textConnection(NULL, open = 'w')
+      sink(.R2TxtVars$env$outcon, split = TRUE)
     }
   } else {
-    if (.R2txt.vars$env$cmd) {
+    if (.R2TxtVars$env$cmd) {
       cmdline <- deparse(cmd)
       cmdline <- gsub(
         '    ',
-        paste("\n", .R2txt.vars$env$continue, sep = ''),
+        paste("\n", .R2TxtVars$env$continue, sep = ''),
         cmdline
       )
       cmdline <- gsub(
         '}',
-        paste("\n", .R2txt.vars$env$continue, "}", sep = ''),
+        paste("\n", .R2TxtVars$env$continue, "}", sep = ''),
         cmdline
       )
       cat(
-        .R2txt.vars$env$prompt,
+        .R2TxtVars$env$prompt,
         cmdline,
         "\n",
         sep = '',
-        file = .R2txt.vars$env$con
+        file = .R2TxtVars$env$con
       )
     }
-    if (.R2txt.vars$env$cmdfile) {
+    if (.R2TxtVars$env$cmdfile) {
       cmdline <- deparse(cmd)
       cmdline <- gsub('    ', "\n ", cmdline)
       cmdline <- gsub('}', "\n}", cmdline)
-      cat(cmdline, "\n", file = .R2txt.vars$env$con2)
+      cat(cmdline, "\n", file = .R2TxtVars$env$con2)
     }
 
-    if (.R2txt.vars$env$res) {
-      tmp <- textConnectionValue(.R2txt.vars$env$outcon)
+    if (.R2TxtVars$env$res) {
+      tmp <- textConnectionValue(.R2TxtVars$env$outcon)
       if (length(tmp)) {
-        cat(tmp, sep = '\n', file = .R2txt.vars$env$con)
+        cat(tmp, sep = '\n', file = .R2TxtVars$env$con)
         sink()
-        close(.R2txt.vars$env$outcon)
-        .R2txt.vars$env$outcon <- textConnection(NULL, open = 'w')
-        sink(.R2txt.vars$env$outcon, split = TRUE)
+        close(.R2TxtVars$env$outcon)
+        .R2TxtVars$env$outcon <- textConnection(NULL, open = 'w')
+        sink(.R2TxtVars$env$outcon, split = TRUE)
       }
     }
   }
@@ -101,9 +101,9 @@ TxtStart <- function(
     .NotAProperFileName()
   }
   if (tmp && isOpen(con)) {
-    .R2txt.vars$env$closecon <- FALSE
+    .R2TxtVars$env$closecon <- FALSE
   } else {
-    .R2txt.vars$env$closecon <- TRUE
+    .R2TxtVars$env$closecon <- TRUE
     if (tmp) {
       if (append) {
         open(con, open = 'a')
@@ -112,15 +112,15 @@ TxtStart <- function(
       }
     }
   }
-  .R2txt.vars$env$vis <- visible.only
-  .R2txt.vars$env$cmd <- commands
-  .R2txt.vars$env$res <- results
-  .R2txt.vars$env$con <- con
-  .R2txt.vars$env$first <- TRUE
+  .R2TxtVars$env$vis <- visible.only
+  .R2TxtVars$env$cmd <- commands
+  .R2TxtVars$env$res <- results
+  .R2TxtVars$env$con <- con
+  .R2TxtVars$env$first <- TRUE
 
   if (results) {
-    .R2txt.vars$env$outcon <- textConnection(NULL, open = 'w')
-    sink(.R2txt.vars$env$outcon, split = TRUE)
+    .R2TxtVars$env$outcon <- textConnection(NULL, open = 'w')
+    sink(.R2TxtVars$env$outcon, split = TRUE)
   }
 
   if (!missing(cmdfile)) {
@@ -132,25 +132,25 @@ TxtStart <- function(
       con2 <- cmdfile
     }
     if (tmp && isOpen(con2)) {
-      .R2txt.vars$env$closecon2 <- FALSE
+      .R2TxtVars$env$closecon2 <- FALSE
     } else {
-      .R2txt.vars$env$closecon2 <- TRUE
+      .R2TxtVars$env$closecon2 <- TRUE
       if (tmp) {
         open(con2, open = 'w')
       }
     }
-    .R2txt.vars$env$con2 <- con2
-    .R2txt.vars$env$cmdfile <- TRUE
+    .R2TxtVars$env$con2 <- con2
+    .R2TxtVars$env$cmdfile <- TRUE
   } else {
-    .R2txt.vars$env$cmdfile <- FALSE
+    .R2TxtVars$env$cmdfile <- FALSE
   }
 
-  .R2txt.vars$env$prompt <- unlist(options('prompt'))
-  .R2txt.vars$env$continue <- unlist(options('continue'))
+  .R2TxtVars$env$prompt <- unlist(options('prompt'))
+  .R2TxtVars$env$continue <- unlist(options('continue'))
 
   options(
-    prompt = paste('txt', .R2txt.vars$env$prompt, sep = ''),
-    continue = paste('txt', .R2txt.vars$env$continue, sep = '')
+    prompt = paste('txt', .R2TxtVars$env$prompt, sep = ''),
+    continue = paste('txt', .R2TxtVars$env$continue, sep = '')
   )
 
   message('Output being copied to text file,\nuse TxtStop() to end.\n')
@@ -293,19 +293,19 @@ txtStart <- TxtStart
 #' @export
 TxtStop <- function() {
   removeTaskCallback('r2txt')
-  if (.R2txt.vars$env$closecon) {
-    close(.R2txt.vars$env$con)
+  if (.R2TxtVars$env$closecon) {
+    close(.R2TxtVars$env$con)
   }
-  if (.R2txt.vars$env$cmdfile && .R2txt.vars$env$closecon2) {
-    close(.R2txt.vars$env$con2)
+  if (.R2TxtVars$env$cmdfile && .R2TxtVars$env$closecon2) {
+    close(.R2TxtVars$env$con2)
   }
-  options(prompt = .R2txt.vars$env$prompt, continue = .R2txt.vars$env$continue)
-  if (.R2txt.vars$env$res) {
+  options(prompt = .R2TxtVars$env$prompt, continue = .R2TxtVars$env$continue)
+  if (.R2TxtVars$env$res) {
     sink()
-    close(.R2txt.vars$env$outcon)
+    close(.R2TxtVars$env$outcon)
   }
 
-  .R2txt.vars$reset()
+  .R2TxtVars$Reset()
   invisible(NULL)
 }
 
@@ -314,12 +314,12 @@ txtStop <- TxtStop
 
 #' @export
 TxtComment <- function(txt, cmdtxt) {
-  .R2txt.vars$env$first <- TRUE
+  .R2TxtVars$env$first <- TRUE
   if (!missing(txt)) {
-    cat("\n", txt, "\n\n", file = .R2txt.vars$env$con)
+    cat("\n", txt, "\n\n", file = .R2TxtVars$env$con)
   }
   if (!missing(cmdtxt)) {
-    cat("# ", cmdtxt, "\n", file = .R2txt.vars$env$con2)
+    cat("# ", cmdtxt, "\n", file = .R2TxtVars$env$con2)
   }
 }
 
@@ -328,7 +328,7 @@ txtComment <- TxtComment
 
 #' @export
 TxtSkip <- function(expr) {
-  .R2txt.vars$env$first <- TRUE
+  .R2TxtVars$env$first <- TRUE
   expr
 }
 

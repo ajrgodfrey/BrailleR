@@ -39,10 +39,10 @@ wtf <- function() {
 #' @export summary.recordedplot
 #' @exportS3Method summary recordedplot
 summary.recordedplot <- function(object, ...) {
-  .getCall <- function(x) {
+  .GetCall <- function(x) {
     structure(list(x[[2]][-1]), names = x[[2]][1][[1]]$name)
   }
-  Out <- lapply(object[[1]], .getCall) |> do.call(what = c)
+  Out <- lapply(object[[1]], .GetCall) |> do.call(what = c)
   # do not name the vectors in here as there is a chance of duplication if the same C function is called twice.
   # result must be cycled through item by item
   return(Out)
@@ -54,7 +54,7 @@ summary.recordedplot <- function(object, ...) {
 # The argument list may not be complete or correct in all cases, and will need to be verified.
 # There are other functions that may be called (that definitely happens for grid-based plots), so this should only be considered as a starting point.
 
-.plotc_arglist <-
+.PlotcArglist <-
   list(
     C_plot_new = c(""),
     C_plot_window = c(""),
@@ -89,7 +89,7 @@ summary.recordedplot <- function(object, ...) {
   lapply(\(x) trimws(strsplit(x, ",")[[1]]))
 
 
-.addListNames <- function(ListToName, NamesList) {
+.AddListNames <- function(ListToName, NamesList) {
   for (Item in names(ListToName)) {
     #cat(Item,"\n") # helps tracking during testing
     try(names(ListToName[[Item]]) <- NamesList[[Item]])

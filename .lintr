@@ -27,12 +27,14 @@ linters: linters_with_defaults(
     # (ignore.case, lib.loc). The .VI_<call> handlers (.VI_C_plot_window) are
     # exempt: R/RSprint2023.R finds them by the recorded plot call's name.
     # check_it and what_is are exported aliases of CheckIt and WhatIs, kept so
-    # existing code still works.
+    # existing code still works. flipped_aes is ggplot2's own column name, and
+    # Data.n matches the code that OneFactor() and friends write into documents.
     object_name_linter = object_name_linter(
       styles = c("CamelCase", "camelCase", "lowercase", "dotted.case", "symbols"),
       regexes = c(
         RecordedPlotHandler = "^\\.?VI_[A-Za-z0-9_]+$",
-        KeptAlias = "^(check_it|what_is)$"
+        KeptAlias = "^(check_it|what_is)$",
+        External = "^(flipped_aes|Data\\.n)$"
       )
     ),
     object_length_linter = object_length_linter(40L),

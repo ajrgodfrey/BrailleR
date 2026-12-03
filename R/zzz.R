@@ -63,7 +63,7 @@ BrailleR <- NULL
     options(BrailleR.View = interactive())
     BrailleR <<- new.env(parent = .GlobalEnv)
     if (interactive()) {
-      addTaskCallback(.callback, data = BrailleR, name = "BrailleR_logger")
+      addTaskCallback(.Callback, data = BrailleR, name = "BrailleR_logger")
       .UserSettings$Menu <- options("menu.graphics" = FALSE)
     }
   }

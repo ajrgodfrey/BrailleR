@@ -35,7 +35,7 @@
 
 .FileDoesNotExist <- function(file = NULL) {
   warning(
-    .ifelse(is.null(file), "The specified file", file),
+    .Ifelse(is.null(file), "The specified file", file),
     " does not exist."
   )
   return(invisible(NULL))
@@ -49,7 +49,7 @@
 
 .FolderNotFound <- function(folder = NULL) {
   warning(
-    .ifelse(is.null(folder), "The specified folder", folder),
+    .Ifelse(is.null(folder), "The specified folder", folder),
     " does not exist."
   )
   return(invisible(NULL))
@@ -113,7 +113,7 @@
 .PkgNotFound <- function(Pkg = NULL) {
   warning(
     "The ",
-    .ifelse(is.null(Pkg), "specified package", Pkg),
+    .Ifelse(is.null(Pkg), "specified package", Pkg),
     " does not exist."
   )
   return(invisible(NULL))

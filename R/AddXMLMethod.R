@@ -165,7 +165,7 @@ AddXML.eulerr <- function(x, file) {
 #' @exportS3Method AddXML ggplot
 AddXML.ggplot <- function(x, file) {
   grid.force()
-  xs <- .VIstruct.ggplot(x)
+  xs <- .VIStructGGPlot(x)
   doc <- .AddXMLDocument("ggplot")
   root <- XML::xmlRoot(doc)
   annotations <- .AddXMLAddNode(root, "annotations")

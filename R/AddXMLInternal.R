@@ -335,7 +335,7 @@
 
   # Summarise into section when greater than 10 points
   if (numberOfPoints > 5) {
-    mean_sd_num <- data |>
+    meanSdNum <- data |>
       arrange(.data$x) |>
       .AddXMLSummariseGGPlotLayer(function(data) {
         data |>
@@ -422,8 +422,8 @@
         }
         summarizedSectionAnnotation
       },
-      summarizedSectionNum = seq_along(mean_sd_num),
-      summarisedData = mean_sd_num,
+      summarizedSectionNum = seq_along(meanSdNum),
+      summarisedData = meanSdNum,
       SIMPLIFY = FALSE
     )
   } else {
@@ -677,7 +677,7 @@
             }
 
             if (lineCount > summarisedSections) {
-              slope_Range_Median <- .AddXMLSummariseGGPlotLayer(
+              slopeRangeMedian <- .AddXMLSummariseGGPlotLayer(
                 lineData,
                 function(data) {
                   data |>
@@ -707,7 +707,7 @@
             } else {
               summarised <- FALSE
               # This just needs some value for the mapply to loop through correctly
-              slope_Range_Median <- 1:lineCount
+              slopeRangeMedian <- 1:lineCount
             }
 
             splitData <- lineData$x |>
@@ -772,7 +772,7 @@
               },
               i = if (summarised) seq_along(splitData) else 1:lineCount,
               splitIndices = splitData,
-              summary = slope_Range_Median,
+              summary = slopeRangeMedian,
               MoreArgs = list(lineData = lineData),
               SIMPLIFY = FALSE
             ) |>
@@ -1155,27 +1155,27 @@
 
 ## Add components to an annotation
 .AddXMLAddComponents <- function(annotation, nodes) {
-  clone <- function(x) {
+  Clone <- function(x) {
     .AddXMLclone(annotation$component, x$element)
   }
-  lapply(nodes, clone)
+  lapply(nodes, Clone)
 }
 
 ## Add children to an annotation
 .AddXMLAddChildren <- function(annotation, nodes) {
-  clone <- function(x) {
+  Clone <- function(x) {
     if (XML::xmlName(x$element) != "passive") {
       .AddXMLclone(annotation$children, x$element)
     }
   }
-  lapply(nodes, clone)
+  lapply(nodes, Clone)
 }
 
 
 ## Add parent to annotations
 .AddXMLAddParents <- function(parent, nodes) {
-  clone <- function(x) .AddXMLclone(x$parents, parent$element)
-  lapply(nodes, clone)
+  Clone <- function(x) .AddXMLclone(x$parents, parent$element)
+  lapply(nodes, Clone)
 }
 
 

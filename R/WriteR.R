@@ -1,6 +1,6 @@
 .RunWriteRExecutable <- function(file = NULL) {
   shell(
-    paste0(Sys.which("WriteR"), .ifelse(is.null(file), "", file)),
+    paste0(Sys.which("WriteR"), .Ifelse(is.null(file), "", file)),
     wait = FALSE
   )
 }
@@ -50,7 +50,7 @@ WriteR <-
                 package = "BrailleR"
               )),
               '" ',
-              .ifelse(is.null(file), "", file)
+              .Ifelse(is.null(file), "", file)
             ),
             wait = FALSE
           )

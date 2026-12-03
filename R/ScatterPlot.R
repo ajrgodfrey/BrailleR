@@ -40,17 +40,17 @@ ScatterPlot <- function(.data, x, y = NULL, base = FALSE, ...) {
     Out <- list()
     Out$data <- .CleanData4TwoWayPlot(x, y)
     Out$ExtraArgs <- .GrabExtraArgs(MC)
-    Out$ExtraArgs$xlab <- MC$xlab <- .ifelse(
+    Out$ExtraArgs$xlab <- MC$xlab <- .Ifelse(
       is.null(MC$xlab),
       as.character(MC$x),
       MC$xlab
     )
-    Out$ExtraArgs$ylab <- MC$ylab <- .ifelse(
+    Out$ExtraArgs$ylab <- MC$ylab <- .Ifelse(
       is.null(MC$ylab),
       as.character(MC$y),
       MC$ylab
     )
-    Out <- .checkTextLabels(MC, Out)
+    Out <- .CheckTextLabels(MC, Out)
     MC[[1L]] <- quote(graphics::plot)
     MC$x <- Out$data$x
     MC$y <- Out$data$y
@@ -78,17 +78,17 @@ FittedLinePlot <- function(.data, x, y, line.col = 2, base = FALSE, ...) {
       col = line.col
     )
     Out$ExtraArgs <- .GrabExtraArgs(MC)
-    Out$ExtraArgs$xlab <- MC$xlab <- .ifelse(
+    Out$ExtraArgs$xlab <- MC$xlab <- .Ifelse(
       is.null(MC$xlab),
       as.character(MC$x),
       MC$xlab
     )
-    Out$ExtraArgs$ylab <- MC$ylab <- .ifelse(
+    Out$ExtraArgs$ylab <- MC$ylab <- .Ifelse(
       is.null(MC$ylab),
       as.character(MC$y),
       MC$ylab
     )
-    Out <- .checkTextLabels(MC, Out)
+    Out <- .CheckTextLabels(MC, Out)
     MC$x <- Out$data$x
     MC$y <- Out$data$y
     MC$line.col <- NULL
@@ -168,7 +168,7 @@ plot.scatterplot <- print.fittedlineplot <- print.scatterplot <- plot.fittedline
 }
 
 
-.checkTextLabels <- function(MC, Out) {
+.CheckTextLabels <- function(MC, Out) {
   if (length(MC$main) > 0) {
     Out$ExtraArgs$main <- as.character(MC$main)
   } else {

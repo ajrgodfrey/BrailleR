@@ -1,6 +1,6 @@
 ### Internal functions for base R plots
 
-.getGraphName <- function(
+.GetGraphName <- function(
   graph,
   titlePreamble = "With the title:",
   noTitleMessage = "With no title"
@@ -115,15 +115,15 @@ VI.boxplot <-
       ' printed ',
       x$VertHorz,
       '\n',
-      .getGraphName(x),
+      .GetGraphName(x),
       '\n',
-      .ifelse(
+      .Ifelse(
         length(x$ExtraArgs$xlab) > 0,
         InQuotes(x$ExtraArgs$xlab),
         'No label'
       ),
       ' appears on the x-axis.\n',
-      .ifelse(
+      .Ifelse(
         length(x$ExtraArgs$ylab) > 0,
         paste0('"', x$ExtraArgs$ylab, '"'),
         'No label'
@@ -160,14 +160,14 @@ VI.boxplot <-
         'is',
         round(100 * (x$stats[3, i] - x$stats[2, i]) / BoxLength, 0),
         '% from the',
-        .ifelse(x$horizontal, 'left', 'lower'),
+        .Ifelse(x$horizontal, 'left', 'lower'),
         'end of the box to the',
-        .ifelse(x$horizontal, 'right', 'upper'),
+        .Ifelse(x$horizontal, 'right', 'upper'),
         'end.\n'
       )
       cat(
         'The',
-        .ifelse(x$horizontal, 'right', 'upper'),
+        .Ifelse(x$horizontal, 'right', 'upper'),
         'whisker is',
         round(
           (x$stats[5, i] -
@@ -176,7 +176,7 @@ VI.boxplot <-
           2
         ),
         'times the length of the',
-        .ifelse(x$horizontal, 'left', 'lower'),
+        .Ifelse(x$horizontal, 'left', 'lower'),
         'whisker.\n'
       )
     }
@@ -215,7 +215,7 @@ VI.dotplot <-
       ' printed ',
       x$VertHorz,
       '\n',
-      .getGraphName(x),
+      .GetGraphName(x),
       '\n'
     ))
     if (!is.null(x$ExtraArgs$dlab) || !is.null(x$ExtraArgs$glab)) {
@@ -228,7 +228,7 @@ VI.dotplot <-
           'No label'
         ),
         ' appears on the x-axis.\n',
-        .ifelse(
+        .Ifelse(
           length(x$ExtraArgs$ylab) > 0,
           paste0('"', x$ExtraArgs$ylab, '"'),
           'No label'
@@ -264,13 +264,13 @@ VI.histogram <-
   function(x, Describe = FALSE, ...) {
     cat(paste0(
       'This is a histogram, with the title: ',
-      .getGraphName(
+      .GetGraphName(
         x,
         titlePreamble = "with the title:",
         noTitleMessage = "with no title"
       ),
       '\n',
-      .ifelse(
+      .Ifelse(
         length(x$ExtraArgs$xlab) > 0,
         InQuotes(x$ExtraArgs$xlab),
         InQuotes(x$xname)
@@ -504,15 +504,15 @@ VI.qcc <- function(x, ...) {
     "Data for",
     length(x$statistics),
     "subgroups of",
-    .ifelse(SubgroupSizesConst, "equal", "varying"),
+    .Ifelse(SubgroupSizesConst, "equal", "varying"),
     "size are marked."
   )
-  CenterText <- .ifelse(
+  CenterText <- .Ifelse(
     length(x$center) == 1,
     paste0("The center line is marked at ", signif(x$center, 4), "."),
     "There is more than one center line."
   )
-  CLText <- .ifelse(
+  CLText <- .Ifelse(
     length(x$limits) == 2,
     paste0(
       "The LCL is at ",
@@ -526,19 +526,19 @@ VI.qcc <- function(x, ...) {
   NoBL <- length(x$violations$beyond.limits)
   BLText <- paste(
     "There",
-    .ifelse(NoBL == 1, "is", "are"),
-    .ifelse(NoBL == 0, "no", NoBL),
-    .ifelse(NoBL == 1, "point", "points"),
+    .Ifelse(NoBL == 1, "is", "are"),
+    .Ifelse(NoBL == 0, "no", NoBL),
+    .Ifelse(NoBL == 1, "point", "points"),
     "that breach the control limits."
   )
   NoVR <- length(x$violations$violating.runs)
   VRText <- paste0(
     "There ",
-    .ifelse(NoVR == 1, "is", "are"),
+    .Ifelse(NoVR == 1, "is", "are"),
     " ",
-    .ifelse(NoVR == 0, "no", NoVR),
+    .Ifelse(NoVR == 0, "no", NoVR),
     " violating run",
-    .ifelse(NoVR == 1, "", "s"),
+    .Ifelse(NoVR == 1, "", "s"),
     "."
   )
 

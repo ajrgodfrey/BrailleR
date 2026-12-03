@@ -73,13 +73,13 @@
 
 
 .FileCreated <- function(file = NULL, where = "in your MyBrailleR directory.") {
-  NewFile <- .ifelse(is.null(file), "A new file", file)
+  NewFile <- .Ifelse(is.null(file), "A new file", file)
   message(NewFile, " has been created ", where)
   return(invisible(NULL))
 }
 
 .FileUpdated <- function(file = NULL, where = "in your MyBrailleR directory.") {
-  NewFile <- .ifelse(is.null(file), "The specified", file)
+  NewFile <- .Ifelse(is.null(file), "The specified", file)
   message(NewFile, " has been updated ", where)
   return(invisible(NULL))
 }
@@ -139,7 +139,7 @@
 
 
 .NewFile <- function(file = NULL) {
-  NewFile <- .ifelse(is.null(file), "", file)
+  NewFile <- .Ifelse(is.null(file), "", file)
   message(NewFile, " has been created in your working directory.")
   return(invisible(NULL))
 }
@@ -189,7 +189,7 @@
     "The BrailleR.",
     option,
     " option has been updated",
-    .ifelse(is.null(to), "", paste0("to ", to)),
+    .Ifelse(is.null(to), "", paste0("to ", to)),
     "."
   )
   return(invisible(NULL))

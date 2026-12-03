@@ -125,12 +125,12 @@ UniDesc <-
 
     # make sure there is a filename to write the markdown to.
     if (is.null(Filename)) {
-      Filename <- paste0(.simpleCap(ResponseName), "-UniDesc.Rmd")
+      Filename <- paste0(.SimpleCap(ResponseName), "-UniDesc.Rmd")
     }
 
     # Start writing mark down here.
     if (is.null(Title)) {
-      Title <- paste0('Univariate analysis for ', .simpleCap(ResponseName))
+      Title <- paste0('Univariate analysis for ', .SimpleCap(ResponseName))
     }
 
     cat(
@@ -151,7 +151,7 @@ opts_chunk$set(dev=c("png", "pdf", "postscript", "svg"))
 opts_chunk$set(comment="", echo=FALSE, fig.path="',
         Folder,
         '/',
-        .simpleCap(ResponseName),
+        .SimpleCap(ResponseName),
         '-", fig.width=7)
 ```  
 
@@ -328,7 +328,7 @@ Value | `r ',
           ', xlab="',
           ResponseName,
           '", main="Histogram of ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '")',
           VICloseText
         ),
@@ -345,7 +345,7 @@ Value | `r ',
           'boxplot(',
           ResponseName,
           ', horizontal=TRUE, main = "Boxplot of ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '")',
           VICloseText
         ),
@@ -356,7 +356,7 @@ Value | `r ',
 
       #cat("\n### Density plot    \n", file=Filename, append=TRUE)
       #GraphHead("Density")
-      #cat(paste0('density(', ResponseName, ', na.rm=TRUE, main = "Density plot for ', .simpleCap(ResponseName), '")'), file=Filename, a#ppend=TRUE)
+      #cat(paste0('density(', ResponseName, ', na.rm=TRUE, main = "Density plot for ', .SimpleCap(ResponseName), '")'), file=Filename, a#ppend=TRUE)
       #CloseChunk()
       #MyDensity=plot(density(x, xlab=ResponseName)
       #cat(paste0("The title put on this density plot was: Density plot of",ResponseName,"\n"))
@@ -448,7 +448,7 @@ print(xtable(Results, caption=TabCapt, label=\"',
           'qqnorm(',
           ResponseName,
           ', main = "Normality Plot for ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           '")\nqqline(',
           ResponseName,
           ')'

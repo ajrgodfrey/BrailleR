@@ -55,7 +55,7 @@ MakeBatch <-
   function(file = NULL, static = FALSE) {
     if (interactive()) {
       if (.Platform$OS.type == "windows") {
-        RHome <- .ifelse(
+        RHome <- .Ifelse(
           static,
           paste0('"', gsub("/", "\\\\", R.home())),
           paste0(.FindRInstallPathText, '"%InstallPath%')

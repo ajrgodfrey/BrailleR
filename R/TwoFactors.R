@@ -140,7 +140,7 @@ TwoFactors <-
           '.',
           Factor2Name,
           '-TwoFactors',
-          .ifelse(Inter, "WithInt", "NoInt"),
+          .Ifelse(Inter, "WithInt", "NoInt"),
           '.Rmd'
         )
     }
@@ -154,9 +154,9 @@ TwoFactors <-
         ResponseName,
         ' as the response variable and the variables ',
         Factor1Name,
-        .ifelse(Inter, ", ", " and "),
+        .Ifelse(Inter, ", ", " and "),
         Factor2Name,
-        .ifelse(Inter, ", and their interaction", ""),
+        .Ifelse(Inter, ", and their interaction", ""),
         ' as factors.
 #### Prepared by ',
         getOption("BrailleR.Author"),
@@ -169,8 +169,8 @@ TwoFactors <-
       paste0(
         '```{r setup, purl=FALSE, include=FALSE}
 ',
-        .ifelse(VI, "library(BrailleR)", ""),
-        .ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
+        .Ifelse(VI, "library(BrailleR)", ""),
+        .Ifelse(Modern, "\nlibrary(tidyverse)\nlibrary(ggfortify)", ""),
         '
 knitr::opts_chunk$set(dev=c("png", "pdf", "postscript", "svg"))
 knitr::opts_chunk$set(echo=FALSE, comment="", fig.path="',
@@ -258,13 +258,13 @@ MyANOVA <- aov(',
         ResponseName,
         '~',
         Factor1Name,
-        .ifelse(Inter, "*", "+"),
+        .Ifelse(Inter, "*", "+"),
         Factor2Name,
         ', data=',
         DataName,
         ')
 ',
-        .ifelse(VI, "VI(MyANOVA)", ""),
+        .Ifelse(VI, "VI(MyANOVA)", ""),
         '
 summary(MyANOVA)
 if(length(unique(Data.n[,3]))!=1){
@@ -272,13 +272,13 @@ MyANOVA2 <- aov(',
         ResponseName,
         '~',
         Factor2Name,
-        .ifelse(Inter, "*", "+"),
+        .Ifelse(Inter, "*", "+"),
         Factor1Name,
         ', data=',
         DataName,
         ')
 ',
-        .ifelse(VI, "VI(MyANOVA2)", ""),
+        .Ifelse(VI, "VI(MyANOVA2)", ""),
         '
 summary(MyANOVA2)
 }
@@ -289,7 +289,7 @@ summary(MyANOVA2)
     )
 
     cat('\n\n## Residual Analysis\n\n', file = Filename, append = TRUE)
-    ResidualText <- .ifelse(
+    ResidualText <- .Ifelse(
       Modern,
       .GetModernStyleResidualText(ModelName = "MyANOVA"),
       .GetOldStyleResidualText(ModelName = "MyANOVA")
@@ -385,7 +385,7 @@ MyHSD <- TukeyHSD(MyANOVA, ordered=TRUE, conf.level=',
           1 - AlphaE,
           ')
 ',
-          .ifelse(VI, 'VI(MyHSD)', ""),
+          .Ifelse(VI, 'VI(MyHSD)', ""),
           '
 MyHSD
 plot( MyHSD )
@@ -431,15 +431,15 @@ ThisTexFile = "',
           Factor1Name,
           '-',
           Factor2Name,
-          .ifelse(Inter, "WithInt", "NoInt"),
+          .Ifelse(Inter, "WithInt", "NoInt"),
           '-ANOVA.tex"
 TabCapt = "Two-way ANOVA for ',
-          .simpleCap(ResponseName),
+          .SimpleCap(ResponseName),
           ' with the group factors ',
-          .simpleCap(Factor1Name),
+          .SimpleCap(Factor1Name),
           ' and ',
-          .simpleCap(Factor2Name),
-          .ifelse(
+          .SimpleCap(Factor2Name),
+          .Ifelse(
             Inter,
             ", as well as their interaction",
             " without their interaction"
