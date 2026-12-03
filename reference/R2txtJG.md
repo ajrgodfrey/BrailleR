@@ -159,11 +159,12 @@ oldwd = getwd()
 on.exit(setwd(oldwd))
 setwd(tempdir())
 txtStart(tempfile())
+#> Warning: txtStart() is deprecated and will be removed in a future release. Please use an R Markdown or Quarto document to capture output instead.
 #> Output being copied to text file,
 #> use txtStop() to end.
 txtComment('This is todays transcript')
 date()
-#> [1] "Thu Dec  3 02:46:46 2026"
+#> [1] "Thu Dec  3 03:07:37 2026"
 x <- rnorm(25)
 summary(x)
 #>     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
@@ -192,7 +193,7 @@ hist(x)
 Sys.Date()
 #> [1] "2026-12-03"
 Sys.time()
-#> [1] "2026-12-03 02:46:46 UTC"
+#> [1] "2026-12-03 03:07:37 UTC"
 txtStop()
 setwd(oldwd)
 # }
