@@ -44,6 +44,11 @@ view=interactive(), cleanup = TRUE, VI_and_Describe = TRUE, ...)
 
   arguments passed on to other methods/functions
 
+## Value
+
+NULL. This function is solely for the purpose of creating SVG and XML
+files and displaying them
+
 ## Details
 
 This function can be thought of as just a shortcut for quickly creating
@@ -60,26 +65,21 @@ More information can be found in the Exploring graphs vignette.
 It has support for some of the base plots however you can consider this
 support deprecated.
 
-## Value
-
-NULL. This function is solely for the purpose of creating SVG and XML
-files and displaying them
-
 ## References
 
 P. Dengler et al. (2011) Scalable vector graphics (SVG) 1.1, second
 edition. W3C recommendation, W3C.
 http://www.w3.org/TR/2011/REC-XML11-20110816/
 
-## Author
-
-A. Jonathan R. Godfrey, Volker Sorge and James A. Thompson
-
 ## See also
 
 [`SVGThis`](http://ajrgodfrey.github.io/BrailleR/reference/SVGThis.md),
 [`AddXML`](http://ajrgodfrey.github.io/BrailleR/reference/AddXMLMethod.md),
 [`BrowseSVG`](http://ajrgodfrey.github.io/BrailleR/reference/BrowseSVG.md)
+
+## Author
+
+A. Jonathan R. Godfrey, Volker Sorge and James A. Thompson
 
 ## Examples
 

@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Analysis for a continuous response for one group factor</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/OneFactor.R" class="external-link"><code>R/OneFactor.R</code></a></small>
       <div class="d-none name"><code>OneFactor.Rd</code></div>
     </div>
 
@@ -48,64 +48,75 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">OneFactor</span><span class="op">(</span><span class="va">Response</span>, <span class="va">Factor</span>, Data <span class="op">=</span> <span class="cn">NULL</span>, HSD <span class="op">=</span> <span class="cn">TRUE</span>, AlphaE <span class="op">=</span> <span class="fl">0.05</span>, </span>
-<span>Filename <span class="op">=</span> <span class="cn">NULL</span>, Folder <span class="op">=</span> <span class="cn">NULL</span>, </span>
-<span>VI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"BrailleR.VI"</span><span class="op">)</span>, Latex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"BrailleR.Latex"</span><span class="op">)</span>, </span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">OneFactor</span><span class="op">(</span><span class="va">Response</span>, <span class="va">Factor</span>, Data <span class="op">=</span> <span class="cn">NULL</span>, HSD <span class="op">=</span> <span class="cn">TRUE</span>, AlphaE <span class="op">=</span> <span class="fl">0.05</span>,</span>
+<span>Filename <span class="op">=</span> <span class="cn">NULL</span>, Folder <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>VI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"BrailleR.VI"</span><span class="op">)</span>, Latex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"BrailleR.Latex"</span><span class="op">)</span>,</span>
 <span>View <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"BrailleR.View"</span><span class="op">)</span>, Modern<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-response">Response<a class="anchor" aria-label="anchor" href="#arg-response"></a></dt>
 <dd><p>Name of the continuous response variable.</p></dd>
 
-  <dt id="arg-factor">Factor<a class="anchor" aria-label="anchor" href="#arg-factor"></a></dt>
+
+<dt id="arg-factor">Factor<a class="anchor" aria-label="anchor" href="#arg-factor"></a></dt>
 <dd><p>The grouping factor.</p></dd>
 
-  <dt id="arg-data">Data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
+
+<dt id="arg-data">Data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
 <dd><p>The data.frame that contains both the response and the factor.</p></dd>
 
-  <dt id="arg-hsd">HSD<a class="anchor" aria-label="anchor" href="#arg-hsd"></a></dt>
+
+<dt id="arg-hsd">HSD<a class="anchor" aria-label="anchor" href="#arg-hsd"></a></dt>
 <dd><p>Logical: Should Tukey's HSD be evaluated for the data?</p></dd>
 
-  <dt id="arg-alphae">AlphaE<a class="anchor" aria-label="anchor" href="#arg-alphae"></a></dt>
+
+<dt id="arg-alphae">AlphaE<a class="anchor" aria-label="anchor" href="#arg-alphae"></a></dt>
 <dd><p>The family-wise Type I error rate for Tukey's HSD calculations.</p></dd>
 
-  <dt id="arg-filename">Filename<a class="anchor" aria-label="anchor" href="#arg-filename"></a></dt>
+
+<dt id="arg-filename">Filename<a class="anchor" aria-label="anchor" href="#arg-filename"></a></dt>
 <dd><p>Name of the Rmarkdown and HTML files to be created. A default will be created that uses the names of the variables if this is left set to NULL.</p></dd>
 
-  <dt id="arg-folder">Folder<a class="anchor" aria-label="anchor" href="#arg-folder"></a></dt>
+
+<dt id="arg-folder">Folder<a class="anchor" aria-label="anchor" href="#arg-folder"></a></dt>
 <dd><p>Name of the folder to store graph and LaTeX files. A default will be created based on the name of the data.frame being used.</p></dd>
 
-  <dt id="arg-vi">VI<a class="anchor" aria-label="anchor" href="#arg-vi"></a></dt>
+
+<dt id="arg-vi">VI<a class="anchor" aria-label="anchor" href="#arg-vi"></a></dt>
 <dd><p>Logical: Should the VI method for blind users be employed?</p></dd>
 
-  <dt id="arg-latex">Latex<a class="anchor" aria-label="anchor" href="#arg-latex"></a></dt>
+
+<dt id="arg-latex">Latex<a class="anchor" aria-label="anchor" href="#arg-latex"></a></dt>
 <dd><p>Logical: Should the tabulated sections be saved in LaTeX format?</p></dd>
 
-  <dt id="arg-view">View<a class="anchor" aria-label="anchor" href="#arg-view"></a></dt>
+
+<dt id="arg-view">View<a class="anchor" aria-label="anchor" href="#arg-view"></a></dt>
 <dd><p>Logical: Should the HTML file be opened for inspection?</p></dd>
 
-  <dt id="arg-modern">Modern<a class="anchor" aria-label="anchor" href="#arg-modern"></a></dt>
+
+<dt id="arg-modern">Modern<a class="anchor" aria-label="anchor" href="#arg-modern"></a></dt>
 <dd><p>Logical: Should the graphics be created using ggplot?</p></dd>
 
 </dl></div>
-    <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This function writes an R markdown file that is knitted into HTML and purled into an R script. All graphs are saved in subdirectories in png, eps, pdf and svg formats. Tabulated results are stored in files suitable for importing into LaTeX documents.</p>
-    </div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>This function is used for creation of the files saved in the working directory and a few of its subdirectories.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>A. Jonathan R. Godfrey and Timothy P. Bilton</p>
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>This function writes an R markdown file that is knitted into HTML and purled into an R script. All graphs are saved in subdirectories in png, eps, pdf and svg formats. Tabulated results are stored in files suitable for importing into LaTeX documents.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other convenience functions can be investigated via their help pages. See <code><a href="UniDesc.html">UniDesc</a></code>, <code><a href="OnePredictor.html">OnePredictor</a></code>, and <code><a href="TwoFactors.html">TwoFactors</a></code></p></div>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>A. Jonathan R. Godfrey and Timothy P. Bilton</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -22,6 +22,12 @@ hist(x, ...)
 
   additional arguments passed on to the plotting function.
 
+## Value
+
+An object of class histogram as per the `hist()` function from the
+graphics package, with the addition of any calls to the main title or
+axis labels.
+
 ## Details
 
 This function masks the function of the same name in the graphics
@@ -34,21 +40,11 @@ to gain a more detailed text description of the histogram. See the help
 page for the graphics::hist() function to get a more complete
 description of histogram creation.
 
-## Value
-
-An object of class histogram as per the `hist()` function from the
-graphics package, with the addition of any calls to the main title or
-axis labels.
-
 ## References
 
 Godfrey, A.J.R. (2013) ‘Statistical Software from a Blind Person's
 Perspective: R is the Best, but we can make it better’, The R Journal
 5(1), pp73-79.
-
-## Author
-
-A. Jonathan R. Godfrey
 
 ## See also
 
@@ -56,6 +52,10 @@ The base R implementation of the
 [`hist`](https://rdrr.io/r/graphics/hist.html) function should be
 consulted, using the entry in the
 [graphics](https://rdrr.io/r/graphics/graphics-package.html) package
+
+## Author
+
+A. Jonathan R. Godfrey
 
 ## Examples
 

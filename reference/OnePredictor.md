@@ -7,9 +7,9 @@ simple linear model.
 ## Usage
 
 ``` r
-OnePredictor(Response, Predictor, Data = NULL, 
-    Filename = NULL, Folder = NULL, 
-    VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"), 
+OnePredictor(Response, Predictor, Data = NULL,
+    Filename = NULL, Folder = NULL,
+    VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"),
    View = getOption("BrailleR.View"), Modern=TRUE)
 ```
 
@@ -54,21 +54,17 @@ OnePredictor(Response, Predictor, Data = NULL,
 
   Logical: Should the graphics be created using ggplot?
 
+## Value
+
+This function is used for creation of the files saved in the working
+directory and a few of its subdirectories.
+
 ## Details
 
 This function writes an R markdown file that is knitted into HTML and
 purled into an R script. All graphs are saved in subdirectories in png,
 eps, pdf and svg formats. Tabulated results can be stored in files
 suitable for importing into LaTeX documents.
-
-## Value
-
-This function is used for creation of the files saved in the working
-directory and a few of its subdirectories.
-
-## Author
-
-A. Jonathan R. Godfrey and Timothy P. Bilton
 
 ## See also
 
@@ -78,3 +74,7 @@ See
 [`OneFactor`](http://ajrgodfrey.github.io/BrailleR/reference/OneFactor.md),
 and
 [`TwoFactors`](http://ajrgodfrey.github.io/BrailleR/reference/TwoFactors.md)
+
+## Author
+
+A. Jonathan R. Godfrey and Timothy P. Bilton

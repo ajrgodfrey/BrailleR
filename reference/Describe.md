@@ -36,6 +36,12 @@ Describe(x,VI=FALSE, whichLayer=NULL, ...)
 
   other arguments, currently ignored
 
+## Value
+
+A description in the format of a list. It will have the title, general
+info and RHints. If multiple layers of a ggplot are being described then
+it will be a list of descriptions for each layer.
+
 ## Details
 
 Describe() is for explaining how a given type of graph appears to a
@@ -49,12 +55,6 @@ specific information for specific information see
 
 Unlike [`VI()`](http://ajrgodfrey.github.io/BrailleR/reference/VI.md)
 and ggplot Describe needs to be explicitly called to show its output.
-
-## Value
-
-A description in the format of a list. It will have the title, general
-info and RHints. If multiple layers of a ggplot are being described then
-it will be a list of descriptions for each layer.
 
 ## Author
 

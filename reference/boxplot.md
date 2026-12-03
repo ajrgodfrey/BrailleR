@@ -22,6 +22,14 @@ boxplot(x, ...)
 
   additional arguments passed on to the plotting function.
 
+## Value
+
+An object of class boxplot. This class is just a placeholder for the
+contents of the object used to create a boxplot which would otherwise
+not be stored in a usable format. The class is not intended for the
+user; it is a tool that enables the BrailleR package to deliver a
+readable text version of the plot.
+
 ## Details
 
 This function masks the function of the same name in the graphics
@@ -35,13 +43,12 @@ page for the
 [`graphics::boxplot()`](https://rdrr.io/r/graphics/boxplot.html)
 function to get a more complete description of boxplot creation.
 
-## Value
+## Note
 
-An object of class boxplot. This class is just a placeholder for the
-contents of the object used to create a boxplot which would otherwise
-not be stored in a usable format. The class is not intended for the
-user; it is a tool that enables the BrailleR package to deliver a
-readable text version of the plot.
+I would love to see this function become redundant. This will happen if
+the extra functionality is included in the `boxplot()` function in the
+graphics package. This should be possible as the user experience will
+not be any different, no matter if the user is blind or sighted.
 
 ## References
 
@@ -50,23 +57,16 @@ in: Godfrey, A.J.R. (2013) ‘Statistical Software from a Blind Person's
 Perspective: R is the Best, but we can make it better’, The R Journal
 5(1), pp73-79.
 
-## Author
-
-A. Jonathan R. Godfrey
-
-## Note
-
-I would love to see this function become redundant. This will happen if
-the extra functionality is included in the `boxplot()` function in the
-graphics package. This should be possible as the user experience will
-not be any different, no matter if the user is blind or sighted.
-
 ## See also
 
 The base R implementation of the
 [`boxplot`](https://rdrr.io/r/graphics/boxplot.html) function should be
 consulted; see the entry in the
 [graphics](https://rdrr.io/r/graphics/graphics-package.html) package
+
+## Author
+
+A. Jonathan R. Godfrey
 
 ## Examples
 

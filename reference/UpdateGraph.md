@@ -17,7 +17,7 @@ YLab(graph, label = NULL)
 
 ## Arguments
 
-- graph,object:
+- graph, object:
 
   The graph object to be updated.
 
@@ -31,15 +31,15 @@ YLab(graph, label = NULL)
 
   the set of parameters to be altered.
 
-## Details
-
-Specify the label to be an empty text string if the desire is to delete
-the current label.
-
 ## Value
 
 The graph object will be updated in the global environment if a new
 value is assigned.
+
+## Details
+
+Specify the label to be an empty text string if the desire is to delete
+the current label.
 
 ## Author
 
@@ -58,7 +58,7 @@ op = par(mfcol=c(3,2))
 
 #test2 = TimeSeriesPlot(x=Ozone, base=TRUE)
 # using the update method
-#update(test2, main="important title", sub="subtitles aren't always present", ylab="Ozone (ppb)") 
+#update(test2, main="important title", sub="subtitles aren't always present", ylab="Ozone (ppb)")
 # finally, change the graph to use different plotting characters/line types
 #update(test2) # to fix
 par(op)

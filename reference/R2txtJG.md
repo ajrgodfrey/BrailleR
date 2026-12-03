@@ -71,6 +71,12 @@ txtSkip(expr)
   An expression to be executed without being included in `file` or
   `cmdfile`
 
+## Value
+
+Most of these commands do not return anything of use. The exception is:
+
+`txtSkip` returns the value of `expr`.
+
 ## Details
 
 These functions are used to create transcript/command files of your R
@@ -120,21 +126,6 @@ The `txtSkip` function will run the code in `expr` but will not include
 the commands or results in the transcript file (this can be used for
 side computations, or requests for help).
 
-## Value
-
-Most of these commands do not return anything of use. The exception is:
-
-`txtSkip` returns the value of `expr`.
-
-## Author
-
-Greg Snow, <greg.snow@imail.org> is the original author, but Jonathan
-Godfrey <a.j.godfrey@massey.ac.nz> is responsible for the implementation
-in the BrailleR package (including the `txtOut()` function), and should
-therefore be your first point of contact with any problems. If you find
-the functions useful, you may wish to send a vote of thanks in Greg's
-direction.
-
 ## Note
 
 These commands do not do any fancy formatting of output, just what you
@@ -151,6 +142,15 @@ Do not use these functions in combination with the R2HTML package or
 [`Sweave`](https://rdrr.io/r/utils/Sweave.html), the odfWeave package,
 the R2HTML package, the R2wd package
 
+## Author
+
+Greg Snow, <greg.snow@imail.org> is the original author, but Jonathan
+Godfrey <a.j.godfrey@massey.ac.nz> is responsible for the implementation
+in the BrailleR package (including the `txtOut()` function), and should
+therefore be your first point of contact with any problems. If you find
+the functions useful, you may wish to send a vote of thanks in Greg's
+direction.
+
 ## Examples
 
 ``` r
@@ -164,7 +164,7 @@ txtStart(tempfile())
 #> use txtStop() to end.
 txtComment('This is todays transcript')
 date()
-#> [1] "Thu Dec  3 03:07:37 2026"
+#> [1] "Thu Dec  3 04:25:43 2026"
 x <- rnorm(25)
 summary(x)
 #>     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
@@ -193,7 +193,7 @@ hist(x)
 Sys.Date()
 #> [1] "2026-12-03"
 Sys.time()
-#> [1] "2026-12-03 03:07:37 UTC"
+#> [1] "2026-12-03 04:25:43 UTC"
 txtStop()
 setwd(oldwd)
 # }

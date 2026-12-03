@@ -7,9 +7,9 @@ number of graphs and tables relevant for the analysis.
 ## Usage
 
 ``` r
-OneFactor(Response, Factor, Data = NULL, HSD = TRUE, AlphaE = 0.05, 
-Filename = NULL, Folder = NULL, 
-VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"), 
+OneFactor(Response, Factor, Data = NULL, HSD = TRUE, AlphaE = 0.05,
+Filename = NULL, Folder = NULL,
+VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"),
 View = getOption("BrailleR.View"), Modern=TRUE)
 ```
 
@@ -62,21 +62,17 @@ View = getOption("BrailleR.View"), Modern=TRUE)
 
   Logical: Should the graphics be created using ggplot?
 
+## Value
+
+This function is used for creation of the files saved in the working
+directory and a few of its subdirectories.
+
 ## Details
 
 This function writes an R markdown file that is knitted into HTML and
 purled into an R script. All graphs are saved in subdirectories in png,
 eps, pdf and svg formats. Tabulated results are stored in files suitable
 for importing into LaTeX documents.
-
-## Value
-
-This function is used for creation of the files saved in the working
-directory and a few of its subdirectories.
-
-## Author
-
-A. Jonathan R. Godfrey and Timothy P. Bilton
 
 ## See also
 
@@ -86,3 +82,7 @@ See
 [`OnePredictor`](http://ajrgodfrey.github.io/BrailleR/reference/OnePredictor.md),
 and
 [`TwoFactors`](http://ajrgodfrey.github.io/BrailleR/reference/TwoFactors.md)
+
+## Author
+
+A. Jonathan R. Godfrey and Timothy P. Bilton

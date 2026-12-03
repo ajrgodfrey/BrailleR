@@ -9,6 +9,11 @@ wanting to set the options for using the BrailleR package.
 GetGoing()
 ```
 
+## Value
+
+NULL. This function is a tool for executing other functions that will
+set options and setup the package according to the user's wants.
+
 ## Details
 
 Defaults are offered for all questions so that pressing \<Enter\> means
@@ -17,15 +22,6 @@ respectively; the short form T or F is also allowed.
 
 The user can also choose to perform various setup tasks using this
 interface.
-
-## Value
-
-NULL. This function is a tool for executing other functions that will
-set options and setup the package according to the user's wants.
-
-## Author
-
-A. Jonathan R. Godfrey
 
 ## See also
 
@@ -39,3 +35,7 @@ chosen.
 
 The setup functionality can be reviewed at
 [`MakeBatch`](http://ajrgodfrey.github.io/BrailleR/reference/MakeBatch.md).
+
+## Author
+
+A. Jonathan R. Godfrey

@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Spell checking a file or all files within a specified folder</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/SpellCheckFiles.R" class="external-link"><code>R/SpellCheckFiles.R</code></a></small>
       <div class="d-none name"><code>SpellCheckFiles.Rd</code></div>
     </div>
 
@@ -48,8 +48,8 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">SpellCheckFiles</span><span class="op">(</span>file <span class="op">=</span> <span class="st">"."</span>, ignore <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>, </span>
-<span>    local.ignore <span class="op">=</span> <span class="cn">TRUE</span>, global.ignore <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> </span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">SpellCheckFiles</span><span class="op">(</span>file <span class="op">=</span> <span class="st">"."</span>, ignore <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>    local.ignore <span class="op">=</span> <span class="cn">TRUE</span>, global.ignore <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'wordlist'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
@@ -78,6 +78,7 @@
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>the object to be printed</p></dd>
 
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>other parameters pass to the print method</p></dd>
 
@@ -91,12 +92,12 @@
     <p>The global list of words to be ignored needs to be saved in the user's MyBrailleR folder. It can be updated as often as the user likes. It should have one word per line, and contain no space, tab or punctuation characters.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>A. Jonathan R. Godfrey wrote these functions but leaned heavily on functions found in the devtools package.</p>
-    </div>
-    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>The hunspell package and functions therein.</p></div>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>A. Jonathan R. Godfrey wrote these functions but leaned heavily on functions found in the devtools package.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

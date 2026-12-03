@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Find a text string in files</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/WhichFile.R" class="external-link"><code>R/WhichFile.R</code></a></small>
       <div class="d-none name"><code>WhichFile.Rd</code></div>
     </div>
 
@@ -53,35 +53,39 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-string">String<a class="anchor" aria-label="anchor" href="#arg-string"></a></dt>
 <dd><p>The text string or regular expression being sought.</p></dd>
 
-  <dt id="arg-folder">Folder<a class="anchor" aria-label="anchor" href="#arg-folder"></a></dt>
+
+<dt id="arg-folder">Folder<a class="anchor" aria-label="anchor" href="#arg-folder"></a></dt>
 <dd><p>The head folder to start searching in.</p></dd>
 
-  <dt id="arg-fixed">fixed<a class="anchor" aria-label="anchor" href="#arg-fixed"></a></dt>
+
+<dt id="arg-fixed">fixed<a class="anchor" aria-label="anchor" href="#arg-fixed"></a></dt>
 <dd><p>Fixed text string or if FALSE, a regular expression that will be passed to grep().</p></dd>
 
-  <dt id="arg-doesexist">DoesExist<a class="anchor" aria-label="anchor" href="#arg-doesexist"></a></dt>
+
+<dt id="arg-doesexist">DoesExist<a class="anchor" aria-label="anchor" href="#arg-doesexist"></a></dt>
 <dd><p>If TRUE, it shows the files that do include the text string of interest; if FALSE, files that lack the search string are returned.</p></dd>
 
 </dl></div>
-    <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Finding a given search string in a pile of text files is time-consuming. Finding which files lack that search string is even harder.</p>
-    </div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A vector of filenames returned as character strings.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>A. Jonathan R. Godfrey in response to a request from CRAN to add missing text to help documentation.</p>
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Finding a given search string in a pile of text files is time-consuming. Finding which files lack that search string is even harder.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
     <p>This search uses readLines() which throws plenty of warnings if the files being searched across do not all end in a blank line.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>A. Jonathan R. Godfrey in response to a request from CRAN to add missing text to help documentation.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

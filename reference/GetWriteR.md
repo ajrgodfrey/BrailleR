@@ -35,6 +35,10 @@ GetWxPython3()
 
   Use the 64 bit version if appropriate.
 
+## Value
+
+NULL. The downloaded file is saved in the user's MyBrailleR folder.
+
 ## Details
 
 This function assumes you have a current internet connection because it
@@ -42,10 +46,6 @@ downloads a File.
 
 The functions will download and install the chosen application. The
 installers are stored in the user's MyBrailleR folder.
-
-## Value
-
-NULL. The downloaded file is saved in the user's MyBrailleR folder.
 
 ## Note
 

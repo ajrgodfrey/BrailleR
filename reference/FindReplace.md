@@ -18,7 +18,7 @@ UseTemplateList(newfile, fileList, find=NULL, replace=NULL)
 
 ## Arguments
 
-- file,fileList:
+- file, fileList:
 
   The external (text) file, template, or list of templates to be
   updated.

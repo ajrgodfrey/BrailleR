@@ -90,6 +90,10 @@ SetSigLevel(alpha, Permanent = interactive(), Local = interactive())
   Should the initial letter of variable names be capitalised in captions
   and filenames? Logical, initially set to TRUE.
 
+## Value
+
+NULL. These functions set package options.
+
 ## Details
 
 More convenience functions for BrailleR users. Most are self
@@ -127,10 +131,6 @@ scientific notation. It is not used for determining significance.
 ## Author
 
 A. Jonathan R. Godfrey
-
-## Value
-
-NULL. These functions set package options.
 
 ## Examples
 

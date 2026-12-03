@@ -40,26 +40,26 @@ GetExampleText(topic, package = NULL, lib.loc = NULL, character.only = FALSE, ou
   an optional filename to save the results into. The default is to use a
   temporary file.
 
+## Value
+
+a vector of character strings each element being one line of the
+examples from the corresponding help topic.
+
 ## Details
 
 The example() code was hacked back to form this utility function. It is
 probably a little heavy for what is needed but it works sufficiently at
 the time of creation.
 
-## Value
+## See also
 
-a vector of character strings each element being one line of the
-examples from the corresponding help topic.
+You may wish to compare this with
+[`example`](https://rdrr.io/r/utils/example.html)
 
 ## Author
 
 The work of Martin Maechler and others got tampered with by A. Jonathan
 R. Godfrey
-
-## See also
-
-You may wish to compare this with
-[`example`](https://rdrr.io/r/utils/example.html)
 
 ## Examples
 

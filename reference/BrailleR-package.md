@@ -19,15 +19,15 @@ content to prepare it for embossing as tactile images.
 | Date:    | 2026-07-20 |
 | License: | GPL-2      |
 
+## References
+
+Godfrey, A.J.R. (2013) “Statistical Software from a Blind Person's
+Perspective: R is the Best, but we can make it better”, The R Journal
+5(1), pp73-79.
+
 ## Author
 
 A. Jonathan R. Godfrey Volker Sorge, Debra Warren, Timothy P. Bilton and
 James Thompson with other contributions.
 
 Maintainer: A. Jonathan R. Godfrey \<a.j.godfrey@massey.ac.nz\>
-
-## References
-
-Godfrey, A.J.R. (2013) “Statistical Software from a Blind Person's
-Perspective: R is the Best, but we can make it better”, The R Journal
-5(1), pp73-79.

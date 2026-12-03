@@ -33,6 +33,11 @@ SVGThis(x, file = "test.svg", createDevice = TRUE, ...)
 
   Arguments to be passed to the methods.
 
+## Value
+
+NULL. This function is solely for the purpose of creating SVG files in
+the current working directory or in a path of the user's choosing.
+
 ## Details
 
 Most of the work of the function is done
@@ -56,11 +61,6 @@ but only works on graphs drawn using the grid package. Any graph created
 using functions from the more common graphics package can be converted
 to the grid package system using the gridGraphics package.
 
-## Value
-
-NULL. This function is solely for the purpose of creating SVG files in
-the current working directory or in a path of the user's choosing.
-
 ## References
 
 P. Murrell and S. Potter (2014) “The gridSVG package” The R Journal 6/1,
@@ -74,13 +74,13 @@ P. Dengler et al. (2011) Scalable vector graphics (SVG) 1.1, second
 edition. W3C recommendation, W3C.
 http://www.w3.org/TR/2011/REC-SVG11-20110816/
 
-## Author
-
-A. Jonathan R. Godfrey, Paul Murrell and James Thompson
-
 ## See also
 
 [`MakeAccessibleSVG`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)
+
+## Author
+
+A. Jonathan R. Godfrey, Paul Murrell and James Thompson
 
 ## Examples
 

@@ -10,17 +10,17 @@ history(max.show = 25, reverse = FALSE, pattern, ...)
 
 ## Arguments
 
-- max.show :
+- max.show:
 
   The maximum number of lines to show. Inf will give all of the
   currently available history.
 
-- reverse :
+- reverse:
 
   logical. If true, the lines are shown in reverse order. Note: this is
   not useful when there are continuation lines.
 
-- pattern :
+- pattern:
 
   A character string to be matched against the lines of the history.
   When supplied, only unique matching lines are shown.
@@ -41,11 +41,11 @@ This function exists because the standard history function in the utils
 package opens the internal pager that cannot be used by a blind person's
 screen reading software.
 
-## Author
-
-Duncan Murdoch, with testing by A. Jonathan R. Godfrey.
-
 ## See also
 
 the original [`history`](https://rdrr.io/r/utils/savehistory.html)
 function.
+
+## Author
+
+Duncan Murdoch, with testing by A. Jonathan R. Godfrey.

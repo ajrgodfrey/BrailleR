@@ -20,6 +20,11 @@ ViewOn()
 ViewOff()
 ```
 
+## Value
+
+Nothing is returned. These functions are only used for their side
+effects.
+
 ## Details
 
 The function names should be fairly self explanatory. `GoBlind()` and
@@ -32,16 +37,11 @@ and `ViewOff()` are for the automatic opening of `HTML` pages created by
 BrailleR functions; and `LatexOn()` and `LatexOff()` control the
 production of tables into LaTeX via the xtable package.
 
-## Value
-
-Nothing is returned. These functions are only used for their side
-effects.
-
-## Author
-
-A. Jonathan R. Godfrey
-
 ## See also
 
 See these settings applied as default arguments to
 [`UniDesc`](http://ajrgodfrey.github.io/BrailleR/reference/UniDesc.md)
+
+## Author
+
+A. Jonathan R. Godfrey

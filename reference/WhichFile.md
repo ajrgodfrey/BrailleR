@@ -29,21 +29,21 @@ WhichFile(String, Folder, fixed = TRUE, DoesExist = TRUE)
   If TRUE, it shows the files that do include the text string of
   interest; if FALSE, files that lack the search string are returned.
 
+## Value
+
+A vector of filenames returned as character strings.
+
 ## Details
 
 Finding a given search string in a pile of text files is time-consuming.
 Finding which files lack that search string is even harder.
 
-## Value
+## Note
 
-A vector of filenames returned as character strings.
+This search uses readLines() which throws plenty of warnings if the
+files being searched across do not all end in a blank line.
 
 ## Author
 
 A. Jonathan R. Godfrey in response to a request from CRAN to add missing
 text to help documentation.
-
-## Note
-
-This search uses readLines() which throws plenty of warnings if the
-files being searched across do not all end in a blank line.

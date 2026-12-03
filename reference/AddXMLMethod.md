@@ -19,6 +19,11 @@ AddXML(x, file)
 
   The XML file to be created.
 
+## Value
+
+NULL. This function is solely for the purpose of creating XML files in
+the current working directory or in a path of the user's choosing.
+
 ## Details
 
 It will create a xml file which has useful information for creating a
@@ -27,24 +32,19 @@ accessible svg graph experience. However for it to work properly the
 the examples it takes a bit of verbose code to use this function. To
 create easy exploration webpages of a graph use `MakeAccessibleSVG`.
 
-## Value
-
-NULL. This function is solely for the purpose of creating XML files in
-the current working directory or in a path of the user's choosing.
-
 ## References
 
 P. Dengler et al. (2011) Scalable vector graphics (SVG) 1.1, second
 edition. W3C recommendation, W3C.
 http://www.w3.org/TR/2011/REC-XML11-20110816/
 
-## Author
-
-Volker Sorge, A. Jonathan R. Godfrey and James Thompson
-
 ## See also
 
 [`MakeAccessibleSVG`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)
+
+## Author
+
+Volker Sorge, A. Jonathan R. Godfrey and James Thompson
 
 ## Examples
 
@@ -78,7 +78,7 @@ AddXML(simpleHist, file = "histogram.xml")
 
 # Close the current PDF graphic device
 dev.off()
-#> agg_record_1ca471978da0 
+#> agg_record_1cd83ce214d8 
 #>                       2 
 
 #Cleaning up afterwards

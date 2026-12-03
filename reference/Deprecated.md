@@ -6,8 +6,8 @@ BrailleR package.
 ## Usage
 
 ``` r
-GetPython27(...) 
-GetWxPython27(...) 
+GetPython27(...)
+GetWxPython27(...)
 
 MakeAllInOneSlide(...)
 MakeSlidy(...)
@@ -20,15 +20,15 @@ MakeSlideShow(...)
 
   cover for unnecessary arguments going to deprecated functions.
 
+## Value
+
+NULL.
+
 ## Details
 
 These functions are redundant.
 
 A message is printed to inform the user if they are called.
-
-## Value
-
-NULL.
 
 ## Author
 

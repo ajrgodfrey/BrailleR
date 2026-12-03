@@ -14,6 +14,10 @@ JoinBlindRUG()
 ThankYou()
 ```
 
+## Value
+
+NULL. These functions are intended for their side effects.
+
 ## Details
 
 You will get an email prepared in your selected email client. If you're
@@ -28,7 +32,3 @@ about BrailleR and where you are studying or working.
 ## Author
 
 A. Jonathan R. Godfrey
-
-## Value
-
-NULL. These functions are intended for their side effects.

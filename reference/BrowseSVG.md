@@ -35,6 +35,10 @@ BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplot_objec
   This is the plot that the svg and XML are based off. If it is included
   than there will be the VI and the Describe information in the webpage.
 
+## Value
+
+NULL. This function exists for its side effects only.
+
 ## Details
 
 A HTML file is written in the current working directory. This HTML file
@@ -46,17 +50,13 @@ directory for it to work.
 It is much easier however to just use the `MakeAccessibleSVG` function
 directly which does it all for you
 
-## Value
+## See also
 
-NULL. This function exists for its side effects only.
+[`MakeAccessibleSVG`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)`, `[`SVGThis`](http://ajrgodfrey.github.io/BrailleR/reference/SVGThis.md)`, `[`AddXML`](http://ajrgodfrey.github.io/BrailleR/reference/AddXMLMethod.md)
 
 ## Author
 
 Volker Sorge and James A. Thompson
-
-## See also
-
-[`MakeAccessibleSVG`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)`, `[`SVGThis`](http://ajrgodfrey.github.io/BrailleR/reference/SVGThis.md)`, `[`AddXML`](http://ajrgodfrey.github.io/BrailleR/reference/AddXMLMethod.md)
 
 ## Examples
 
@@ -73,9 +73,9 @@ svgfile = SVGThis(simpleHist, paste0(file, ".svg"),createDevice=FALSE)
 #> It has x-axis '' with labels -2, -1, 0, 1, 2 and 3.
 #> It has y-axis '' with labels 0.0, 2.5, 5.0, 7.5, 10.0 and 12.5.
 #> The chart is a bar chart with 30 vertical bars.
-xmlfile = AddXML(simpleHist, paste0(file, ".xml")) 
+xmlfile = AddXML(simpleHist, paste0(file, ".xml"))
 dev.off()  # destroy graphics device, now that we're done with it
-#> agg_record_1ca42dff8932 
+#> agg_record_1cd8229f5e10 
 #>                       2 
 
 BrowseSVG(file)

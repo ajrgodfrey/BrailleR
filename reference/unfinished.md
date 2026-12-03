@@ -9,11 +9,6 @@ suitable for blind useRs. For example, the method for a data.frame uses
 a single line for each variable instead of the normal column layout used
 by the `summary` method.
 
-## Details
-
-This is the help page for the VI() functions that are not fully
-functional or below par in some way.
-
 ## Value
 
 This will vary according to the needs of vision impaired useRs and the
@@ -27,6 +22,11 @@ These functions do not create objects as do many R commands.
 Manipulations on the objects created by regular R expressions will need
 those regular expressions issued in addition to those of the VI family
 of functions.
+
+## Details
+
+This is the help page for the VI() functions that are not fully
+functional or below par in some way.
 
 ## Author
 

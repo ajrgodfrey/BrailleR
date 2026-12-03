@@ -11,10 +11,10 @@ the way, via the
 ## Usage
 
 ``` r
-UniDesc(Response = NULL, ResponseName = as.character(match.call()$Response), 
-    Basic = TRUE, Graphs = TRUE, Normality = TRUE, Tests = TRUE, 
+UniDesc(Response = NULL, ResponseName = as.character(match.call()$Response),
+    Basic = TRUE, Graphs = TRUE, Normality = TRUE, Tests = TRUE,
     Title = NULL, Filename = NULL, Folder = ResponseName, Process = TRUE,
-VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"), 
+VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"),
 View = getOption("BrailleR.View"), PValDigits=getOption("BrailleR.PValDigits"))
 ```
 

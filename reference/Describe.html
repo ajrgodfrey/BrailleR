@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Describe method to help visualize plot types.</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/Describe.R" class="external-link"><code>R/Describe.R</code></a></small>
       <div class="d-none name"><code>Describe.Rd</code></div>
     </div>
 
@@ -64,25 +64,28 @@
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>any <span style="R">R</span> object</p></dd>
 
+
 <dt id="arg-vi">VI<a class="anchor" aria-label="anchor" href="#arg-vi"></a></dt>
 <dd><p>Should <code><a href="VI.html">VI()</a></code> be called at the same time</p></dd>
 
+
 <dt id="arg-whichlayer">whichLayer<a class="anchor" aria-label="anchor" href="#arg-whichlayer"></a></dt>
 <dd><p>Only used with Describe.ggplot, if NULL will either display the layer if ggplot has one layer, ask user for input if it is an interactive session or print out all of the layers</p></dd>
+
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>other arguments, currently ignored</p></dd>
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>A description in the format of a list. It will have the title, general info and RHints. If multiple layers of a ggplot are being described then it will be a list of descriptions for each layer.</p>
+    </div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Describe() is for explaining how a given type of graph appears to a sighted person and is intended for use by blind people who do not know how the graph looks. There is room to add hints for displaying the graphs in a more visually appealing manner.</p>
 <p>The text description will only be generic to the plot type and not specific information for specific information see <code><a href="VI.html">VI()</a></code>.</p>
 <p>Unlike <code><a href="VI.html">VI()</a></code> and ggplot Describe needs to be explicitly called to show its output.</p>
-    </div>
-    <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A description in the format of a list. It will have the title, general info and RHints. If multiple layers of a ggplot are being described then it will be a list of descriptions for each layer.</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
@@ -136,6 +139,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> R hints:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> A geom_point by default will by closed black dots. This can be changed with the `shape` parameter, while the size and colour can be changed with the `size` and `colour` parameter. These can be set to categorical variable to visually distinguish the groups </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

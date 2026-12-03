@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Create a standard histogram with a few extra elements added to the output object</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/MaskedFunctions.R" class="external-link"><code>R/MaskedFunctions.R</code></a></small>
       <div class="d-none name"><code>hist.Rd</code></div>
     </div>
 
@@ -53,33 +53,35 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a numeric variable.</p></dd>
 
-  <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>additional arguments passed on to the plotting function.</p></dd>
 
 </dl></div>
     <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This function masks the function of the same name in the <span class="pkg">graphics</span> package. Even though the base R implementation does create an object of class histogram, the object does not store all graphical arguments that are passed to the <code>hist()</code> function. The functionality should be no different at all for anyone who is not using the <code><a href="VI.html">VI()</a></code> function to gain a more detailed text description of the histogram. See the help page for the graphics::hist() function to get a more complete description of histogram creation.</p>
-    </div>
-    <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class histogram as per the <code>hist()</code> function from the <span class="pkg">graphics</span> package, with the addition of any calls to the main title or axis labels.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>This function masks the function of the same name in the <span class="pkg">graphics</span> package. Even though the base R implementation does create an object of class histogram, the object does not store all graphical arguments that are passed to the <code>hist()</code> function. The functionality should be no different at all for anyone who is not using the <code><a href="VI.html">VI()</a></code> function to gain a more detailed text description of the histogram. See the help page for the graphics::hist() function to get a more complete description of histogram creation.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>Godfrey, A.J.R. (2013) ‘Statistical Software from a Blind Person's Perspective: R is the Best, but we can make it better’, The R Journal 5(1), pp73-79.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>A. Jonathan R. Godfrey</p>
-    </div>
-    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>The base R implementation of the <code><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></code> function should be consulted, using  the entry in the <span class="pkg"><a href="https://rdrr.io/r/graphics/graphics-package.html" class="external-link">graphics</a></span> package</p></div>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>A. Jonathan R. Godfrey</p>
     </div>
 
     <div class="section level2">
@@ -199,6 +201,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> mid = 2.25  count = 17 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> mid = 2.75  count = 8 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> mid = 3.25  count = 1</span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

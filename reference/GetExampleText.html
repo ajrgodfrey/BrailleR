@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>extract the example text from a help page</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/GetExampleText.R" class="external-link"><code>R/GetExampleText.R</code></a></small>
       <div class="d-none name"><code>GetExampleText.Rd</code></div>
     </div>
 
@@ -53,38 +53,43 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-topic">topic<a class="anchor" aria-label="anchor" href="#arg-topic"></a></dt>
 <dd><p>name or literal character string: the online help topic the examples of which should be run.</p></dd>
 
-  <dt id="arg-package">package<a class="anchor" aria-label="anchor" href="#arg-package"></a></dt>
+
+<dt id="arg-package">package<a class="anchor" aria-label="anchor" href="#arg-package"></a></dt>
 <dd><p>a character vector giving the package names to look into for the topic, or NULL (the default), when all packages on the search path are used.</p></dd>
 
-  <dt id="arg-lib-loc">lib.loc<a class="anchor" aria-label="anchor" href="#arg-lib-loc"></a></dt>
+
+<dt id="arg-lib-loc">lib.loc<a class="anchor" aria-label="anchor" href="#arg-lib-loc"></a></dt>
 <dd><p>a character vector of directory names of R libraries, or NULL. The default value of NULL corresponds to all libraries currently known. If the default is used, the loaded packages are searched before the libraries.</p></dd>
 
-  <dt id="arg-character-only">character.only<a class="anchor" aria-label="anchor" href="#arg-character-only"></a></dt>
+
+<dt id="arg-character-only">character.only<a class="anchor" aria-label="anchor" href="#arg-character-only"></a></dt>
 <dd><p>a logical indicating whether topic can be assumed to be a character string.</p></dd>
 
-  <dt id="arg-outfile">outFile<a class="anchor" aria-label="anchor" href="#arg-outfile"></a></dt>
+
+<dt id="arg-outfile">outFile<a class="anchor" aria-label="anchor" href="#arg-outfile"></a></dt>
 <dd><p>an optional filename to save the results into. The default is to use a temporary file.</p></dd>
 
 </dl></div>
-    <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The example() code was hacked back to form this utility function. It is probably a little heavy for what is needed but it works sufficiently at the time of creation.</p>
-    </div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>a vector of character strings each element being one line of the examples from the corresponding help topic.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>The work of Martin Maechler and others got tampered with by A. Jonathan R. Godfrey</p>
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The example() code was hacked back to form this utility function. It is probably a little heavy for what is needed but it works sufficiently at the time of creation.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>You may wish to compare this with <code><a href="https://rdrr.io/r/utils/example.html" class="external-link">example</a></code></p></div>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>The work of Martin Maechler and others got tampered with by A. Jonathan R. Godfrey</p>
     </div>
 
     <div class="section level2">
@@ -96,6 +101,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> c(xm, mean(x, trim = 0.10))</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

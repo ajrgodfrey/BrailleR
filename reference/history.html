@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>View the history of the current workspace</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/history.R" class="external-link"><code>R/history.R</code></a></small>
       <div class="d-none name"><code>history.Rd</code></div>
     </div>
 
@@ -53,17 +53,21 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
-<dl><dt id="arg-max-show-">max.show <a class="anchor" aria-label="anchor" href="#arg-max-show-"></a></dt>
+
+
+<dl><dt id="arg-max-show">max.show<a class="anchor" aria-label="anchor" href="#arg-max-show"></a></dt>
 <dd><p>The maximum number of lines to show. Inf will give all of the currently available history.</p></dd>
 
-  <dt id="arg-reverse-">reverse <a class="anchor" aria-label="anchor" href="#arg-reverse-"></a></dt>
+
+<dt id="arg-reverse">reverse<a class="anchor" aria-label="anchor" href="#arg-reverse"></a></dt>
 <dd><p>logical. If true, the lines are shown in reverse order. Note: this is not useful when there are continuation lines.</p></dd>
 
-  <dt id="arg-pattern-">pattern <a class="anchor" aria-label="anchor" href="#arg-pattern-"></a></dt>
+
+<dt id="arg-pattern">pattern<a class="anchor" aria-label="anchor" href="#arg-pattern"></a></dt>
 <dd><p>A character string to be matched against the lines of the history. When supplied, only unique matching lines are shown.</p></dd>
 
-  <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Arguments to be passed to grep when doing the matching.</p></dd>
 
 </dl></div>
@@ -76,12 +80,12 @@
     <p>This function exists because the standard history function in the <span class="pkg">utils</span> package opens the internal pager that cannot be used by a blind person's screen reading software.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>Duncan Murdoch, with testing by  A. Jonathan R. Godfrey.</p>
-    </div>
-    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>the original <code><a href="https://rdrr.io/r/utils/savehistory.html" class="external-link">history</a></code> function.</p></div>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>Duncan Murdoch, with testing by  A. Jonathan R. Godfrey.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

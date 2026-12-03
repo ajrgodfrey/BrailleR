@@ -24,16 +24,16 @@ NewFunction(FunctionName, args = NULL, NArgs = 0)
 
   an integer number of arguments to assign to the function.
 
+## Value
+
+No objects are created in the workspace. The only outcome is the
+template file and a message to let the user know the job was completed.
+
 ## Details
 
 A file is saved in the current working directory that has a template for
 a function with a set of arguments (if supplied). The file still needs
 serious editing before insertion into a package.
-
-## Value
-
-No objects are created in the workspace. The only outcome is the
-template file and a message to let the user know the job was completed.
 
 ## Author
 

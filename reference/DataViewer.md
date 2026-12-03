@@ -37,6 +37,11 @@ DataViewer(x, Update = FALSE, New = NULL, Filename = NULL)
   csv file will be kept. Do not use this function as a shortcut for
   saving csv files.
 
+## Value
+
+If code Update=TRUE and code New=NULL, the original data object is
+overwritten. To create a new object the user must specify code New.
+
 ## Details
 
 The following steps should be taken if the intention is to view and
@@ -49,11 +54,6 @@ then read it back using code
 [read.csv](https://rdrr.io/r/utils/read.table.html)() after it has been
 edited. Users must be aware that factors may not register as such, or
 that character vectors may be interpreted as factors.
-
-## Value
-
-If code Update=TRUE and code New=NULL, the original data object is
-overwritten. To create a new object the user must specify code New.
 
 ## Author
 

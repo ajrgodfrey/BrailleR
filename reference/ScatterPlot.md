@@ -23,7 +23,7 @@ FittedLinePlot(.data, x, y, line.col=2, base=FALSE, ...)
   the data.frame from which variables are drawn. Ignored if using base
   graphics.
 
-- x,y:
+- x, y:
 
   numeric variables. N.B. you must explicitly specify them by naming the
   arguments.
@@ -41,6 +41,16 @@ FittedLinePlot(.data, x, y, line.col=2, base=FALSE, ...)
 
   additional arguments passed on to the plotting function.
 
+## Value
+
+Either:
+
+1.  An object of class scatterplot of fittedlineplot, with the addition
+    of any calls to the main title or axis labels being explicitly
+    stored even if a zero length character string, or
+
+2.  a ggplot object.
+
 ## Details
 
 These wrapper functions will draw the graphics plots for a set of
@@ -50,16 +60,6 @@ FittedLinePlot()
 The original style used base graphics. Given the improved interaction of
 ggplot graphics for BrailleR users, the preferred style from v0.33.0
 onwards was the ggplot style.
-
-## Value
-
-Either:
-
-1\. An object of class scatterplot of fittedlineplot, with the addition
-of any calls to the main title or axis labels being explicitly stored
-even if a zero length character string, or
-
-2\. a ggplot object.
 
 ## References
 

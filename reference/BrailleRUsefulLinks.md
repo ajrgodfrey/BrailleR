@@ -36,10 +36,10 @@ WriteRHome()
 NULL. These functions are for opening a web page and nothing will result
 in the R session.
 
-## Author
-
-A. Jonathan R. Godfrey
-
 ## Details
 
 Google is a key resource, and so should be the R for Data Science book.
+
+## Author
+
+A. Jonathan R. Godfrey

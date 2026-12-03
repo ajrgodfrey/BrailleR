@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>create a dotplot using stripchart</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/dotplots.R" class="external-link"><code>R/dotplots.R</code></a></small>
       <div class="d-none name"><code>dotplot.Rd</code></div>
     </div>
 
@@ -56,29 +56,31 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a vector or formula, where the right hand side of the formula is a factor.</p></dd>
 
-  <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>other graphical parameters including those passed to <code>title</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This function was created as a result of being unable to assign all graphical parameters that are created when a formula is used in <code>stripchart</code>. Users not intending to use the <code>VI</code> method should use <code>stripchart</code> instead.</p>
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>An object of class dotplot. This class is just a placeholder for the contents of the object used to create a boxplot which would otherwise not be stored in a usable format. The class is not intended for the user; it is a tool that enables the BrailleR package to deliver a readable text version of the plot.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>A. Jonathan R. Godfrey</p>
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>This function was created as a result of being unable to assign all graphical parameters that are created when a formula is used in <code>stripchart</code>. Users not intending to use the <code>VI</code> method should use <code>stripchart</code> instead.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>This function is dependent on the <code><a href="https://rdrr.io/r/graphics/stripchart.html" class="external-link">stripchart</a></code> function from the <span class="pkg">graphics</span> package. Consult its help page for more information.</p></div>
     </div>
     <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An object of class dotplot. This class is just a placeholder for the contents of the object used to create a boxplot which would otherwise not be stored in a usable format. The class is not intended for the user; it is a tool that enables the BrailleR package to deliver a readable text version of the plot.</p>
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>A. Jonathan R. Godfrey</p>
     </div>
 
     <div class="section level2">
@@ -98,6 +100,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> 7: 5 7 9 4 1 0 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 8: 7 6 7 3 2 1 </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 9: 19 6 2 2 0 0 </span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

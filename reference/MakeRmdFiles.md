@@ -36,6 +36,11 @@ RemoveBOM(file)
 
   the R script to be processed into the R markdown file.
 
+## Value
+
+NULL. These functions are for creating files in the current working
+directory.
+
 ## Details
 
 The History2Rmd() function was intended for turning a short interactive
@@ -52,17 +57,12 @@ in a folder processed using ProcessAllRmd(). A similar function
 ProcessAllMd() exists to process any plain markdown files which do not
 need knitting.
 
-## Value
-
-NULL. These functions are for creating files in the current working
-directory.
-
-## Author
-
-A. Jonathan R. Godfrey
-
 ## See also
 
 These functions were inspired by the
 [`spin`](https://rdrr.io/pkg/knitr/man/spin.html) functionality of the
 knitr package. You may wish to move onto using it for more features.
+
+## Author
+
+A. Jonathan R. Godfrey

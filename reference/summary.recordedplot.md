@@ -23,11 +23,6 @@ summary(object, ...)
 
   necessary argument for the method; currently ignored
 
-## Details
-
-The outcome of this command must be further processed to give it
-context.
-
 ## Value
 
 A named list of named vectors. Names of list elements are the C function
@@ -36,13 +31,18 @@ the vectors are dependent on which C functions are called, but are the
 argument names as per the R function most closely associated with that C
 call.
 
-## Author
+## Details
 
-Deepayan Sarkar with minor edits from A. Jonathan R. Godfrey
+The outcome of this command must be further processed to give it
+context.
 
 ## See also
 
 to fix
+
+## Author
+
+Deepayan Sarkar with minor edits from A. Jonathan R. Godfrey
 
 ## Examples
 

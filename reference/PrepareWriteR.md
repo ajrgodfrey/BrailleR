@@ -31,6 +31,13 @@ PrepareWriteR(Author = getOption("BrailleR.Author"))
   The style for mathematical content in HTML documents created using
   LaTeX input. Not yet implemented.
 
+## Value
+
+NULL. The `WriteR` function is for your convenience and not for doing
+any work inside an R session. The `TestWX()` function prints results but
+returns nothing. The `TestPython()` function returns a logical to say
+Python can be seen by your system.
+
 ## Details
 
 WriteR needs python and wxPython to run. Error handling for users
@@ -44,18 +51,11 @@ BrailleR installation into the current working directory. You will be
 able to run the WriteR application from there, or move to a folder of
 your choosing.
 
-## Value
-
-NULL. The `WriteR` function is for your convenience and not for doing
-any work inside an R session. The `TestWX()` function prints results but
-returns nothing. The `TestPython()` function returns a logical to say
-Python can be seen by your system.
-
-## Author
-
-A. Jonathan R. Godfrey
-
 ## Note
 
 You must have Python and the associated wxPython installation on your
 system to use the WriteR application.
+
+## Author
+
+A. Jonathan R. Godfrey

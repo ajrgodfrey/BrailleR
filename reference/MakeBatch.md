@@ -26,6 +26,11 @@ MakeAdminBatch()
   Should a fixed version of R be used? It will be the current version if
   set to TRUE or allowed to vary with new installations.
 
+## Value
+
+NULL. The user is informed about the files that are created by way of
+message().
+
 ## Details
 
 These batch files are not for use in an R session. They do need to be
@@ -58,44 +63,40 @@ The path.txt file shows the user what folders are already on the path
 list. The user can review this list and decide to alter the system
 variable if they so choose. The path.txt file has no value otherwise.
 
-## Author
-
-A. Jonathan R. Godfrey with testing by JooYoung Seo
-
 ## Further instructions
 
 Once the RBatch.bat file has been moved to the desired folder that is
 included in the path for your system you can follow the steps below to
 get full value from this functionality.
 
-1\. Open windows explorer, and browse to the folder containing the test
-files.
+1.  Open windows explorer, and browse to the folder containing the test
+    files.
 
-2\. Select the test.R script.
+2.  Select the test.R script.
 
-3\. Under the File menu, look for the item Open with... (This might
-already be a submenu for some users; if so, the last item is Choose
-default program.)
+3.  Under the File menu, look for the item Open with... (This might
+    already be a submenu for some users; if so, the last item is Choose
+    default program.)
 
-4\. We are going to choose to use a program on our computer. Do not go
-looking on the internet to see which program we need.
+4.  We are going to choose to use a program on our computer. Do not go
+    looking on the internet to see which program we need.
 
-5\. You may be able to write a description of the file type. This is an
-R script but it may not yet be registered as such. Providing this detail
-is optional.
+5.  You may be able to write a description of the file type. This is an
+    R script but it may not yet be registered as such. Providing this
+    detail is optional.
 
-6\. When given the chance to browse for the program to open the test.R
-script, browse to the folder where you placed Rbatch.bat and select it.
+6.  When given the chance to browse for the program to open the test.R
+    script, browse to the folder where you placed Rbatch.bat and select
+    it.
 
-7\. When you select OK, the test.R script will be processed by
-RBatch.bat and a new file test.Rout will be created.
+7.  When you select OK, the test.R script will be processed by
+    RBatch.bat and a new file test.Rout will be created.
 
-8\. Open test.Rout in any text editor you like. This file has the
-appearance of an R session window except for some processing time detail
-at the end. You will be able to read the commands that were originally
-in test.R as well as the output from these commands.
+8.  Open test.Rout in any text editor you like. This file has the
+    appearance of an R session window except for some processing time
+    detail at the end. You will be able to read the commands that were
+    originally in test.R as well as the output from these commands.
 
-## Value
+## Author
 
-NULL. The user is informed about the files that are created by way of
-message().
+A. Jonathan R. Godfrey with testing by JooYoung Seo

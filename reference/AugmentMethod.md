@@ -17,14 +17,14 @@ Augment(x)
   a graph object for which a method exists, or the current graphics
   device if set to NULL.
 
-## Details
-
-Ought to be treated as an internal function and not used interactively.
-
 ## Value
 
 The input object is returned with additions to the object. This does not
 break the S3 class.
+
+## Details
+
+Ought to be treated as an internal function and not used interactively.
 
 ## Author
 

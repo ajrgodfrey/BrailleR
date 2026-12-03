@@ -11,13 +11,13 @@ WTF()
 wtf()
 ```
 
-## Author
-
-A. Jonathan R. Godfrey and Paul Murrell.
-
 ## Value
 
 Text describing what BrailleR was able to detect in the graphics window.
+
+## Author
+
+A. Jonathan R. Godfrey and Paul Murrell.
 
 ## Examples
 

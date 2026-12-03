@@ -25,17 +25,17 @@ ShowMe(file = NULL, n=1)
 
   the number of calls to retrieve
 
+## Value
+
+NULL, invisibly; not the output which is either printed to the console
+or the file specified
+
 ## Details
 
 A stack of top level calls and the resulting output is stored, courtesy
 of a setting established on package load. These functions retrieve
 elements from that stack. The ShowMe() function automatically opens the
 file created for immediate viewing.
-
-## Value
-
-NULL, invisibly; not the output which is either printed to the console
-or the file specified
 
 ## Author
 

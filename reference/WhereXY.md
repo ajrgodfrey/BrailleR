@@ -8,13 +8,13 @@ variables.
 ## Usage
 
 ``` r
-WhereXY(x, y = NULL, grid = c(4, 4), xDist = "uniform", 
+WhereXY(x, y = NULL, grid = c(4, 4), xDist = "uniform",
        yDist = xDist, addmargins=TRUE)
 ```
 
 ## Arguments
 
-- x,y:
+- x, y:
 
   vectors of x coordinates. If y is not specified, the function expects
   x to be a two-column matrix with x and y values in columns 1 and 2
@@ -25,7 +25,7 @@ WhereXY(x, y = NULL, grid = c(4, 4), xDist = "uniform",
   pair of values to specify the way the graph is to be split into parts.
   Specify x and then y.
 
-- xDist,yDist:
+- xDist, yDist:
 
   the distribution the variables might be expected to follow. The
   default is to consider uniformly distributed but any alternative text

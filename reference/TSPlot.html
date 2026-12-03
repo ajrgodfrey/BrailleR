@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Create a standard time series plot with a few extra elements added to the output object</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/TSPlot.R" class="external-link"><code>R/TSPlot.R</code></a></small>
       <div class="d-none name"><code>TSPlot.Rd</code></div>
     </div>
 
@@ -59,8 +59,9 @@
 <dd><p>the data.frame from which variables are drawn. Ignored if using base graphics.</p></dd>
 
 
-  <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a numeric variable. N.B. when using base or non ts data you must explicitly specify them by naming this argument.</p></dd>
+
 
 <dt id="arg-base">base<a class="anchor" aria-label="anchor" href="#arg-base"></a></dt>
 <dd><p>Use base style graphics. Default is to use ggplot2 instead.</p></dd>
@@ -69,22 +70,20 @@
 <dt id="arg-time">time<a class="anchor" aria-label="anchor" href="#arg-time"></a></dt>
 <dd><p>a numeric or date variable. Only used by ggplot. This will be the values plotted along the x axis. If it is left at <code>NULL</code> then the x axis will be a sequence from 1 to <code>length(x)</code></p></dd>
 
-  <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>additional arguments passed on to the plotting function.</p></dd>
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>Either:</p><ol><li><p>An object of class tsplot, with the addition of any calls to the main title or axis labels being explicitly stored even if a zero length character string, or</p></li>
+<li><p>A ggplot object.</p></li>
+</ol></div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function was originally designed to be a wrapper that would draw the base graphics plot for a time series. The saved object can be plotted later with a call to <code>plot</code>.</p>
 <p>From v0.33.0 onwards, the function can complete the original intention, but the ggplot2 package's improved  interaction with BrailleR means this is the now the preferred style of plot. This plot wont be plotted by default so you need to expressly call the plot or print method.</p>
-    </div>
-    <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-
-
-<p>Either:</p>
-<p>1. An object of class tsplot, with the addition of any calls to the main title or axis labels being explicitly stored even if a zero length character string, or</p>
-<p>2. A ggplot object.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -126,7 +125,7 @@
 <span class="r-in"><span>   <span class="va">basic</span> <span class="op">=</span> <span class="fu">TimeSeriesPlot</span><span class="op">(</span><span class="va">airquality</span>, x<span class="op">=</span><span class="va">airquality</span><span class="op">$</span><span class="va">Temp</span><span class="op">)</span></span></span>
 <span class="r-in"><span>   <span class="va">basic</span></span></span>
 <span class="r-in"><span>   <span class="co"># ts data</span></span></span>
-<span class="r-in"><span>   <span class="va">withTitle</span> <span class="op">=</span> <span class="fu">TimeSeriesPlot</span><span class="op">(</span><span class="va">UKDriverDeaths</span>,  </span></span>
+<span class="r-in"><span>   <span class="va">withTitle</span> <span class="op">=</span> <span class="fu">TimeSeriesPlot</span><span class="op">(</span><span class="va">UKDriverDeaths</span>,</span></span>
 <span class="r-in"><span>    main <span class="op">=</span> <span class="st">"UK driver deaths"</span>,</span></span>
 <span class="r-in"><span>    sub <span class="op">=</span> <span class="st">"For the month Januaray"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>   <span class="va">withTitle</span></span></span>
@@ -142,6 +141,7 @@
 <span class="r-out co"><span class="r-pr">#&gt;</span> The chart is a set of 1 line.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Line 1 connects 2820 points.</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

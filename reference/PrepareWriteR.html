@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Getting started with WriteR</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/PrepareWriteR.R" class="external-link"><code>R/PrepareWriteR.R</code></a></small>
       <div class="d-none name"><code>PrepareWriteR.Rd</code></div>
     </div>
 
@@ -58,33 +58,36 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-author">Author<a class="anchor" aria-label="anchor" href="#arg-author"></a></dt>
 <dd><p>Your name as you want it to appear in the default text that starts your R markdown documents.</p></dd>
 
+
 <dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>
 <dd><p>The filename you want started. Not implemented yet.</p></dd>
+
 
 <dt id="arg-math">math<a class="anchor" aria-label="anchor" href="#arg-math"></a></dt>
 <dd><p>The style for mathematical content in HTML documents created using LaTeX input. Not yet implemented.</p></dd>
 
 </dl></div>
     <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>NULL. The <code>WriteR</code>  function is for your convenience and not for doing any work inside an R session. The <code>TestWX()</code> function prints results but returns nothing. The <code>TestPython()</code> function returns a logical to say Python can be seen by your system.</p>
+    </div>
+    <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>WriteR needs python and wxPython to run. Error handling for users without these packages installed is not yet incorporated in these functions. Please use <code>TestWX()</code> because it calls <code>TestPython()</code> as its first test.</p>
 <p>The <code>PrepareWriteR()</code>  function writes the settings file (called WriteROptions) for WriteR and copies the files that were part of the BrailleR installation into the current working directory. You will be able to run the WriteR application from there, or move to a folder of your choosing.</p>
     </div>
     <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>NULL. The <code>WriteR</code>  function is for your convenience and not for doing any work inside an R session. The <code>TestWX()</code> function prints results but returns nothing. The <code>TestPython()</code> function returns a logical to say Python can be seen by your system.</p>
+    <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
+    <p>You must have Python and the associated wxPython installation on your system to use the WriteR application.</p>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
     <p>A. Jonathan R. Godfrey</p>
-    </div>
-    <div class="section level2">
-    <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
-    <p>You must have Python and the associated wxPython installation on your system to use the WriteR application.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

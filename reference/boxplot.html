@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Create a standard boxplot with a few extra elements added to the output object</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/MaskedFunctions.R" class="external-link"><code>R/MaskedFunctions.R</code></a></small>
       <div class="d-none name"><code>boxplot.Rd</code></div>
     </div>
 
@@ -53,21 +53,27 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a numeric variable.</p></dd>
 
-  <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>additional arguments passed on to the plotting function.</p></dd>
 
 </dl></div>
+    <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>An object of class boxplot. This class is just a placeholder for the contents of the object used to create a boxplot which would otherwise not be stored in a usable format. The class is not intended for the user; it is a tool that enables the BrailleR package to deliver a readable text version of the plot.</p>
+    </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>This function masks the function of the same name in the <span class="pkg">graphics</span> package. The base R implementation does create an object, but does not give it a class attribute, the object does not store all graphical arguments that are passed to the <code>boxplot()</code> function. The functionality should be no different at all for anyone who is not using the <code><a href="VI.html">VI()</a></code> function to gain a more detailed text description of the boxplot. See the help page for the <code><a href="https://rdrr.io/r/graphics/boxplot.html" class="external-link">graphics::boxplot()</a></code> function to get a more complete description of boxplot creation.</p>
     </div>
     <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An object of class boxplot. This class is just a placeholder for the contents of the object used to create a boxplot which would otherwise not be stored in a usable format. The class is not intended for the user; it is a tool that enables the BrailleR package to deliver a readable text version of the plot.</p>
+    <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
+    <p>I would love to see this function become redundant. This will happen if the extra functionality is included in the <code>boxplot()</code> function in the <span class="pkg">graphics</span> package. This should be possible as the user experience will not be any different, no matter if the user is blind or sighted.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -75,16 +81,12 @@
 Godfrey, A.J.R. (2013) ‘Statistical Software from a Blind Person's Perspective: R is the Best, but we can make it better’, The R Journal 5(1), pp73-79.</p>
     </div>
     <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>A. Jonathan R. Godfrey</p>
-    </div>
-    <div class="section level2">
-    <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
-    <p>I would love to see this function become redundant. This will happen if the extra functionality is included in the <code>boxplot()</code> function in the <span class="pkg">graphics</span> package. This should be possible as the user experience will not be any different, no matter if the user is blind or sighted.</p>
-    </div>
-    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>The base R implementation of the <code><a href="https://rdrr.io/r/graphics/boxplot.html" class="external-link">boxplot</a></code> function should be consulted; see the entry in the <span class="pkg"><a href="https://rdrr.io/r/graphics/graphics-package.html" class="external-link">graphics</a></span> package</p></div>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>A. Jonathan R. Godfrey</p>
     </div>
 
     <div class="section level2">
@@ -227,6 +229,7 @@ Godfrey, A.J.R. (2013) ‘Statistical Software from a Blind Person's Perspective
 <span class="r-out co"><span class="r-pr">#&gt;</span> The right whisker is 1.05 times the length of the left whisker.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

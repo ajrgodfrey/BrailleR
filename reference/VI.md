@@ -21,13 +21,13 @@ VI(x, Describe=FALSE, ...)
 VI(x, Describe=FALSE, ...)
 
 # S3 method for class 'htest'
-VI(x, Describe=FALSE, digits = getOption("digits"),  ...) 
+VI(x, Describe=FALSE, digits = getOption("digits"),  ...)
 
 # S3 method for class 'lm'
 VI(x, Describe=FALSE, ...)
 
 # S3 method for class 'ggplot'
-VI(x, Describe=FALSE, threshold=10, 
+VI(x, Describe=FALSE, threshold=10,
    template=system.file("whisker/VIdefault.txt", package="BrailleR"),
    ...)
 ```
@@ -44,7 +44,7 @@ VI(x, Describe=FALSE, threshold=10,
   [`Describe()`](http://ajrgodfrey.github.io/BrailleR/reference/Describe.md)
   function be called at the same time
 
-- digits :
+- digits:
 
   number of decimal places to show
 
@@ -62,14 +62,6 @@ VI(x, Describe=FALSE, threshold=10,
 
   other arguments, currently ignored
 
-## Details
-
-VI() is intended to extract the specific details for the particular
-graph or output.
-
-It will provide the information as a printout to the console/terminal
-window.
-
 ## Value
 
 Nothing is returned when working with most of the functions
@@ -85,6 +77,14 @@ interactive.
 `VI.ggplot` returns a structure containing a hierarchical representation
 of the graph as well as the text description as a character vector. When
 run interactively, the text description is printed.
+
+## Details
+
+VI() is intended to extract the specific details for the particular
+graph or output.
+
+It will provide the information as a printout to the console/terminal
+window.
 
 ## Note
 

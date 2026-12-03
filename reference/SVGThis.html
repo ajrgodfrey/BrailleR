@@ -38,7 +38,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Save commonly used graphs as structured SVG files.</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/SVGThis.R" class="external-link"><code>R/SVGThis.R</code></a></small>
       <div class="d-none name"><code>SVGThis.Rd</code></div>
     </div>
 
@@ -55,20 +55,28 @@
 
     <div class="section level2">
     <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-    <p></p>
+
+
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>a graph object for which a method exists</p></dd>
 
-  <dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>
+
+<dt id="arg-file">file<a class="anchor" aria-label="anchor" href="#arg-file"></a></dt>
 <dd><p>The SVG file to be created.</p></dd>
 
-  <dt id="arg-createdevice">createDevice<a class="anchor" aria-label="anchor" href="#arg-createdevice"></a></dt>
+
+<dt id="arg-createdevice">createDevice<a class="anchor" aria-label="anchor" href="#arg-createdevice"></a></dt>
 <dd><p>Whether this function should creates it own none displaying device and print the graph on it. If FALSE will print the graph on the current device.</p></dd>
 
-  <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Arguments to be passed to the methods.</p></dd>
 
 </dl></div>
+    <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>NULL. This function is solely for the purpose of creating SVG files in the current working directory or in a path of the user's choosing.</p>
+    </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Most of the work of the function is done <code><a href="https://rdrr.io/pkg/gridSVG/man/grid.export.html" class="external-link">gridSVG::grid.export</a></code> function. After this there is a rewrite of the SVG so that it can work better with the XML and create a easy accessible experience of the graph.</p>
@@ -77,23 +85,19 @@
 <p>The Cairo SVG device found in the <span class="pkg">gr.devices</span> package does not create a structured SVG file that includes the semantics of the graphic being displayed. The SVG created by the <span class="pkg">gridSVG</span> package does meet this need, but only works on graphs drawn using the <span class="pkg">grid</span> package. Any graph created using functions from the more common <span class="pkg">graphics</span> package can be converted to the <span class="pkg">grid</span> package system using the <span class="pkg">gridGraphics</span> package.</p>
     </div>
     <div class="section level2">
-    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>NULL. This function is solely for the purpose of creating SVG files in the current working directory or in a path of the user's choosing.</p>
-    </div>
-    <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
     <p>P. Murrell and S. Potter (2014) “The <span class="pkg">gridSVG</span> package” The R Journal 6/1, pp. 133-143. http://journal.r-project.org/archive/2014-1/RJournal_2014-1_murrell-potter.pdf</p>
 <p>P. Murrell (2015) “The <span class="pkg">gridGraphics</span> package”,
-  The R Journal 7/1 pp. 151-162. http://journal.r-project.org/archive/2015-1/murrell.pdf</p>
+The R Journal 7/1 pp. 151-162. http://journal.r-project.org/archive/2015-1/murrell.pdf</p>
 <p>P. Dengler et al. (2011) Scalable vector graphics (SVG) 1.1, second edition. W3C recommendation, W3C. http://www.w3.org/TR/2011/REC-SVG11-20110816/</p>
-    </div>
-    <div class="section level2">
-    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>A. Jonathan R. Godfrey, Paul Murrell and James Thompson</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="MakeAccessibleSVGMethod.html">MakeAccessibleSVG</a></code></p></div>
+    </div>
+    <div class="section level2">
+    <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
+    <p>A. Jonathan R. Godfrey, Paul Murrell and James Thompson</p>
     </div>
 
     <div class="section level2">
@@ -109,6 +113,7 @@
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Cleaning up afterwards</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="st">"test.svg"</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

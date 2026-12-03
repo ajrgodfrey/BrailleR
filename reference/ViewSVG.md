@@ -17,6 +17,10 @@ ViewSVG(file = "index")
   The file basename to be used. This file will be made in the current
   directory.
 
+## Value
+
+NULL. This function exists for its side effects only.
+
 ## Details
 
 This will create a html file that has a list of the available svg in the
@@ -26,23 +30,19 @@ the files you can use the
 [`MakeAccessibleSVG()`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)
 function
 
-## Value
-
-NULL. This function exists for its side effects only.
-
 ## References
 
 Godfrey, A.J.R. (2013) ‘Statistical Software from a Blind Person's
 Perspective: R is the Best, but we can make it better’, The R Journal
 5(1), pp73-79.
 
-## Author
-
-A. Jonathan R. Godfrey and James A. Thompson
-
 ## See also
 
 [`MakeAccessibleSVG`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)
+
+## Author
+
+A. Jonathan R. Godfrey and James A. Thompson
 
 ## Examples
 

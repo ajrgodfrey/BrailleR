@@ -8,8 +8,8 @@ relevant for the analysis.
 ## Usage
 
 ``` r
-ThreeFactors(Response, Factor1, Factor2, Factor3, Data = NULL, Filename = NULL, 
-    Folder = NULL, VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"), 
+ThreeFactors(Response, Factor1, Factor2, Factor3, Data = NULL, Filename = NULL,
+    Folder = NULL, VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"),
     View = getOption("BrailleR.View"), Modern=TRUE)
 ```
 
@@ -54,21 +54,21 @@ ThreeFactors(Response, Factor1, Factor2, Factor3, Data = NULL, Filename = NULL,
 
   Logical: Should the graphics be created using ggplot?
 
-## Details
-
-to complete
-
 ## Value
 
 This function is used for creation of the files saved in the working
 directory and a few of its subdirectories.
 
-## Author
+## Details
 
-A. Jonathan R. Godfrey and Timothy P. Bilton
+to complete
 
 ## See also
 
 The
 [`OneFactor`](http://ajrgodfrey.github.io/BrailleR/reference/OneFactor.md)
 script was the basis for this function;.
+
+## Author
+
+A. Jonathan R. Godfrey and Timothy P. Bilton

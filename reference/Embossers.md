@@ -22,13 +22,13 @@ licenced to the user.
 The Premier 100 embosser uses standard 11 by 11.5 inch fanfold Braille
 paper. Printing in landscape or portrait is possible.
 
-## Author
-
-A. Jonathan R. Godfrey.
-
 ## See also
 
 [`ChooseEmbosser`](http://ajrgodfrey.github.io/BrailleR/reference/SetOptions.md)
+
+## Author
+
+A. Jonathan R. Godfrey.
 
 ## Examples
 

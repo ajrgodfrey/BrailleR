@@ -5,8 +5,8 @@ Check spelling using hunspell. A new print method is also used.
 ## Usage
 
 ``` r
-SpellCheckFiles(file = ".", ignore = character(), 
-    local.ignore = TRUE, global.ignore = TRUE) 
+SpellCheckFiles(file = ".", ignore = character(),
+    local.ignore = TRUE, global.ignore = TRUE)
 
 # S3 method for class 'wordlist'
 print(x, ...)
@@ -56,11 +56,11 @@ MyBrailleR folder. It can be updated as often as the user likes. It
 should have one word per line, and contain no space, tab or punctuation
 characters.
 
+## See also
+
+The hunspell package and functions therein.
+
 ## Author
 
 A. Jonathan R. Godfrey wrote these functions but leaned heavily on
 functions found in the devtools package.
-
-## See also
-
-The hunspell package and functions therein.

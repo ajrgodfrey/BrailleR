@@ -24,23 +24,6 @@ dotplot(x, ...)
 
   other graphical parameters including those passed to `title`.
 
-## Details
-
-This function was created as a result of being unable to assign all
-graphical parameters that are created when a formula is used in
-`stripchart`. Users not intending to use the `VI` method should use
-`stripchart` instead.
-
-## Author
-
-A. Jonathan R. Godfrey
-
-## See also
-
-This function is dependent on the
-[`stripchart`](https://rdrr.io/r/graphics/stripchart.html) function from
-the graphics package. Consult its help page for more information.
-
 ## Value
 
 An object of class dotplot. This class is just a placeholder for the
@@ -48,6 +31,23 @@ contents of the object used to create a boxplot which would otherwise
 not be stored in a usable format. The class is not intended for the
 user; it is a tool that enables the BrailleR package to deliver a
 readable text version of the plot.
+
+## Details
+
+This function was created as a result of being unable to assign all
+graphical parameters that are created when a formula is used in
+`stripchart`. Users not intending to use the `VI` method should use
+`stripchart` instead.
+
+## See also
+
+This function is dependent on the
+[`stripchart`](https://rdrr.io/r/graphics/stripchart.html) function from
+the graphics package. Consult its help page for more information.
+
+## Author
+
+A. Jonathan R. Godfrey
 
 ## Examples
 

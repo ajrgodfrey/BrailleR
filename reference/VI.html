@@ -40,7 +40,7 @@ The method includes representations of summary methods that are more suitable fo
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Extract information from a graphical object</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/ajrgodfrey/BrailleR/blob/master/R/VIMethod1_JG.R" class="external-link"><code>R/VIMethod1_JG.R</code></a></small>
       <div class="d-none name"><code>VI.Rd</code></div>
     </div>
 
@@ -60,13 +60,13 @@ The method includes representations of summary methods that are more suitable fo
 <span><span class="fu">VI</span><span class="op">(</span><span class="va">x</span>, Describe<span class="op">=</span><span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'htest'</span></span>
-<span><span class="fu">VI</span><span class="op">(</span><span class="va">x</span>, Describe<span class="op">=</span><span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"digits"</span><span class="op">)</span>,  <span class="va">...</span><span class="op">)</span> </span>
+<span><span class="fu">VI</span><span class="op">(</span><span class="va">x</span>, Describe<span class="op">=</span><span class="cn">FALSE</span>, digits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"digits"</span><span class="op">)</span>,  <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'lm'</span></span>
 <span><span class="fu">VI</span><span class="op">(</span><span class="va">x</span>, Describe<span class="op">=</span><span class="cn">FALSE</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'ggplot'</span></span>
-<span><span class="fu">VI</span><span class="op">(</span><span class="va">x</span>, Describe<span class="op">=</span><span class="cn">FALSE</span>, threshold<span class="op">=</span><span class="fl">10</span>, </span>
+<span><span class="fu">VI</span><span class="op">(</span><span class="va">x</span>, Describe<span class="op">=</span><span class="cn">FALSE</span>, threshold<span class="op">=</span><span class="fl">10</span>,</span>
 <span>   template<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"whisker/VIdefault.txt"</span>, package<span class="op">=</span><span class="st">"BrailleR"</span><span class="op">)</span>,</span>
 <span>   <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -78,33 +78,38 @@ The method includes representations of summary methods that are more suitable fo
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
 <dd><p>any <span style="R">R</span> object</p></dd>
 
+
 <dt id="arg-describe">Describe<a class="anchor" aria-label="anchor" href="#arg-describe"></a></dt>
 <dd><p>Should the <code><a href="Describe.html">Describe()</a></code> function be called at the same time</p></dd>
 
-<dt id="arg-digits-">digits <a class="anchor" aria-label="anchor" href="#arg-digits-"></a></dt>
+
+<dt id="arg-digits">digits<a class="anchor" aria-label="anchor" href="#arg-digits"></a></dt>
 <dd><p>number of decimal places to show</p></dd>
+
 
 <dt id="arg-threshold">threshold<a class="anchor" aria-label="anchor" href="#arg-threshold"></a></dt>
 <dd><p>Only for ggplot. Maximum number of data items that should be individually listed in the output.</p></dd>
 
+
 <dt id="arg-template">template<a class="anchor" aria-label="anchor" href="#arg-template"></a></dt>
 <dd><p>Only for ggplot. Template file, in mustache format, to be used in creating the text</p></dd>
+
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>other arguments, currently ignored</p></dd>
 
 </dl></div>
     <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>VI() is intended to extract the specific details for the particular graph or output.</p>
-<p>It will provide the information as a printout to the console/terminal window.</p>
-    </div>
-    <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Nothing is returned when working with most of the functions functionality.</p>
 <p>The <code>VI.lm()</code> method is the first to move away from this idea and use a process that builds on the <code><a href="UniDesc.html">UniDesc()</a></code> function. In this case, the method creates an R markdown file and compiles it into HTML. The HTML document is opened if the R session is interactive.</p>
 <p><code>VI.ggplot</code> returns a structure containing a hierarchical representation of the graph as well as the text description as a character vector.  When run interactively, the text
 description is printed.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>VI() is intended to extract the specific details for the particular graph or output.</p>
+<p>It will provide the information as a printout to the console/terminal window.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
@@ -165,6 +170,7 @@ description is printed.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> This line has colour brilliant blue which maps to  = uempmed.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Line 5 connects 574 points.</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> This line has colour vivid purple which maps to  = unemploy.</span>
+<span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

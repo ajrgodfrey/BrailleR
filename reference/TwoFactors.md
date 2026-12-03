@@ -8,9 +8,9 @@ for the analysis.
 ## Usage
 
 ``` r
-TwoFactors(Response, Factor1, Factor2, Inter = FALSE, HSD = TRUE, 
-   AlphaE = getOption("BrailleR.SigLevel"), Data = NULL, Filename = NULL, 
-    Folder = NULL, VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"), 
+TwoFactors(Response, Factor1, Factor2, Inter = FALSE, HSD = TRUE,
+   AlphaE = getOption("BrailleR.SigLevel"), Data = NULL, Filename = NULL,
+    Folder = NULL, VI = getOption("BrailleR.VI"), Latex = getOption("BrailleR.Latex"),
     View = getOption("BrailleR.View"), Modern=TRUE)
 ```
 
@@ -67,21 +67,21 @@ TwoFactors(Response, Factor1, Factor2, Inter = FALSE, HSD = TRUE,
 
   Logical: Should the graphics be created using ggplot?
 
-## Details
-
-to complete
-
 ## Value
 
 This function is used for creation of the files saved in the working
 directory and a few of its subdirectories.
 
-## Author
+## Details
 
-Timothy P. Bilton and A. Jonathan R. Godfrey
+to complete
 
 ## See also
 
 The
 [`OneFactor`](http://ajrgodfrey.github.io/BrailleR/reference/OneFactor.md)
 script was the basis for this function;.
+
+## Author
+
+Timothy P. Bilton and A. Jonathan R. Godfrey

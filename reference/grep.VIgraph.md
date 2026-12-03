@@ -31,6 +31,12 @@ gsub(pattern, replacement, x, ...)
   other arguments passed on to `grep` or `gsub` to control matching
   behaviour
 
+## Value
+
+Returns a new object of the same type as that returned by VI.ggplot, but
+with the text component restricted to only those lines that matched the
+pattern or with the text component replaced.
+
 ## Details
 
 The BrailleR package redefines the `grep` and `gsub` functions as
@@ -40,12 +46,6 @@ generic functions (that dispatch on the `x` argument), with
 This `grep.VIgraph` method behaves like
 [`base::grep`](https://rdrr.io/r/base/grep.html) with `value=TRUE`
 (i.e., it returns the matched values, not the indices).
-
-## Value
-
-Returns a new object of the same type as that returned by VI.ggplot, but
-with the text component restricted to only those lines that matched the
-pattern or with the text component replaced.
 
 ## Author
 

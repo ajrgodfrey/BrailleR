@@ -40,6 +40,16 @@ TimeSeriesPlot(.data, x, time=NULL, base=FALSE, ...)
 
   additional arguments passed on to the plotting function.
 
+## Value
+
+Either:
+
+1.  An object of class tsplot, with the addition of any calls to the
+    main title or axis labels being explicitly stored even if a zero
+    length character string, or
+
+2.  A ggplot object.
+
 ## Details
 
 This function was originally designed to be a wrapper that would draw
@@ -50,16 +60,6 @@ From v0.33.0 onwards, the function can complete the original intention,
 but the ggplot2 package's improved interaction with BrailleR means this
 is the now the preferred style of plot. This plot wont be plotted by
 default so you need to expressly call the plot or print method.
-
-## Value
-
-Either:
-
-1\. An object of class tsplot, with the addition of any calls to the
-main title or axis labels being explicitly stored even if a zero length
-character string, or
-
-2\. A ggplot object.
 
 ## References
 
@@ -103,7 +103,7 @@ if(require(ggplot2)){
    basic = TimeSeriesPlot(airquality, x=airquality$Temp)
    basic
    # ts data
-   withTitle = TimeSeriesPlot(UKDriverDeaths,  
+   withTitle = TimeSeriesPlot(UKDriverDeaths,
     main = "UK driver deaths",
     sub = "For the month Januaray")
    withTitle
