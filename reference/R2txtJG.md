@@ -12,16 +12,16 @@ Quarto markdown processes is now a much superior workflow.
 ## Usage
 
 ``` r
-txtStart(file, commands=TRUE, results=TRUE, append=FALSE, cmdfile,
+TxtStart(file, commands=TRUE, results=TRUE, append=FALSE, cmdfile,
           visible.only=TRUE)
 
-txtOut(Filename=NULL)
+TxtOut(Filename=NULL)
 
-txtStop()
+TxtStop()
 
-txtComment(txt,cmdtxt)
+TxtComment(txt,cmdtxt)
 
-txtSkip(expr)
+TxtSkip(expr)
 ```
 
 ## Arguments
@@ -32,7 +32,7 @@ txtSkip(expr)
 
 - Filename:
 
-  A filename to be given for the `txtOut` command. If this is not
+  A filename to be given for the `TxtOut` command. If this is not
   specified, the user will be prompted for a filename. If the user
   presses the enter key, a filename will be automatically generated that
   is based on the current date and time.
@@ -75,7 +75,7 @@ txtSkip(expr)
 
 Most of these commands do not return anything of use. The exception is:
 
-`txtSkip` returns the value of `expr`.
+`TxtSkip` returns the value of `expr`.
 
 ## Details
 
@@ -111,20 +111,23 @@ transcript, The prompts are changed to remind you that the
 commands/results are being copied to the transcript. The Stop function
 stops the recording and resets the prompts.
 
-The txtOut function is a short cut for the txtStart command that uses
-the current date and time in the filenames for the transcript and
+The `TxtOut` function is a short cut for the `TxtStart` command that
+uses the current date and time in the filenames for the transcript and
 command files. This function is not part of the TeachingDemos package.
 
 The R parser strips comments and does some reformatting so the
 transcript file may not match exactly with the terminal output. Use the
-`txtComment` functions to add a comment. This will show up as a line
+`TxtComment` functions to add a comment. This will show up as a line
 offset by whitespace in the transcript file. If `cmdtxt` is specified
 then that line will be inserted into `cmdfile` preceded by a hash symbol
 so it will be skipped if sourced or copied.
 
-The `txtSkip` function will run the code in `expr` but will not include
+The `TxtSkip` function will run the code in `expr` but will not include
 the commands or results in the transcript file (this can be used for
 side computations, or requests for help).
+
+The lower-case names (`txtStart`, `txtOut`, `txtStop`, `txtComment` and
+`txtSkip`) are kept as aliases so that existing code still works.
 
 ## Note
 
@@ -146,7 +149,7 @@ the R2HTML package, the R2wd package
 
 Greg Snow, <greg.snow@imail.org> is the original author, but Jonathan
 Godfrey <a.j.godfrey@massey.ac.nz> is responsible for the implementation
-in the BrailleR package (including the `txtOut()` function), and should
+in the BrailleR package (including the `TxtOut()` function), and should
 therefore be your first point of contact with any problems. If you find
 the functions useful, you may wish to send a vote of thanks in Greg's
 direction.
@@ -158,13 +161,13 @@ direction.
 oldwd = getwd()
 on.exit(setwd(oldwd))
 setwd(tempdir())
-txtStart(tempfile())
-#> Warning: txtStart() is deprecated and will be removed in a future release. Please use an R Markdown or Quarto document to capture output instead.
+TxtStart(tempfile())
+#> Warning: TxtStart() is deprecated and will be removed in a future release. Please use an R Markdown or Quarto document to capture output instead.
 #> Output being copied to text file,
-#> use txtStop() to end.
-txtComment('This is todays transcript')
+#> use TxtStop() to end.
+TxtComment('This is todays transcript')
 date()
-#> [1] "Thu Dec  3 05:04:11 2026"
+#> [1] "Thu Dec  3 08:54:39 2026"
 x <- rnorm(25)
 summary(x)
 #>     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
@@ -179,7 +182,7 @@ stem(x)
 #>    0 | 113456679
 #>    1 | 00019
 #> 
-txtSkip(?hist)
+TxtSkip(?hist)
 #> Help on topic ‘hist’ was found in the following packages:
 #> 
 #>   Package               Library
@@ -193,8 +196,8 @@ hist(x)
 Sys.Date()
 #> [1] "2026-12-03"
 Sys.time()
-#> [1] "2026-12-03 05:04:11 UTC"
-txtStop()
+#> [1] "2026-12-03 08:54:39 UTC"
+TxtStop()
 setwd(oldwd)
 # }
 ```

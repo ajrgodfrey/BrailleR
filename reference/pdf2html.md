@@ -6,7 +6,7 @@ files. This tool is quite experimental at this stage.
 ## Usage
 
 ``` r
-pdf2html(pdffile, htmlfile=sub(".pdf", ".html", pdffile), HeadingLevels=4, PageTag="h6")
+Pdf2HTML(pdffile, htmlfile=sub(".pdf", ".html", pdffile), HeadingLevels=4, PageTag="h6")
 ```
 
 ## Arguments
@@ -40,6 +40,9 @@ file.
 A Python 2.7 module is the basis for the conversion. Some
 post-processing can be done to further enhance the readability of the
 resulting html file.
+
+The lower-case name `pdf2html` is kept as an alias so that existing code
+still works.
 
 ## Author
 

@@ -1,5 +1,34 @@
 # Changelog
 
+## BrailleR (development version)
+
+- Function names now start with a capital letter.
+  [`txtStart()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+  [`txtOut()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+  [`txtStop()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+  [`txtComment()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
+  and
+  [`txtSkip()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
+  are now
+  [`TxtStart()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+  [`TxtOut()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+  [`TxtStop()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+  [`TxtComment()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
+  and
+  [`TxtSkip()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+  and
+  [`pdf2html()`](http://ajrgodfrey.github.io/BrailleR/reference/pdf2html.md)
+  is now
+  [`Pdf2HTML()`](http://ajrgodfrey.github.io/BrailleR/reference/pdf2html.md).
+  The old names still work.
+- Breaking change: the `ggplot_object` argument of
+  [`BrowseSVG()`](http://ajrgodfrey.github.io/BrailleR/reference/BrowseSVG.md)
+  is now `ggplotObject`. Code that calls
+  `BrowseSVG(ggplot_object = ...)` needs updating;
+  [`MakeAccessibleSVG()`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)
+  is unaffected.
+- Code is formatted with Air and uses `<-` for assignment.
+
 ## BrailleR 1.2.2
 
 Changes at Melbourne Hackathon - re-factored help pages to use Roxygen

@@ -7,7 +7,7 @@ interactive exploration of the SVG diagram.
 ## Usage
 
 ``` r
-BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplot_object = NULL)
+BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplotObject = NULL)
 ```
 
 ## Arguments
@@ -30,7 +30,7 @@ BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplot_objec
   launch in browser; this is the default when running in an interactive
   session
 
-- ggplot_object:
+- ggplotObject:
 
   This is the plot that the svg and XML are based off. If it is included
   than there will be the VI and the Describe information in the webpage.
@@ -75,8 +75,8 @@ svgfile = SVGThis(simpleHist, paste0(file, ".svg"),createDevice=FALSE)
 #> The chart is a bar chart with 30 vertical bars.
 xmlfile = AddXML(simpleHist, paste0(file, ".xml"))
 dev.off()  # destroy graphics device, now that we're done with it
-#> agg_record_1cafb5e7059 
-#>                      2 
+#> agg_record_1cc92ee861db 
+#>                       2 
 
 BrowseSVG(file)
 

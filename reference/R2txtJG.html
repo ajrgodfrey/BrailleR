@@ -60,16 +60,16 @@ couple of extra bells and whistles.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">txtStart</span><span class="op">(</span><span class="va">file</span>, commands<span class="op">=</span><span class="cn">TRUE</span>, results<span class="op">=</span><span class="cn">TRUE</span>, append<span class="op">=</span><span class="cn">FALSE</span>, <span class="va">cmdfile</span>,</span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">TxtStart</span><span class="op">(</span><span class="va">file</span>, commands<span class="op">=</span><span class="cn">TRUE</span>, results<span class="op">=</span><span class="cn">TRUE</span>, append<span class="op">=</span><span class="cn">FALSE</span>, <span class="va">cmdfile</span>,</span>
 <span>          visible.only<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">txtOut</span><span class="op">(</span>Filename<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span></span>
+<span><span class="fu">TxtOut</span><span class="op">(</span>Filename<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">txtStop</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu">TxtStop</span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">txtComment</span><span class="op">(</span><span class="va">txt</span>,<span class="va">cmdtxt</span><span class="op">)</span></span>
+<span><span class="fu">TxtComment</span><span class="op">(</span><span class="va">txt</span>,<span class="va">cmdtxt</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">txtSkip</span><span class="op">(</span><span class="va">expr</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">TxtSkip</span><span class="op">(</span><span class="va">expr</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -81,7 +81,7 @@ couple of extra bells and whistles.</p>
 
 
 <dt id="arg-filename">Filename<a class="anchor" aria-label="anchor" href="#arg-filename"></a></dt>
-<dd><p>A filename to be given for the <code>txtOut</code> command. If this is not specified, the user will be prompted for a filename. If the user presses the enter key, a filename will be automatically generated that is based on the current date and time.</p></dd>
+<dd><p>A filename to be given for the <code>TxtOut</code> command. If this is not specified, the user will be prompted for a filename. If the user presses the enter key, a filename will be automatically generated that is based on the current date and time.</p></dd>
 
 
 <dt id="arg-commands">commands<a class="anchor" aria-label="anchor" href="#arg-commands"></a></dt>
@@ -124,7 +124,7 @@ currently implemented.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Most of these commands do not return anything of use.  The exception is:</p>
-<p><code>txtSkip</code> returns the value of <code>expr</code>.</p>
+<p><code>TxtSkip</code> returns the value of <code>expr</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -158,18 +158,20 @@ starts the transcript,
 The prompts are changed to remind you
 that the commands/results are being copied to the transcript.
 The Stop function stops the recording and resets the prompts.</p>
-<p>The txtOut function is a short cut for the txtStart command that uses the current date and time in the filenames for the transcript and command files. This function is not part of the <span class="pkg">TeachingDemos</span> package.</p>
+<p>The <code>TxtOut</code> function is a short cut for the <code>TxtStart</code> command that uses the current date and time in the filenames for the transcript and command files. This function is not part of the <span class="pkg">TeachingDemos</span> package.</p>
 <p>The R parser strips comments and does some reformatting so the
 transcript file may not match exactly with the terminal
-output.  Use the <code>txtComment</code> functions to add a comment.  This will show up as a line offset
+output.  Use the <code>TxtComment</code> functions to add a comment.  This will show up as a line offset
 by whitespace in the transcript file.
 If <code>cmdtxt</code> is specified then that line
 will be inserted into <code>cmdfile</code> preceded by a hash symbol  so it
 will be skipped if sourced or copied.</p>
-<p>The <code>txtSkip</code>  function will run the
+<p>The <code>TxtSkip</code>  function will run the
 code in <code>expr</code> but will not include the commands or
 results in the transcript file (this can be used for side
 computations, or requests for help).</p>
+<p>The lower-case names (<code>txtStart</code>, <code>txtOut</code>, <code>txtStop</code>, <code>txtComment</code> and
+<code>txtSkip</code>) are kept as aliases so that existing code still works.</p>
     </div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
@@ -186,7 +188,7 @@ R2wd package</p></div>
     </div>
     <div class="section level2">
     <h2 id="author">Author<a class="anchor" aria-label="anchor" href="#author"></a></h2>
-    <p>Greg Snow, <a href="mailto:greg.snow@imail.org">greg.snow@imail.org</a> is the original author, but Jonathan Godfrey <a href="mailto:a.j.godfrey@massey.ac.nz">a.j.godfrey@massey.ac.nz</a> is responsible for the implementation in the <span class="pkg">BrailleR</span> package (including the <code>txtOut()</code> function), and should therefore be your first point of contact with any problems. If you find the functions useful, you may wish to send  a vote of thanks in Greg's direction.</p>
+    <p>Greg Snow, <a href="mailto:greg.snow@imail.org">greg.snow@imail.org</a> is the original author, but Jonathan Godfrey <a href="mailto:a.j.godfrey@massey.ac.nz">a.j.godfrey@massey.ac.nz</a> is responsible for the implementation in the <span class="pkg">BrailleR</span> package (including the <code>TxtOut()</code> function), and should therefore be your first point of contact with any problems. If you find the functions useful, you may wish to send  a vote of thanks in Greg's direction.</p>
     </div>
 
     <div class="section level2">
@@ -195,13 +197,13 @@ R2wd package</p></div>
 <span class="r-in"><span><span class="va">oldwd</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/on.exit.html" class="external-link">on.exit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="va">oldwd</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">txtStart</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>txtStart() is deprecated and will be removed in a future release. Please use an R Markdown or Quarto document to capture output instead.</span>
+<span class="r-in"><span><span class="fu">TxtStart</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>TxtStart() is deprecated and will be removed in a future release. Please use an R Markdown or Quarto document to capture output instead.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Output being copied to text file,</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> use txtStop() to end.</span>
-<span class="r-in"><span><span class="fu">txtComment</span><span class="op">(</span><span class="st">'This is todays transcript'</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> use TxtStop() to end.</span>
+<span class="r-in"><span><span class="fu">TxtComment</span><span class="op">(</span><span class="st">'This is todays transcript'</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/date.html" class="external-link">date</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Thu Dec  3 05:04:11 2026"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Thu Dec  3 08:54:39 2026"</span>
 <span class="r-in"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">25</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. </span>
@@ -216,7 +218,7 @@ R2wd package</p></div>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    0 | 113456679</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    1 | 00019</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-in"><span><span class="fu">txtSkip</span><span class="op">(</span><span class="op">?</span><span class="va">hist</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">TxtSkip</span><span class="op">(</span><span class="op">?</span><span class="va">hist</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Help on topic ‘hist’ was found in the following packages:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   Package               Library</span>
@@ -230,8 +232,8 @@ R2wd package</p></div>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.Date</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-03"</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-03 05:04:11 UTC"</span>
-<span class="r-in"><span><span class="fu">txtStop</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-03 08:54:39 UTC"</span>
+<span class="r-in"><span><span class="fu">TxtStop</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="va">oldwd</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
