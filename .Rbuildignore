@@ -2,9 +2,12 @@
 ^CONDUCT\.md$
 ^\.Rproj\.user$
 ^\.github$
+^\.lintr$
 ^\.pre-commit-config\.yaml$
 ^_pkgdown\.yml$
+^air\.toml$
 ^cran-comments\.md$
 ^docs$
 ^pkgdown$
 ^readme.md$
+^tools$

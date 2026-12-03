@@ -1,0 +1,41 @@
+linters: linters_with_defaults(
+    # Names: UpperCamelCase (internal helpers: .UpperCamelCase). A single
+    # lower-case word is also accepted, for R's conventional arguments and
+    # locals (x, data, object, i). lintr recognises S3 methods such as
+    # print.description. Exported names kept for compatibility (hist, grep,
+    # nNonMissing, ...) need a `# nolint: object_name_linter.` comment.
+    object_name_linter = object_name_linter(
+      styles = c("CamelCase", "lowercase", "symbols")
+    ),
+    object_length_linter = object_length_linter(40L),
+    # Assign with `<-` (and `<<-` where it is needed); never `=` or `->`.
+    assignment_linter = assignment_linter(operator = c("<-", "<<-")),
+    line_length_linter = line_length_linter(80L),
+    # Air owns whitespace and layout, so these would only duplicate it.
+    indentation_linter = NULL,
+    commas_linter = NULL,
+    infix_spaces_linter = NULL,
+    brace_linter = NULL,
+    paren_body_linter = NULL,
+    spaces_inside_linter = NULL,
+    whitespace_linter = NULL,
+    trailing_whitespace_linter = NULL,
+    # Messages for screen readers often contain quotes; allow ' and ".
+    quotes_linter = NULL,
+    T_and_F_symbol_linter = T_and_F_symbol_linter(),
+    seq_linter = seq_linter(),
+    undesirable_function_linter = undesirable_function_linter(
+      fun = c(
+        attach = "use with() or explicit data arguments",
+        browser = "remove before committing",
+        setwd = "use file paths, or restore it with on.exit()",
+        sapply = "use vapply() for a stable return type"
+      )
+    )
+  )
+exclusions: list(
+    "inst",
+    "tests",
+    "vignettes"
+  )
+encoding: "UTF-8"
