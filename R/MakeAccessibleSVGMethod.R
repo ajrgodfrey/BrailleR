@@ -75,7 +75,6 @@ MakeAccessibleSVG.tsplot <-
 #' @seealso [`SVGThis`], [`AddXML`], [`BrowseSVG`]
 #'
 #' @examples
-#' \donttest{
 #' data(airquality)
 #' #ggplot2
 #' library(ggplot2)
@@ -95,7 +94,6 @@ MakeAccessibleSVG.tsplot <-
 #' unlink("barChart-SVG.html")
 #' unlink("histogram-SVG.html")
 #' unlink("tsplot-SVG.html")
-#' }
 #'
 #' @name MakeAccessibleSVGMethod
 #' @aliases NULL MakeAccessibleSVG MakeAccessibleSVG.default MakeAccessibleSVG.ggplot MakeAccessibleSVG.histogram MakeAccessibleSVG.scatterplot MakeAccessibleSVG.tsplot

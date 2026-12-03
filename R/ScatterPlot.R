@@ -28,27 +28,15 @@
 #'
 #' @references Godfrey, A.J.R. (2013) \sQuote{Statistical Software from a Blind Person's Perspective: R is the Best, but we can make it better}, The R Journal 5(1), pp73-79.
 #'
-#' @examples
-#' \donttest{
-#' attach(airquality)
-#' op = par(mfcol=c(3,2))
-#' plot(x=Wind, y=Ozone, pch=4)
-#' test1 = ScatterPlot(x=Wind, y=Ozone, pch=4, base=TRUE)
-#' test1 #does the plot method work?
-#' plot(x=Wind,y= Ozone)
-#' abline(coef(lm(Ozone~Wind)), col=4)
-#' test2 = FittedLinePlot(x=Wind, y=Ozone, line.col=4, base=TRUE)
-#' test2 #does the plot method work?
-#' par(op)
-#' detach(airquality)
-#' }
-#'
 #' @name ScatterPlot
 #' @aliases FittedLinePlot plot.scatterplot plot.fittedlineplot print.scatterplot print.fittedlineplot
 NULL
 
 #' @export
 ScatterPlot = function(.data, x, y=NULL, base=FALSE, ...){
+  .Deprecated(
+    msg = "ScatterPlot() is deprecated and will be removed in a future release. Please use ggplot() instead."
+  )
     MC <- match.call(expand.dots = TRUE)
 if(base){
     Out = list()

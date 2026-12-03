@@ -1,6 +1,6 @@
 #' @title Create a standard boxplot with a few extra elements added to the output object
 #'
-#' @description This function is a wrapper to the standard `boxplot()` function in the \pkg{graphics} package. It adds detail to the stored object so that a better text description can be formulated using the `VI()` method in the \pkg{BrailleR} package.
+#' @description This function is deprecated. This function is a wrapper to the standard `boxplot()` function in the \pkg{graphics} package. It adds detail to the stored object so that a better text description can be formulated using the `VI()` method in the \pkg{BrailleR} package.
 #'
 #' @usage boxplot(x, ...)
 #'
@@ -20,27 +20,13 @@
 #'
 #' @seealso The base R implementation of the [`boxplot`][graphics::boxplot] function should be consulted; see the entry in the \pkg{\link{graphics}} package
 #'
-#' @examples
-#' \donttest{
-#' x=rnorm(1000)
-#' op = par(mfcol=c(2,1))
-#' # the stamdard boxplot function returns
-#' MyBoxplot=graphics::boxplot(x, main="Example boxplot (graphics package)", horizontal=TRUE)
-#' MyBoxplot
-#'
-#' # while this version returns
-#' MyBoxplot=boxplot(x, main="Example boxplot (BrailleR package)", horizontal=TRUE)
-#' MyBoxplot
-#' par(op)
-#'
-#' # The VI() method then uses the extra information stored
-#' VI(MyBoxplot)
-#' }
-#'
 #' @name boxplot
 #' @export
 boxplot =
     function(x, ...) {
+      .Deprecated(
+        msg = "boxplot() is deprecated and will be removed in a future release. Please use ggplot() instead."
+      )
       MC <- match.call(expand.dots = TRUE)
       MC[[1L]] <- quote(graphics::boxplot)
       names(MC)[2] = ""

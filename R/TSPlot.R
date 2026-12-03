@@ -2,7 +2,7 @@
 
 #' @title Create a standard time series plot with a few extra elements added to the output object
 #'
-#' @description This function is a wrapper to the standard `plott()` function in the \pkg{graphics} package. It is tailored to generating a time series plot, and adds detail to the stored object so that a better text description can be formulated using the `VI()` method in the \pkg{BrailleR} package. The function will become redundant once all other \pkg{BrailleR} functionality is working well with ggplot style graphics.
+#' @description This function has been deprecated. This function is a wrapper to the standard `plott()` function in the \pkg{graphics} package. It is tailored to generating a time series plot, and adds detail to the stored object so that a better text description can be formulated using the `VI()` method in the \pkg{BrailleR} package. The function will become redundant once all other \pkg{BrailleR} functionality is working well with ggplot style graphics.
 #'
 #' @usage TimeSeriesPlot(.data, x, time=NULL, base=FALSE, ...)
 #'
@@ -27,20 +27,6 @@
 #' @references Godfrey, A.J.R. (2013) \sQuote{Statistical Software from a Blind Person's Perspective: R is the Best, but we can make it better}, The R Journal 5(1), pp73-79.
 #'
 #' @examples
-#' \donttest{
-#' # with base
-#' attach(airquality)
-#' op = par(mfcol=c(3,2))
-#' plot(as.ts(Wind), ylab="Wind", col=4)
-#' test1 = TimeSeriesPlot(x=Wind, col=4, base=TRUE)
-#' test1 #does the plot method work?
-#' plot(as.ts(Ozone), ylab="Ozone")
-#' test2 = TimeSeriesPlot(x=Ozone, base=TRUE)
-#' test2 # does the plot method work?
-#' par(op)
-#' detach(airquality)
-#'
-#' # with ggplot
 #' if(require(ggplot2)){
 #'    basic = TimeSeriesPlot(airquality, x=airquality$Temp)
 #'    basic
@@ -52,7 +38,6 @@
 #'    withLabs = TimeSeriesPlot(sunspots, ylab="Number of spots", xlab="Year")
 #'    withLabs
 #' }
-#' }
 #'
 #' @name TSPlot
 #' @aliases NULL TimeSeriesPlot plot.tsplot print.tsplot
@@ -60,6 +45,9 @@ NULL
 
 #' @export
 TimeSeriesPlot = function(.data, x, time=NULL, base=FALSE, ...){
+  .Deprecated(
+    msg = "TSPlot() is deprecated and will be removed in a future release. Please use ggplot() instead."
+  )
   Out = list()
   MC = match.call(expand.dots = TRUE)
   if(base){

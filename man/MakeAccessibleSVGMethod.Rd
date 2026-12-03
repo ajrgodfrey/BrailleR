@@ -43,7 +43,6 @@ More information can be found in the Exploring graphs vignette.
 It has support for some of the base plots however you can consider this support deprecated.
 }
 \examples{
-\donttest{
 data(airquality)
 #ggplot2
 library(ggplot2)
@@ -63,7 +62,6 @@ MakeAccessibleSVG(histogram)
 unlink("barChart-SVG.html")
 unlink("histogram-SVG.html")
 unlink("tsplot-SVG.html")
-}
 
 }
 \references{
