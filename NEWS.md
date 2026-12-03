@@ -3,6 +3,9 @@
   `txtStop()`, `txtComment()` and `txtSkip()` are now `TxtStart()`,
   `TxtOut()`, `TxtStop()`, `TxtComment()` and `TxtSkip()`, and `pdf2html()`
   is now `Pdf2HTML()`. The old names still work.
+- Breaking change: the `ggplot_object` argument of `BrowseSVG()` is now
+  `ggplotObject`. Code that calls `BrowseSVG(ggplot_object = ...)` needs
+  updating; `MakeAccessibleSVG()` is unaffected.
 - Code is formatted with Air and uses `<-` for assignment.
 
 # BrailleR 1.2.2

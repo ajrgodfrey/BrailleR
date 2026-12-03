@@ -131,7 +131,7 @@ MakeAccessibleSVG.ggplot <-
     dev.off() # destroy graphics device, now that we're done with it
 
     if (VI_and_Describe) {
-      BrowseSVG(file = file, view = view, ggplot_object = x, ...)
+      BrowseSVG(file = file, view = view, ggplotObject = x, ...)
     } else {
       BrowseSVG(file = file, view = view, ...)
     }

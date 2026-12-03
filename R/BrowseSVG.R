@@ -5,14 +5,14 @@
 #' its XML annotations. Then launches a browser tab to allow viewing and
 #' interactive exploration of the SVG diagram.
 #'
-#' @usage BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplot_object = NULL)
+#' @usage BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplotObject = NULL)
 #'
 #' @param file the filename for the HTML file; this should correspond to
 #' basename of an existing SVG and its XML annotations
 #' @param key include key for explorer's keyboard commands in webpage
 #' @param footer Whether the footer should be showed at bottom of webpage
 #' @param view launch in browser; this is the default when running in an interactive session
-#' @param ggplot_object This is the plot that the svg and XML are based off. If it is included than there will be the VI and the Describe information in the webpage.
+#' @param ggplotObject This is the plot that the svg and XML are based off. If it is included than there will be the VI and the Describe information in the webpage.
 #'
 #' @details A HTML file is written in the current working directory. This HTML file will have the embeded svg and xml files as well as the javascript (diagcess) to help with the exploration of the graph. Note that it is required that you already have a svg and xml file in the current directory for it to work.
 #'
@@ -49,7 +49,7 @@ BrowseSVG <- function(
   key = TRUE,
   footer = TRUE,
   view = interactive(),
-  ggplot_object = NULL
+  ggplotObject = NULL
 ) {
   # Required file for correct execution
   xmlFileName <- paste0(file, ".xml")
@@ -74,9 +74,9 @@ BrowseSVG <- function(
 
   # Add Describe and VI
   # Some formatting is to be done to make it work with the templates
-  if (!is.null(ggplot_object)) {
+  if (!is.null(ggplotObject)) {
     # Get the Describe output
-    Description <- Describe(ggplot_object, whichLayer = "all")
+    Description <- Describe(ggplotObject, whichLayer = "all")
     if (isa(Description, "multiDescription")) {
       Description <- unclass(Description)
       Description <- lapply(seq_along(Description), function(i) {
@@ -87,9 +87,9 @@ BrowseSVG <- function(
       Description <- unclass(Description)
     }
 
-    # setNames(rep(NULL, length(length(ggplot_object$layers))))
+    # setNames(rep(NULL, length(length(ggplotObject$layers))))
     # Get the VI output
-    VI <- VI(ggplot_object)
+    VI <- VI(ggplotObject)
     # Need to make a list with names to get mustache list looping working.
     VI.text <- as.list(VI$text) |>
       stats::setNames(rep("text", length(VI$text)))
