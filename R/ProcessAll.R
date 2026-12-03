@@ -1,11 +1,12 @@
 #' @export
-ProcessAllRmd = function(dir =".", method = "render"){
-      if (dir.exists(dir)) {
-        FileSet = list.files(dir, pattern="\\.Rmd$", full.names=TRUE) 
-        }
-        else {.MissingFolder()}
-.ProcessAll(dir = dir, method = method, FileSet, Extension=".Rmd")
-      return(invisible(NULL))
+ProcessAllRmd <- function(dir = ".", method = "render") {
+  if (dir.exists(dir)) {
+    FileSet <- list.files(dir, pattern = "\\.Rmd$", full.names = TRUE)
+  } else {
+    .MissingFolder()
+  }
+  .ProcessAll(dir = dir, method = method, FileSet, Extension = ".Rmd")
+  return(invisible(NULL))
 }
 
 #' @title Work flow convenience functions
@@ -43,28 +44,34 @@ ProcessAllRmd = function(dir =".", method = "render"){
 #' @name MakeRmdFiles
 #' @aliases NULL History2Qmd History2Rmd ProcessAllMd ProcessAllRmd R2Qmd R2Rmd RemoveBOM rnw2Rmd
 #' @export
-ProcessAllMd = function(dir ="."){
-      if (dir.exists(dir)) {
-        FileSet = list.files(dir, pattern="\\.md$", full.names=TRUE) 
-        }
-        else {.MissingFolder()}
-.ProcessAll(dir = dir, FileSet = FileSet, Extension=".md")
-      return(invisible(NULL))
+ProcessAllMd <- function(dir = ".") {
+  if (dir.exists(dir)) {
+    FileSet <- list.files(dir, pattern = "\\.md$", full.names = TRUE)
+  } else {
+    .MissingFolder()
+  }
+  .ProcessAll(dir = dir, FileSet = FileSet, Extension = ".md")
+  return(invisible(NULL))
 }
 
-.ProcessAll = function(dir =".", method = "render", FileSet, Extension=".Rmd") {
-        for(i in FileSet){
-Outfile = sub(Extension, ".html", i)
-if(file.mtime(i) > file.mtime(Outfile)| !file.exists(Outfile)) {
-RemoveBOM(i)
-      if(method=="render"){
-          rmarkdown::render(i, output_format = "all")
-          }
-      else if(method=="knit2html"){
-          knitr::knit2html(i)
-          }
-      else{.MissingMethod()} 
-}
-}
-      return(invisible(NULL))
+.ProcessAll <- function(
+  dir = ".",
+  method = "render",
+  FileSet,
+  Extension = ".Rmd"
+) {
+  for (i in FileSet) {
+    Outfile <- sub(Extension, ".html", i)
+    if (file.mtime(i) > file.mtime(Outfile) || !file.exists(Outfile)) {
+      RemoveBOM(i)
+      if (method == "render") {
+        rmarkdown::render(i, output_format = "all")
+      } else if (method == "knit2html") {
+        knitr::knit2html(i)
+      } else {
+        .MissingMethod()
       }
+    }
+  }
+  return(invisible(NULL))
+}

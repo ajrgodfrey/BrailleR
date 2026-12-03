@@ -2,9 +2,9 @@
 % Please edit documentation in R/WhatIs.R
 \name{CheckIt}
 \alias{CheckIt}
-\alias{check_it}
 \alias{WhatIs}
 \alias{what_is}
+\alias{check_it}
 \title{Investigate data objects}
 \usage{
 CheckIt(x, ...)

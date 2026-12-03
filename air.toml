@@ -1,0 +1,16 @@
+# Air formatter settings: https://posit-dev.github.io/air/configuration.html
+#
+# Air handles whitespace, indentation and line breaks only. It does not rename
+# objects or change `=` to `<-`: lintr (see .lintr) checks those rules, and
+# tools/UseArrowAssign.R converts existing `=` assignments.
+[format]
+line-width = 80
+indent-width = 2
+indent-style = "space"
+line-ending = "lf"
+# Keep line breaks that authors chose in calls and function definitions, so
+# long argument lists stay one per line where they already are.
+persistent-line-breaks = true
+default-exclude = true
+exclude = []
+skip = []

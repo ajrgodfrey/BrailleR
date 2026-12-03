@@ -38,11 +38,11 @@
 #'
 #' @name Embossers
 #' @export
-Premier100 =
-    function() {
-      ChooseEmbosser("Premier100")
-      SetPaperWidth(10, TRUE)
-      SetPaperHeight(10, TRUE)
-      SetBRLPointSize(29, TRUE)
-      return(invisible(NULL))
-    }
+Premier100 <-
+  function() {
+    ChooseEmbosser("Premier100")
+    SetPaperWidth(10, TRUE)
+    SetPaperHeight(10, TRUE)
+    SetBRLPointSize(29, TRUE)
+    return(invisible(NULL))
+  }

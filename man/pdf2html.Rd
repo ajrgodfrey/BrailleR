@@ -2,9 +2,10 @@
 % Please edit documentation in R/pdf2html.R
 \name{pdf2html}
 \alias{pdf2html}
+\alias{Pdf2HTML}
 \title{Convert a pdf file to html}
 \usage{
-pdf2html(pdffile, htmlfile=sub(".pdf", ".html", pdffile), HeadingLevels=4, PageTag="h6")
+Pdf2HTML(pdffile, htmlfile=sub(".pdf", ".html", pdffile), HeadingLevels=4, PageTag="h6")
 }
 \arguments{
 \item{pdffile}{A pdf file to be converted.}
@@ -23,6 +24,9 @@ A blind user often has difficulty reading the content provided in pdf files. Thi
 }
 \details{
 A Python 2.7 module is the basis for the conversion. Some post-processing can be done to further enhance the readability of the resulting html file.
+
+The lower-case name \code{pdf2html} is kept as an alias so that existing code
+still works.
 }
 \author{
 A. Jonathan R. Godfrey

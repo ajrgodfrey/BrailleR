@@ -1,0 +1,73 @@
+linters: linters_with_defaults(
+    # Function names start with a capital letter: UpperCamelCase, or
+    # .UpperCamelCase for internal helpers. Names with a dot after the first
+    # character are taken to be S3 methods (print.description, VI.lm) and
+    # skipped, as are R's .onLoad-style hooks. Exported names kept for
+    # compatibility are listed here: functions that mask base R (boxplot,
+    # grep, gsub, hist, history) and long-standing names (dotplot,
+    # nNonMissing, and wtf, which differs from WTF). A capitalised function
+    # with a lower-case alias
+    # (Notepad, then `notepad <- Notepad`) needs no exception.
+    function_name_linter = lintr::make_linter_from_xpath(
+      xpath = "//SYMBOL[
+        parent::expr/following-sibling::*[1][self::LEFT_ASSIGN or self::EQ_ASSIGN]
+        and parent::expr/following-sibling::expr[1][FUNCTION or OP-LAMBDA]
+        and not(contains(substring(., 2), '.'))
+        and not(. = '.onLoad' or . = '.onAttach' or . = '.onUnload' or . = '.onDetach')
+        and not(. = 'boxplot' or . = 'grep' or . = 'gsub' or . = 'hist'
+                or . = 'history' or . = 'dotplot' or . = 'nNonMissing'
+                or . = 'wtf')
+        and not(contains('ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                         substring(., 1 + number(starts-with(., '.')), 1)))
+      ]",
+      lint_message = "Function names should start with a capital letter (UpperCamelCase).",
+      type = "style"
+    )(),
+    # Other names (objects, arguments) may use any case, but no snake_case:
+    # screen readers read every underscore aloud. dotted.case is allowed
+    # because masked base functions must keep base argument names
+    # (ignore.case, lib.loc). The .VI_<call> handlers (.VI_C_plot_window) are
+    # exempt: R/RSprint2023.R finds them by the recorded plot call's name.
+    # check_it and what_is are exported aliases of CheckIt and WhatIs, kept so
+    # existing code still works. flipped_aes is ggplot2's own column name, and
+    # Data.n matches the code that OneFactor() and friends write into documents.
+    object_name_linter = object_name_linter(
+      styles = c("CamelCase", "camelCase", "lowercase", "dotted.case", "symbols"),
+      regexes = c(
+        RecordedPlotHandler = "^\\.?VI_[A-Za-z0-9_]+$",
+        KeptAlias = "^(check_it|what_is)$",
+        External = "^(flipped_aes|Data\\.n)$"
+      )
+    ),
+    object_length_linter = object_length_linter(40L),
+    # Assign with `<-` (and `<<-` where it is needed); never `=` or `->`.
+    assignment_linter = assignment_linter(operator = c("<-", "<<-")),
+    T_and_F_symbol_linter = T_and_F_symbol_linter(),
+    seq_linter = seq_linter(),
+    undesirable_function_linter = undesirable_function_linter(
+      fun = c(sapply = "use vapply() for a stable return type")
+    ),
+    # Long lines are fine: messages read by screen readers are often long.
+    line_length_linter = NULL,
+    # Air owns whitespace and layout, so these would only duplicate it.
+    indentation_linter = NULL,
+    commas_linter = NULL,
+    infix_spaces_linter = NULL,
+    brace_linter = NULL,
+    paren_body_linter = NULL,
+    spaces_inside_linter = NULL,
+    whitespace_linter = NULL,
+    trailing_whitespace_linter = NULL,
+    # Messages often contain quotes; allow ' and ".
+    quotes_linter = NULL,
+    # Style preferences that add noise without helping readers.
+    return_linter = NULL,
+    object_usage_linter = NULL,
+    commented_code_linter = NULL
+  )
+exclusions: list(
+    "inst",
+    "tests",
+    "vignettes"
+  )
+encoding: "UTF-8"

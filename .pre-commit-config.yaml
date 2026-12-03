@@ -3,9 +3,8 @@
 repos:
 -   repo: https://github.com/lorenzwalthert/precommit
     rev: v0.3.2.9007
-    hooks: 
-    -   id: style-files
-        args: [--style_pkg=styler, --style_fun=tidyverse_style]    
+    hooks:
+    # Formatting is done by Air (air.toml), in the local hooks below.
     # codemeta must be above use-tidy-description when both are used
     # -   id: codemeta-description-updated
     -   id: use-tidy-description
@@ -62,6 +61,11 @@ repos:
     -   id: check-pre-commit-ci-config
 -   repo: local
     hooks:
+    -   id: air-format
+        name: Format R code with Air
+        entry: air format
+        language: system
+        types: [r]
     -   id: forbid-to-commit
         name: Don't commit common R artifacts
         entry: Cannot commit .Rhistory, .RData, .Rds or .rds.
@@ -71,3 +75,5 @@ repos:
 
 ci:
     autoupdate_schedule: monthly
+    # Air is a local binary, which pre-commit.ci does not have.
+    skip: [air-format]

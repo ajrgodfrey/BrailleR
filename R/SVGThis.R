@@ -3,7 +3,7 @@
 
 # this from Paul via maps example
 ## chekc it is not already incorporated into new version of gridSVG.
-.addInfo <- function(name, title, desc) {
+.AddInfo <- function(name, title, desc) {
   grid::grid.set(
     name,
     grid::gTree(
@@ -11,7 +11,8 @@
         elementGrob("title", children = grid::gList(textNodeGrob(title))),
         elementGrob("desc", children = grid::gList(textNodeGrob(desc))),
         grid::grid.get(name)
-      ), name = name
+      ),
+      name = name
     ),
     redraw = FALSE
   )
@@ -19,9 +20,10 @@
 
 # next is partly from Paul via maps example, with additions from Jonathan
 .MakeTigerReady <-
-  function(svgfile) { # for alterations needed on all SVG files
+  function(svgfile) {
+    # for alterations needed on all SVG files
     if (file.exists(svgfile)) {
-      cat("\n", file = svgfile, append = TRUE) # otherwise problems 
+      cat("\n", file = svgfile, append = TRUE) # otherwise problems
       # on readLines() below
       temp <- readLines(con = svgfile)
       writeLines(gsub("ISO8859-1", "ASCII", temp), con = svgfile)
@@ -41,10 +43,13 @@ SVGThis <- function(x, file = "test.svg", ...) {
 #' @exportS3Method SVGThis default
 SVGThis.default <-
   function(x, file = "test.svg", ...) {
-    if (is.null(x)) { # must be running interactively
-      if (dev.cur() > 1) { # there must also be an open graphics/grid device
+    if (is.null(x)) {
+      # must be running interactively
+      if (dev.cur() > 1) {
+        # there must also be an open graphics/grid device
 
-        if (length(grid::grid.ls(print = FALSE)$name) == 0) { # if not grid
+        if (length(grid::grid.ls(print = FALSE)$name) == 0) {
+          # if not grid
           # already, then
           # convert
           gridGraphics::grid.echo()
@@ -54,12 +59,14 @@ SVGThis.default <-
         gridSVG::grid.export(name = file)
         .MakeTigerReady(svgfile = file)
         # no specific processing to be done in this function.
-      } # end open device condition
-      else { # no current device
+        # end open device condition
+      } else {
+        # no current device
         .NoGraphicsDevice("to convert to SVG.")
       }
-    } # end interactive condition
-    else { # not interactive session
+      # end interactive condition
+    } else {
+      # not interactive session
       warning(
         "The default SVGThis() method only works for objects of specific classes.\nThe object supplied does not yet have a method written for it.\n"
       )
@@ -109,7 +116,13 @@ SVGThis.eulerr <-
 
     pushViewport(dataViewport(c(X - R, X + R), c(Y - R, Y + R)))
     grid.circle(X, Y, R, default.units = "native", name = "VennCircles")
-    grid.text(Labels, TextX, TextY, default.units = "native", name = "VennLabels")
+    grid.text(
+      Labels,
+      TextX,
+      TextY,
+      default.units = "native",
+      name = "VennLabels"
+    )
 
     gridSVG::grid.export(name = file)
     dev.off()
@@ -170,7 +183,9 @@ SVGThis.eulerr <-
 SVGThis.ggplot <-
   function(x, file = "test.svg", createDevice = TRUE, ...) {
     if (length(x$data$x) > 10000) {
-      warning("You are trying to make a svg from a plot with lots of data it might take quite some time.")
+      warning(
+        "You are trying to make a svg from a plot with lots of data it might take quite some time."
+      )
     }
 
     if (createDevice) {
@@ -178,7 +193,6 @@ SVGThis.ggplot <-
     }
     print(x)
     gridSVG::grid.export(name = file)
-
 
     # Rewrite the SVG to that it works with the AddXML
     .RewriteSVG(x, file)
@@ -190,7 +204,6 @@ SVGThis.ggplot <-
     .MakeTigerReady(svgfile = file)
     return(invisible(NULL))
   }
-
 
 
 #' @export SVGThis.histogram
@@ -211,11 +224,13 @@ SVGThis.histogram <-
       title = "the y axis"
     )
     # these titles are included in the <g> tag not a <title> tag
-    .addInfo("graphics-plot-1-bottom-axis-line-1",
+    .AddInfo(
+      "graphics-plot-1-bottom-axis-line-1",
       title = "the x axis",
       desc = "need something much smarter in here"
     )
-    .addInfo("graphics-plot-1-left-axis-line-1",
+    .AddInfo(
+      "graphics-plot-1-left-axis-line-1",
       title = "the y axis",
       desc = "need something much smarter in here"
     )
@@ -241,11 +256,13 @@ SVGThis.histogram <-
     title = "the y axis"
   )
   # these titles are included in the <g> tag not a <title> tag
-  .addInfo("graphics-plot-1-bottom-axis-line-1",
+  .AddInfo(
+    "graphics-plot-1-bottom-axis-line-1",
     title = "the x axis",
     desc = "need something much smarter in here"
   )
-  .addInfo("graphics-plot-1-left-axis-line-1",
+  .AddInfo(
+    "graphics-plot-1-left-axis-line-1",
     title = "the y axis",
     desc = "need something much smarter in here"
   )

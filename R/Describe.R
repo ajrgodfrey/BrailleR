@@ -1,14 +1,16 @@
-
-
 # The heavy lifting of this function is done with these internal functions which
 # Interact with the mustache templates.
 
 # This method is somewhat inefficient as it will just get slower and slower as more templates are added.
-.readTxtCSV <- function(location) {
-  temp <- read.csv(system.file(paste0("whisker/", location), package = "BrailleR"), header = T, as.is = T)
+.ReadTxtCSV <- function(location) {
+  temp <- read.csv(
+    system.file(paste0("whisker/", location), package = "BrailleR"),
+    header = TRUE,
+    as.is = TRUE
+  )
   sublists <- length(temp) > 2
   templates <- list()
-  for (plot in 1:length(temp[, 1])) {
+  for (plot in seq_len(nrow(temp))) {
     templates[[temp[plot, 1]]] <- if (sublists) {
       sublist <- as.list(gsub("\n", "", temp[plot, 2:length(temp)]))
       names(sublist) <- colnames(temp)[2:length(temp)]
@@ -20,18 +22,27 @@
   return(templates)
 }
 
-.renderDescription <- function(name, baseR = T) {
+.RenderDescription <- function(name, baseR = TRUE) {
   if (baseR) {
-    template <- .readTxtCSV("Describe/baseR.txt")
+    template <- .ReadTxtCSV("Describe/baseR.txt")
   } else {
-    template <- .readTxtCSV("Describe/ggplot.txt")
+    template <- .ReadTxtCSV("Describe/ggplot.txt")
   }
-  generics <- .readTxtCSV("Describe/generics.txt")
+  generics <- .ReadTxtCSV("Describe/generics.txt")
 
   rendered <- list(
-    title = whisker::whisker.render(template = template[[name]]["title"], data = generics),
-    general = whisker::whisker.render(template = template[[name]]["general"], data = generics),
-    RHints = whisker::whisker.render(template = template[[name]]["RHints"], data = generics)
+    title = whisker::whisker.render(
+      template = template[[name]]["title"],
+      data = generics
+    ),
+    general = whisker::whisker.render(
+      template = template[[name]]["general"],
+      data = generics
+    ),
+    RHints = whisker::whisker.render(
+      template = template[[name]]["RHints"],
+      data = generics
+    )
   )
   class(rendered) <- "description"
   return(rendered)
@@ -47,7 +58,13 @@ Describe <-
 #' @exportS3Method print description
 print.description <-
   function(x, ...) {
-    template <- paste(readLines(system.file("whisker/Describe/Describedefault.txt", package = "BrailleR")), collapse = "\n")
+    template <- paste(
+      readLines(system.file(
+        "whisker/Describe/Describedefault.txt",
+        package = "BrailleR"
+      )),
+      collapse = "\n"
+    )
     output <- whisker::whisker.render(template, x)
     cat(output, "\n\n")
     return(invisible(x))
@@ -67,32 +84,40 @@ print.multiDescription <-
 #' @exportS3Method Describe default
 Describe.default <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
-    .renderDescription("default")
+    if (VI) {
+      VI(x)
+    }
+    .RenderDescription("default")
   }
 
 #' @export Describe.histogram
 #' @exportS3Method Describe histogram
 Describe.histogram <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
-    .renderDescription("histogram")
+    if (VI) {
+      VI(x)
+    }
+    .RenderDescription("histogram")
   }
 
 #' @export Describe.scatterplot
 #' @exportS3Method Describe scatterplot
 Describe.scatterplot <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
-    .renderDescription("scatterplot")
+    if (VI) {
+      VI(x)
+    }
+    .RenderDescription("scatterplot")
   }
 
 #' @export Describe.tsplot
 #' @exportS3Method Describe tsplot
 Describe.tsplot <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
-    .renderDescription("tsplot")
+    if (VI) {
+      VI(x)
+    }
+    .RenderDescription("tsplot")
   }
 
 #' @title Describe method to help visualize plot types.
@@ -140,7 +165,9 @@ Describe.tsplot <-
 #' @exportS3Method Describe ggplot
 Describe.ggplot <-
   function(x, VI = FALSE, whichLayer = NULL, ...) {
-    if (VI) VI(x)
+    if (VI) {
+      VI(x)
+    }
     layers <- x$layers
 
     # Interactive version to find out which layers to print
@@ -159,16 +186,16 @@ Describe.ggplot <-
         unlist()
       # Default for non interactive is to print all layers
     } else if (!interactive() || whichLayer == "all") {
-      whichLayer <- 1:length(layers)
+      whichLayer <- seq_along(layers)
     }
 
     # Filter out any number that arent
-    whichLayer <- whichLayer[whichLayer %in% 1:length(layers)]
+    whichLayer <- whichLayer[whichLayer %in% seq_along(layers)]
     # Get the descriptions of the layers
     descriptions <- list()
     for (layer in whichLayer) {
       currentClass <- class(layers[[layer]]$geom)[1]
-      descriptions[[currentClass]] <- .renderDescription(currentClass, F)
+      descriptions[[currentClass]] <- .RenderDescription(currentClass, FALSE)
     }
 
     # Make sure that all descriptions actually have a valid descriptions
@@ -178,9 +205,9 @@ Describe.ggplot <-
         \(desc) {
           nchar(desc$title) + nchar(desc$general) + nchar(desc$RHints) != 0
         }
-      ) |> unlist()
+      ) |>
+        unlist()
     ]
-
 
     # Output multiple descriptions
     if (length(descriptions) > 1) {

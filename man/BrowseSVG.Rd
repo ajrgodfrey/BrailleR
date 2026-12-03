@@ -4,7 +4,7 @@
 \alias{BrowseSVG}
 \title{Merge svg and xml file in html file}
 \usage{
-BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplot_object = NULL)
+BrowseSVG(file="test", key=TRUE, footer = TRUE, view=interactive(), ggplotObject = NULL)
 }
 \arguments{
 \item{file}{the filename for the HTML file; this should correspond to
@@ -16,7 +16,7 @@ basename of an existing SVG and its XML annotations}
 
 \item{view}{launch in browser; this is the default when running in an interactive session}
 
-\item{ggplot_object}{This is the plot that the svg and XML are based off. If it is included than there will be the VI and the Describe information in the webpage.}
+\item{ggplotObject}{This is the plot that the svg and XML are based off. If it is included than there will be the VI and the Describe information in the webpage.}
 }
 \value{
 NULL. This function exists for its side effects only.

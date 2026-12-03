@@ -13,21 +13,33 @@
 
   # Loop through each layer and write the geom.
   seq_along(x$layers) |>
-    lapply(function(layerIndex, graphObject, file, svg) {
-      geomGTagID <- .GetGeomID(graphObject, layerIndex)
+    lapply(
+      function(layerIndex, graphObject, file, svg) {
+        geomGTagID <- .GetGeomID(graphObject, layerIndex)
 
-      # If the geomGTagID is empty then this geom is not supported.
-      if (is.null(geomGTagID)) {
-        NULL
-      }
+        # If the geomGTagID is empty then this geom is not supported.
+        if (is.null(geomGTagID)) {
+          NULL
+        }
 
-      geomGTag <- XML::getNodeSet(
-        svg,
-        paste0('//*[@id="', geomGTagID, '"]')
-      )[[1]]
+        geomGTag <- XML::getNodeSet(
+          svg,
+          paste0('//*[@id="', geomGTagID, '"]')
+        )[[1]]
 
-      .RewriteSVGGeom(graphObject, x$layer[[layerIndex]]$geom, geomGTagID, geomGTag, layerIndex, ...)
-    }, graphObject = x, file = file, svg = svgDoc)
+        .RewriteSVGGeom(
+          graphObject,
+          x$layer[[layerIndex]]$geom,
+          geomGTagID,
+          geomGTag,
+          layerIndex,
+          ...
+        )
+      },
+      graphObject = x,
+      file = file,
+      svg = svgDoc
+    )
 
   XML::saveXML(svgDoc, file = file)
 
@@ -53,8 +65,15 @@
   # Nothing is to be done by default
 }
 
-.RewriteSVGGeom.GeomLine <- function(x, type, geomGTagID, geomGTag, layer = 1, ...) {
-  struct <- .VIstruct.ggplot(x)[["panels"]][[1]][["panellayers"]][[layer]]
+.RewriteSVGGeom.GeomLine <- function(
+  x,
+  type,
+  geomGTagID,
+  geomGTag,
+  layer = 1,
+  ...
+) {
+  struct <- .VIStructGGPlot(x)[["panels"]][[1]][["panellayers"]][[layer]]
 
   # Need to figure out how many lines there are
   numLines <- struct[["lines"]] |>
@@ -67,13 +86,16 @@
     if (.IsGeomLineDisjoint(struct$lines[[lineNum]]$scaledata)) {
       regex <- paste0(.CreateID(geomGTagID, lineNum), "[a-z]")
       polylinesToBeSplit <- XML::xmlChildren(geomGTag) |>
-        Filter(function(polyline) {
-          numMatches <- XML::xmlGetAttr(polyline, "id") |>
-            grep(regex, x = _) |>
-            length()
-          # Only if there is just one match
-          numMatches == 1
-        }, x = _)
+        Filter(
+          function(polyline) {
+            numMatches <- XML::xmlGetAttr(polyline, "id") |>
+              grep(regex, x = _) |>
+              length()
+            # Only if there is just one match
+            numMatches == 1
+          },
+          x = _
+        )
 
       newSegmentIDs <- polylinesToBeSplit |>
         lapply(XML::xmlGetAttr, name = "id")
@@ -83,29 +105,40 @@
       newSegmentIDs <- .CreateID(geomGTagID, lineNum)
     }
 
-
     polylinesToBeSplit |>
-      mapply(function(line, i, segmentIDs) {
-        # Get the g tag for the line for the segments to go into
-        segmentParentGTag <- XML::newXMLNode("g",
-          parent = geomGTag,
-          attrs = list(id = segmentIDs)
-        )
-        XML::addChildren(geomGTag, segmentParentGTag)
+      mapply(
+        function(line, i, segmentIDs) {
+          # Get the g tag for the line for the segments to go into
+          segmentParentGTag <- XML::newXMLNode(
+            "g",
+            parent = geomGTag,
+            attrs = list(id = segmentIDs)
+          )
+          XML::addChildren(geomGTag, segmentParentGTag)
 
-        # Split the line into smaller polylines
-        .RewriteSVG_SplitPoly(segmentParentGTag,
-          line,
-          id = segmentIDs
-        )
-      }, line = _, i = seq_along(polylinesToBeSplit), segmentIDs = newSegmentIDs)
+          # Split the line into smaller polylines
+          .RewriteSVGSplitPoly(segmentParentGTag, line, id = segmentIDs)
+        },
+        line = _,
+        i = seq_along(polylinesToBeSplit),
+        segmentIDs = newSegmentIDs
+      )
   }
 }
 
-.RewriteSVGGeom.GeomPoint <- function(x, type, geomGTagID, geomGTag, layer = 1, ...) {
+.RewriteSVGGeom.GeomPoint <- function(
+  x,
+  type,
+  geomGTagID,
+  geomGTag,
+  layer = 1,
+  ...
+) {
   pointNodes <- XML::xmlChildren(geomGTag)
 
-  structLayer <- .VIstruct.ggplot(x)[["panels"]][[1]][["panellayers"]][[layer]][["scaledata"]]
+  structLayer <- .VIStructGGPlot(x)[["panels"]][[1]][["panellayers"]][[
+    layer
+  ]][["scaledata"]]
   numPoints <- structLayer$x |> length()
 
   id <- NULL # silence the static analysis warning below
@@ -119,15 +152,18 @@
   if (numPoints > 5) {
     # For each section go through get all of the use tags that should be in
     # The section and move them there
-    for (sectionNum in 1:length(pointGroups)) {
+    for (sectionNum in seq_along(pointGroups)) {
       # Create new section tag
-      newSectionGTag <- XML::newXMLNode("g",
+      newSectionGTag <- XML::newXMLNode(
+        "g",
         parent = geomGTag,
-        attrs = list(id = paste(
-          geomGTagID,
-          letters[sectionNum],
-          sep = "."
-        ))
+        attrs = list(
+          id = paste(
+            geomGTagID,
+            letters[sectionNum],
+            sep = "."
+          )
+        )
       )
 
       pointNodes[pointGroups[[sectionNum]] * 2] |>
@@ -136,7 +172,14 @@
   }
 }
 
-.RewriteSVGGeom.GeomSmooth <- function(x, type, geomGTagID, geomGTag, layer = 1, ...) {
+.RewriteSVGGeom.GeomSmooth <- function(
+  x,
+  type,
+  geomGTagID,
+  geomGTag,
+  layer = 1,
+  ...
+) {
   ribbonAndLine <- XML::xmlChildren(geomGTag)
   ## Checking to see if it has a SE ribbon around the fitted line.
   if (length(ribbonAndLine) == 3) {
@@ -152,15 +195,22 @@
     polygonTag <- XML::xmlChildren(polygonGTag)$polygon
     # Update the stroke so that when it is changed colour by Diagcess on selection
     # it will actually be highlighted
-    XML::`xmlAttrs<-`(polygonTag, value = c(`stroke-opacity` = 0.4, `stroke-width` = 0.4))
+    XML::`xmlAttrs<-`(
+      polygonTag,
+      value = c(`stroke-opacity` = 0.4, `stroke-width` = 0.4)
+    )
 
-    .RewriteSVG_SplitPoly(polygonGTag, polygonTag, id = .CreateID(layer, "smoother_ci"), type = "polygon")
+    .RewriteSVGSplitPoly(
+      polygonGTag,
+      polygonTag,
+      id = .CreateID(layer, "smoother_ci"),
+      type = "polygon"
+    )
 
     ## Move polygon to base geomGTag
     XML::addChildren(geomGTag, polygonGTag)
     XML::removeChildren(geomGTag, ribbonGTag)
   }
-
 
   ## Split up the line into subparts
   polylineGTag <- ribbonAndLine[[ifelse(hasCI, 4, 2)]]
@@ -168,7 +218,11 @@
 
   polylineTag <- XML::xmlChildren(polylineGTag)$polyline
 
-  .RewriteSVG_SplitPoly(polylineGTag, polylineTag, id = .CreateID(layer, "smoother_line"))
+  .RewriteSVGSplitPoly(
+    polylineGTag,
+    polylineTag,
+    id = .CreateID(layer, "smoother_line")
+  )
 
   ## Take the 2 g tag with 5 polygon/polyline tags inside each of them.
   ## I want to zip them together so that I have 5 g tags with a polyline and polygon in each of them.
@@ -181,13 +235,17 @@
     mapply(
       function(index, polygon, polyline, parentGTag, IDBase) {
         # New node as child of the Geom g tag
-        XML::newXMLNode("g",
-          polygon, polyline,
+        XML::newXMLNode(
+          "g",
+          polygon,
+          polyline,
           attrs = list(id = paste(IDBase, letters[index], sep = ".")),
           parent = parentGTag
         )
       },
-      1:length(polygons), polygons, polylines,
+      seq_along(polygons),
+      polygons,
+      polylines,
       MoreArgs = list(parentGTag = geomGTag, IDBase = geomGTagID)
     )
 
@@ -212,7 +270,12 @@
 #'
 #' @rdname .RewriteSVG
 #' @noRd
-.RewriteSVG_SplitPoly <- function(parentGTag, originalPoly, id = "", type = "polyline") {
+.RewriteSVGSplitPoly <- function(
+  parentGTag,
+  originalPoly,
+  id = "",
+  type = "polyline"
+) {
   ## Copy attributes from the original segment
   polyAttr <- XML::xmlAttrs(originalPoly)
   polyAttr <- polyAttr[!(names(polyAttr) %in% c("id", "points"))]
@@ -224,10 +287,13 @@
     strsplit(" ") |>
     unlist()
 
-
   # Split the points up based on the type of poly it is
   nSections <- ifelse(length(points) > 5, 5, length(points))
-  pointsSplit <- .SplitPolyPoints(points, structure(type, class = type), nSections)
+  pointsSplit <- .SplitPolyPoints(
+    points,
+    structure(type, class = type),
+    nSections
+  )
 
   ## For each segment add in a new poly with all the correct attributes
   seq_along(pointsSplit) |>
@@ -235,7 +301,9 @@
       args <- polyAttr
       args$id <- paste(id, letters[i], sep = ".")
 
-      if (type == "polyline") args$`fill-opacity` <- "0"
+      if (type == "polyline") {
+        args$`fill-opacity` <- "0"
+      }
 
       args$points <- paste(pointsSplit[[i]], collapse = " ")
 
@@ -275,21 +343,13 @@
     # Split the data into top and bottom
     split(
       points,
-      cut(seq_along(points),
-        2,
-        labels = FALSE,
-        include.lowest = TRUE
-      )
+      cut(seq_along(points), 2, labels = FALSE, include.lowest = TRUE)
     ) |>
     # Split each top and bottom section into sections
     lapply(function(points) {
       split(
         points,
-        cut(seq_along(points),
-          nSections,
-          labels = FALSE,
-          include.lowest = TRUE
-        )
+        cut(seq_along(points), nSections, labels = FALSE, include.lowest = TRUE)
       )
     }) |>
     # Go through the top and bottom and add one point from the next seciton
@@ -312,11 +372,7 @@
 
   # Combine the top and bottom sections so that you just have nsection number
   # of sections with top and bottom coordinates
-  mapply(c,
-    pointsTopAndBottom[[1]],
-    pointsTopAndBottom[[2]],
-    SIMPLIFY = FALSE
-  )
+  mapply(c, pointsTopAndBottom[[1]], pointsTopAndBottom[[2]], SIMPLIFY = FALSE)
 }
 
 .SplitPolyPoints.default <- function(points, polyType, nSections) {
@@ -334,13 +390,17 @@
   coordinates <- strsplit(attr, " ")[[1]]
   count <- 1
   ## result <- list()
-  for (i in 1:length(points)) {
+  for (i in seq_along(points)) {
     node <- XML::newXMLNode("polyline", parent = root)
     end <- count + points[i]
     segment <- coordinates[count:end]
     XML::addAttributes(
       node,
-      id = paste("graphics-plot-1-lines-1.1.1", intToUtf8(utf8ToInt("a") + (i - 1)), sep = ""),
+      id = paste(
+        "graphics-plot-1-lines-1.1.1",
+        intToUtf8(utf8ToInt("a") + (i - 1)),
+        sep = ""
+      ),
       points = paste(segment[!is.na(segment)], collapse = " "),
       "stroke-dasharray" = "none",
       stroke = "rgb(0,0,0)",
@@ -358,7 +418,7 @@
   return(invisible(NULL))
 }
 
-.RewriteSVG.tsplot <- function(x, file) {
+.RewriteSVGTsplot <- function(x, file) {
   svgDoc <- XML::xmlParseDoc(file) ## "Temperature.svg"
   nodes <- XML::getNodeSet(
     svgDoc,

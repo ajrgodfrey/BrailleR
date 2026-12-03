@@ -1,4 +1,3 @@
-
 #' @title Download and install software (Windows users only)
 #'
 #' @description Anyone wishing to make use any of the WriteR applications must have pandoc installed.
@@ -38,24 +37,26 @@
 #' @name GetWriteR
 #' @aliases GetPandoc Get7zip GetRStudio GetPython3 GetPython GetCygwin GetWxPython3 GetWxPython
 #' @export
-GetWriteR =
-    function() {
-      if (interactive()) {
-        if (.Platform$OS.type == "windows") {
-              .DownloadAFile()
-              download.file(
-                  "https://R-Resources.massey.ac.nz/writer/WriteRInstaller.exe",
-                  "WriteRInstaller.exe")
-              file.rename("WriteRInstaller.exe",
-                          paste0(getOption("BrailleR.Folder"), "WriteRInstaller.exe"))
-              .Added2MyBrailleR()
-            .DeleteAnytime()
-        } else {
-          .WindowsOnly
-        }
+GetWriteR <-
+  function() {
+    if (interactive()) {
+      if (.Platform$OS.type == "windows") {
+        .DownloadAFile()
+        download.file(
+          "https://R-Resources.massey.ac.nz/writer/WriteRInstaller.exe",
+          "WriteRInstaller.exe"
+        )
+        file.rename(
+          "WriteRInstaller.exe",
+          paste0(getOption("BrailleR.Folder"), "WriteRInstaller.exe")
+        )
+        .Added2MyBrailleR()
+        .DeleteAnytime()
       } else {
-        .InteractiveOnly()
+        .WindowsOnly
       }
-      return(invisible(NULL))
+    } else {
+      .InteractiveOnly()
     }
-
+    return(invisible(NULL))
+  }

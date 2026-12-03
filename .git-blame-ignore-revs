@@ -1,0 +1,5 @@
+# Commits that only reformat code. git blame skips them on GitHub; locally run
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Reformat with Air and use <- for assignment
+e28d211bda90d1422bd5522576e29081ad75c2c3

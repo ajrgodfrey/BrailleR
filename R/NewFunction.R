@@ -1,4 +1,3 @@
-
 #' @title Create a template for a new function
 #'
 #' @description An R script for a new function is created in the working directory. It includes Roxygen commented lines for the documentation with sensible defaults where possible.
@@ -17,46 +16,62 @@
 #'
 #' @name NewFunction
 #' @export
-NewFunction =
-    function(FunctionName, args = NULL, NArgs = 0) {
-      if (is.numeric(args[1])) {
-        NArgs = args[1]
-        args = NULL
-      }
-      if (is.null(args)) {
-        args = rep("", NArgs)
-      } else {
-        NArgs = length(args)
-      }
-      Filename = paste0(FunctionName, ".R")
-      cat(paste0(
-              "#' @rdname ", FunctionName, "\n#' @title
+NewFunction <-
+  function(FunctionName, args = NULL, NArgs = 0) {
+    if (is.numeric(args[1])) {
+      NArgs <- args[1]
+      args <- NULL
+    }
+    if (is.null(args)) {
+      args <- rep("", NArgs)
+    } else {
+      NArgs <- length(args)
+    }
+    Filename <- paste0(FunctionName, ".R")
+    cat(
+      paste0(
+        "#' @rdname ",
+        FunctionName,
+        "\n#' @title
 \n#' @aliases ",
-              FunctionName,
-              "
+        FunctionName,
+        "
 \n#' @description
 \n#' @details
 \n#' @return
 \n#' @seealso
 \n#' @author ",
-              getOption("BrailleR.Author"),
-              "
+        getOption("BrailleR.Author"),
+        "
 \n#' @references
 \n#' @examples
-\n#' @export ", FunctionName,
-              "
+\n#' @export ",
+        FunctionName,
+        "
 
-"), file = Filename, append = FALSE)
-      if (NArgs > 0) {
-        cat(paste("#' @param", args, "\n"), file = Filename, append = TRUE)
-      }
+"
+      ),
+      file = Filename,
+      append = FALSE
+    )
+    if (NArgs > 0) {
+      cat(paste("#' @param", args, "\n"), file = Filename, append = TRUE)
+    }
 
-      cat(paste0("\n", FunctionName, "= function(",
-                 paste(args, collapse = ", "), "){
+    cat(
+      paste0(
+        "\n",
+        FunctionName,
+        "= function(",
+        paste(args, collapse = ", "),
+        "){
 
 }
-"), file = Filename,
-          append = TRUE)
-        .FileCreated(Filename, "in the current working directory.") 
-      return(invisible(NULL))
-    }
+"
+      ),
+      file = Filename,
+      append = TRUE
+    )
+    .FileCreated(Filename, "in the current working directory.")
+    return(invisible(NULL))
+  }
