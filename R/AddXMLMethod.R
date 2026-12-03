@@ -170,12 +170,14 @@ AddXML.ggplot <- function(x, file) {
   root <- XML::xmlRoot(doc)
   annotations <- .AddXMLAddNode(root, "annotations")
   components <- list()
+  # .VIStructGGPlot() keeps the title under annotations, not at the top level
+  plotTitle <- xs$annotations$title
 
   backgroundGrob <- grid.grep(gPath("panel.background..rect"), grep = TRUE)
   titleGrob <- grid.grep(gPath("plot.title", "text"), grep = TRUE)
   if (length(titleGrob) > 0) {
     titleId <- paste0(titleGrob$name, ".1")
-    title <- .AddXMLAddTitle(annotations, title = xs$title, id = titleId)
+    title <- .AddXMLAddTitle(annotations, title = plotTitle, id = titleId)
     components[[length(components) + 1]] <- title
   }
   xAxisLabelGrob <- paste0(
@@ -258,32 +260,23 @@ AddXML.ggplot <- function(x, file) {
     }
   }
   # Else, should warn about not handling faceted charts -- or else handle them!
+  chartSpeech <- paste0(
+    if (is.null(plotTitle)) {
+      "Chart"
+    } else {
+      paste0("Chart with title ", plotTitle, ",")
+    },
+    " with x-axis ",
+    xs$xaxis$xlabel,
+    " and y-axis ",
+    xs$yaxis$ylabel
+  )
   chart <- .AddXMLAddChart(
     annotations,
     type = "Chart",
-    speech = paste(
-      ifelse(
-        is.null(xs$title),
-        "Chart",
-        paste("Chart with title ", xs$title)
-      ),
-      " with x-axis ",
-      xs$xaxis$xlabel,
-      " and y-axis ",
-      xs$yaxis$ylabel
-    ),
+    speech = chartSpeech,
     # Currently speech2 is same as speech
-    speech2 = paste(
-      ifelse(
-        is.null(xs$title),
-        "Chart",
-        paste("Chart with title ", xs$title)
-      ),
-      " with x-axis ",
-      xs$xaxis$xlabel,
-      " and y-axis ",
-      xs$yaxis$ylabel
-    ),
+    speech2 = chartSpeech,
     children = components
   )
   .AddXMLAddComponents(chart, components)
