@@ -1,5 +1,5 @@
 #' @export
-txtOut <-
+TxtOut <-
   function(Filename = NULL) {
     if (is.null(Filename)) {
       message(
@@ -23,5 +23,8 @@ txtOut <-
         paste0("Term", Year, Month, Day, "-", Hour, Minute, ".txt")
       CommandSet <- paste0("Hist", Year, Month, Day, "-", Hour, Minute, ".R")
     }
-    txtStart(file = FullFilename, cmdfile = CommandSet)
+    TxtStart(file = FullFilename, cmdfile = CommandSet)
   }
+
+#' @export
+txtOut <- TxtOut

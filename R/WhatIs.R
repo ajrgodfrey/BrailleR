@@ -28,16 +28,20 @@
 #' @rdname WhatIs
 #' @aliases WhatIs what_is check_it
 #' @export check_it CheckIt
-check_it <- CheckIt <- function(x, ...) {
+CheckIt <- function(x, ...) {
   dplyr::glimpse(x)
   return(x)
 }
 
+check_it <- CheckIt
+
 
 #' @export what_is WhatIs
-what_is <- WhatIs <- function(x, ...) {
+WhatIs <- function(x, ...) {
   cat("\n")
   VI(x, ...)
   cat("\n")
   return(invisible(x))
 }
+
+what_is <- WhatIs

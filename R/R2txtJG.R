@@ -62,9 +62,9 @@ R2txt <- function(cmd, res, s, vis) {
 
 #' @examples
 #' tmp <- tempfile(fileext = ".txt")
-#' txtStart(tmp)
+#' TxtStart(tmp)
 #' summary(1:10)
-#' txtStop()
+#' TxtStop()
 #'
 #' if (interactive()) {
 #'   message("Output written to: ", tmp)
@@ -72,7 +72,7 @@ R2txt <- function(cmd, res, s, vis) {
 #' }
 #' @noRd
 #' @export
-txtStart <- function(
+TxtStart <- function(
   file,
   commands = TRUE,
   results = TRUE,
@@ -82,7 +82,7 @@ txtStart <- function(
 ) {
   .Deprecated(
     msg = paste(
-      "txtStart() is deprecated and will be removed in a future release.",
+      "TxtStart() is deprecated and will be removed in a future release.",
       "Please use an R Markdown or Quarto document to capture output instead."
     )
   )
@@ -153,10 +153,13 @@ txtStart <- function(
     continue = paste('txt', .R2txt.vars$env$continue, sep = '')
   )
 
-  message('Output being copied to text file,\nuse txtStop() to end.\n')
+  message('Output being copied to text file,\nuse TxtStop() to end.\n')
   addTaskCallback(R2txt, name = 'r2txt')
   invisible(NULL)
 }
+
+#' @export
+txtStart <- TxtStart
 
 #' @title Save a transcript of commands and/or output to a text file.
 #'
@@ -168,19 +171,19 @@ txtStart <- function(
 #'
 #' They were primitive, but effective in the day; using R markdown or Quarto markdown processes is now a much superior workflow.
 #'
-#' @usage txtStart(file, commands=TRUE, results=TRUE, append=FALSE, cmdfile,
+#' @usage TxtStart(file, commands=TRUE, results=TRUE, append=FALSE, cmdfile,
 #'           visible.only=TRUE)
 #'
-#' txtOut(Filename=NULL)
+#' TxtOut(Filename=NULL)
 #'
-#' txtStop()
+#' TxtStop()
 #'
-#' txtComment(txt,cmdtxt)
+#' TxtComment(txt,cmdtxt)
 #'
-#' txtSkip(expr)
+#' TxtSkip(expr)
 #'
 #' @param file Text file to save transcript in
-#' @param Filename A filename to be given for the `txtOut` command. If this is not specified, the user will be prompted for a filename. If the user presses the enter key, a filename will be automatically generated that is based on the current date and time.
+#' @param Filename A filename to be given for the `TxtOut` command. If this is not specified, the user will be prompted for a filename. If the user presses the enter key, a filename will be automatically generated that is based on the current date and time.
 #' @param commands Logical, should the commands be echoed to the
 #' transcript file
 #' @param results Logical, should the results be saved in the transcript
@@ -231,24 +234,27 @@ txtStart <- function(
 #' that the commands/results are being copied to the transcript.
 #' The Stop function stops the recording and resets the prompts.
 #'
-#' The txtOut function is a short cut for the txtStart command that uses the current date and time in the filenames for the transcript and command files. This function is not part of the \pkg{TeachingDemos} package.
+#' The `TxtOut` function is a short cut for the `TxtStart` command that uses the current date and time in the filenames for the transcript and command files. This function is not part of the \pkg{TeachingDemos} package.
 #'
 #' The R parser strips comments and does some reformatting so the
 #' transcript file may not match exactly with the terminal
-#' output.  Use the `txtComment` functions to add a comment.  This will show up as a line offset
+#' output.  Use the `TxtComment` functions to add a comment.  This will show up as a line offset
 #' by whitespace in the transcript file.
 #' If `cmdtxt` is specified then that line
 #' will be inserted into `cmdfile` preceded by a hash symbol  so it
 #' will be skipped if sourced or copied.
 #'
-#' The `txtSkip`  function will run the
+#' The `TxtSkip`  function will run the
 #' code in `expr` but will not include the commands or
 #' results in the transcript file (this can be used for side
 #' computations, or requests for help).
 #'
+#' The lower-case names (`txtStart`, `txtOut`, `txtStop`, `txtComment` and
+#' `txtSkip`) are kept as aliases so that existing code still works.
+#'
 #' @return Most of these commands do not return anything of use.  The exception is:
 #'
-#' `txtSkip` returns the value of `expr`.
+#' `TxtSkip` returns the value of `expr`.
 #'
 #' @note These commands do not do any fancy formatting of output, just what you
 #' see in the regular terminal window.  If you want more formatted output
@@ -256,7 +262,7 @@ txtStart <- function(
 #'
 #' Do not use these functions in combination with the \pkg{R2HTML} package or `sink`.
 #'
-#' @author Greg Snow, \email{greg.snow@imail.org} is the original author, but Jonathan Godfrey \email{a.j.godfrey@massey.ac.nz} is responsible for the implementation in the \pkg{BrailleR} package (including the `txtOut()` function), and should therefore be your first point of contact with any problems. If you find the functions useful, you may wish to send  a vote of thanks in Greg's direction.
+#' @author Greg Snow, \email{greg.snow@imail.org} is the original author, but Jonathan Godfrey \email{a.j.godfrey@massey.ac.nz} is responsible for the implementation in the \pkg{BrailleR} package (including the `TxtOut()` function), and should therefore be your first point of contact with any problems. If you find the functions useful, you may wish to send  a vote of thanks in Greg's direction.
 #'
 #' @seealso [`sink`], [`history`],
 #' [`Sweave`], the odfWeave package, the R2HTML package, the
@@ -267,25 +273,25 @@ txtStart <- function(
 #' oldwd = getwd()
 #' on.exit(setwd(oldwd))
 #' setwd(tempdir())
-#' txtStart(tempfile())
-#' txtComment('This is todays transcript')
+#' TxtStart(tempfile())
+#' TxtComment('This is todays transcript')
 #' date()
 #' x <- rnorm(25)
 #' summary(x)
 #' stem(x)
-#' txtSkip(?hist)
+#' TxtSkip(?hist)
 #' hist(x)
 #' Sys.Date()
 #' Sys.time()
-#' txtStop()
+#' TxtStop()
 #' setwd(oldwd)
 #' }
 #'
 #' @keywords character IO utilities
 #' @name R2txtJG
-#' @aliases NULL txtStart txtOut txtStop txtComment txtSkip R2txt.vars R2txt
+#' @aliases NULL TxtStart TxtOut TxtStop TxtComment TxtSkip txtStart txtOut txtStop txtComment txtSkip R2txt.vars R2txt
 #' @export
-txtStop <- function() {
+TxtStop <- function() {
   removeTaskCallback('r2txt')
   if (.R2txt.vars$env$closecon) {
     close(.R2txt.vars$env$con)
@@ -304,7 +310,10 @@ txtStop <- function() {
 }
 
 #' @export
-txtComment <- function(txt, cmdtxt) {
+txtStop <- TxtStop
+
+#' @export
+TxtComment <- function(txt, cmdtxt) {
   .R2txt.vars$env$first <- TRUE
   if (!missing(txt)) {
     cat("\n", txt, "\n\n", file = .R2txt.vars$env$con)
@@ -315,7 +324,13 @@ txtComment <- function(txt, cmdtxt) {
 }
 
 #' @export
-txtSkip <- function(expr) {
+txtComment <- TxtComment
+
+#' @export
+TxtSkip <- function(expr) {
   .R2txt.vars$env$first <- TRUE
   expr
 }
+
+#' @export
+txtSkip <- TxtSkip

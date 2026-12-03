@@ -30,7 +30,7 @@ MyBrailleR <- function() {
 #' @rdname notepad
 #' @aliases notepad Explorer explorer cmd CMD
 #' @export Notepad notepad
-Notepad <- notepad <- function(file = "") {
+Notepad <- function(file = "") {
   if (interactive()) {
     if (.Platform$OS.type == "windows") {
       shell(paste('notepad', file), wait = FALSE)
@@ -43,9 +43,11 @@ Notepad <- notepad <- function(file = "") {
   return(invisible(NULL))
 }
 
+notepad <- Notepad
+
 
 #' @export Explorer explorer
-Explorer <- explorer <- function() {
+Explorer <- function() {
   if (interactive()) {
     if (.Platform$OS.type == "windows") {
       shell('explorer "."', wait = FALSE)
@@ -58,9 +60,11 @@ Explorer <- explorer <- function() {
   return(invisible(NULL))
 }
 
+explorer <- Explorer
+
 
 #' @export CMD cmd
-CMD <- cmd <- function() {
+CMD <- function() {
   if (interactive()) {
     if (.Platform$OS.type == "windows") {
       shell('cmd', wait = FALSE)
@@ -72,3 +76,5 @@ CMD <- cmd <- function() {
   }
   return(invisible(NULL))
 }
+
+cmd <- CMD

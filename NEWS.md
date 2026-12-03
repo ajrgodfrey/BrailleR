@@ -1,3 +1,10 @@
+# BrailleR (development version)
+- Function names now start with a capital letter. `txtStart()`, `txtOut()`,
+  `txtStop()`, `txtComment()` and `txtSkip()` are now `TxtStart()`,
+  `TxtOut()`, `TxtStop()`, `TxtComment()` and `TxtSkip()`, and `pdf2html()`
+  is now `Pdf2HTML()`. The old names still work.
+- Code is formatted with Air and uses `<-` for assignment.
+
 # BrailleR 1.2.2
 Changes at Melbourne Hackathon
 - re-factored help pages to use Roxygen style (Michael)

@@ -76,7 +76,7 @@ google <- Google <-
 
 
 #' @export R4DS r4ds
-R4DS <- r4ds <-
+R4DS <-
   function() {
     if (interactive()) {
       browseURL("http://r4ds.had.co.nz/")
@@ -85,6 +85,8 @@ R4DS <- r4ds <-
     }
     return(invisible(NULL))
   }
+
+r4ds <- R4DS
 
 
 #' @export
