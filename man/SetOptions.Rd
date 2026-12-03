@@ -65,8 +65,10 @@ SetPValDigits() is used for rounding purposes to avoid the use of scientific not
 \author{A. Jonathan R. Godfrey}
 \examples{
 # SetSigLevel(5) # not a valid alpha
-SetSigLevel(0.05, Local=FALSE) # valid alpha value
-SetAuthor(Local=FALSE)
-SetAuthor("Jonathan Godfrey", Local=FALSE)
+old <- options("BrailleR.SigLevel", "BrailleR.Author")
+SetSigLevel(0.05, Permanent=FALSE, Local=FALSE) # valid alpha value
+SetAuthor(Permanent=FALSE, Local=FALSE)
+SetAuthor("Jonathan Godfrey", Permanent=FALSE, Local=FALSE)
+options(old) # restore your settings
 }
 \value{NULL. These functions set package options.}

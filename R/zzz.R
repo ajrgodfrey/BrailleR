@@ -17,6 +17,9 @@
 
 
 BrailleR <- NULL
+# the user's settings that .onLoad changes, kept so .onUnload can restore them
+.UserSettings <- new.env(parent = emptyenv())
+
 .onLoad =
     function(libname, pkgname) {
       ns <- getNamespace(pkgname)
@@ -44,13 +47,36 @@ BrailleR <- NULL
       OpSet$BrailleR.PaperHeight = as.numeric(OpSet$BrailleR.PaperHeight)
       #OpSet$ = as.numeric(OpSet$)
       do.call(options, as.list(OpSet))
+      # set a CRAN mirror only if none is chosen, to avoid the selection pop-up
       Op <- getOption("repos")
-      Op["CRAN"] <- "https://cran.rstudio.com/"
-      options(repos = Op)
+      rm(list = ls(.UserSettings), envir = .UserSettings)
+      if (!"CRAN" %in% names(Op) || Op[["CRAN"]] %in% c("@CRAN@", "", NA)) {
+        .UserSettings$CRAN <- Op["CRAN"] # NA if there was no CRAN entry
+        Op["CRAN"] <- "https://cran.rstudio.com/"
+        options(repos = Op)
+      }
       options(BrailleR.View = interactive())
       BrailleR <<- new.env(parent = .GlobalEnv)
       if (interactive()) {
         addTaskCallback(.callback, data = BrailleR, name = "BrailleR_logger")
-        options("menu.graphics" = FALSE)
+        .UserSettings$Menu <- options("menu.graphics" = FALSE)
+      }
+    }
+
+# restore only the values that are still as .onLoad set them
+.onUnload =
+    function(libpath) {
+      Op <- getOption("repos")
+      if (!is.null(.UserSettings$CRAN) &&
+          identical(unname(Op["CRAN"]), "https://cran.rstudio.com/")) {
+        if (is.na(.UserSettings$CRAN)) {
+          Op <- Op[names(Op) != "CRAN"]
+        } else {
+          Op["CRAN"] <- .UserSettings$CRAN
+        }
+        options(repos = Op)
+      }
+      if (!is.null(.UserSettings$Menu) && isFALSE(getOption("menu.graphics"))) {
+        options(.UserSettings$Menu)
       }
     }
