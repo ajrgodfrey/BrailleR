@@ -9,6 +9,9 @@
 
 - **Deepayan Sarkar**. Author. [](https://orcid.org/0000-0003-4107-1553)
 
+- **Dianne Cook**. Contributor.
+  [](https://orcid.org/0000-0002-3813-7155)
+
 - **Donal Fitzpatrick**. Contributor.
   [](https://orcid.org/0000-0001-9699-5484)
 
@@ -30,9 +33,17 @@
 
 - **JooYoung Seo**. Contributor.
 
+- **Maliny Po**. Contributor. [](https://orcid.org/0009-0008-4686-6631)
+
 - **Marshall Flax**. Contributor.
 
+- **Michael Lydeamore**. Contributor.
+  [](https://orcid.org/0000-0001-6515-827X)
+
 - **Paul Murrell**. Author. [](https://orcid.org/0000-0002-3224-8858)
+
+- **Rachel Rogers**. Contributor.
+  [](https://orcid.org/0000-0002-4145-9630)
 
 - **Sophie Banks**. Contributor.
 
