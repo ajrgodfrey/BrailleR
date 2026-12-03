@@ -39,22 +39,6 @@ These wrapper functions will draw the graphics plots for a set of points. The on
 
 The original style used base graphics. Given the improved interaction of ggplot graphics for BrailleR users, the preferred style from v0.33.0 onwards was the ggplot style.
 }
-\examples{
-\donttest{
-attach(airquality)
-op = par(mfcol=c(3,2))
-plot(x=Wind, y=Ozone, pch=4)
-test1 = ScatterPlot(x=Wind, y=Ozone, pch=4, base=TRUE)
-test1 #does the plot method work?
-plot(x=Wind,y= Ozone)
-abline(coef(lm(Ozone~Wind)), col=4)
-test2 = FittedLinePlot(x=Wind, y=Ozone, line.col=4, base=TRUE)
-test2 #does the plot method work?
-par(op)
-detach(airquality)
-}
-
-}
 \references{
 Godfrey, A.J.R. (2013) \sQuote{Statistical Software from a Blind Person's Perspective: R is the Best, but we can make it better}, The R Journal 5(1), pp73-79.
 }

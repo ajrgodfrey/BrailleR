@@ -3,7 +3,7 @@
 
 #' @title extract or alter graph parameters
 #'
-#' @description Either grabs the specified label or sets it to a newly specified value. In this case the graph is re-drawn and the graph object is updated.
+#' @description This has been deprecated. Either grabs the specified label or sets it to a newly specified value. In this case the graph is re-drawn and the graph object is updated.
 #'
 #' @usage UpdateGraph(object, ...)
 #'
@@ -22,24 +22,6 @@
 #' @return The graph object will be updated in the global environment if a new value is assigned.
 #'
 #' @author A. Jonathan R. Godfrey
-#'
-#' @examples
-#' \donttest{
-#' attach(airquality)
-#' op = par(mfcol=c(3,2))
-#' #test1 = TimeSeriesPlot(x=Wind, col=4, base=TRUE)
-#' #XLab(test1, "Day")
-#' # check the change is permanent by doing another change
-#' #test1 |> Main("titles are important") # nice that the pipe works!
-#'
-#' #test2 = TimeSeriesPlot(x=Ozone, base=TRUE)
-#' # using the update method
-#' #update(test2, main="important title", sub="subtitles aren't always present", ylab="Ozone (ppb)")
-#' # finally, change the graph to use different plotting characters/line types
-#' #update(test2) # to fix
-#' par(op)
-#' detach(airquality)
-#' }
 #'
 #' @name UpdateGraph
 #' @aliases update.fittedlineplot update.scatterplot update.tsplot XLab YLab
@@ -65,6 +47,9 @@ Main = XLab = YLab = function(graph, label=NULL){
 #' @rawNamespace S3method(update, scatterplot)
 #' @rawNamespace S3method(update, tsplot)
 update.scatterplot = update.tsplot = update.fittedlineplot = UpdateGraph = function(object, ...){
+  .Deprecated(
+    msg = "UpdateGraph() is deprecated and will be removed in a future release. Please use ggplot() instead."
+  )
       MC <- match.call(expand.dots = TRUE)
       ParSet = (as.list(MC))[-c(1,2)]
       Obj = as.character(match.call()[["object"]])

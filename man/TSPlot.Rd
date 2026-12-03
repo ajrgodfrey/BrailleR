@@ -27,7 +27,7 @@ Either:
 }
 }
 \description{
-This function is a wrapper to the standard \code{plott()} function in the \pkg{graphics} package. It is tailored to generating a time series plot, and adds detail to the stored object so that a better text description can be formulated using the \code{VI()} method in the \pkg{BrailleR} package. The function will become redundant once all other \pkg{BrailleR} functionality is working well with ggplot style graphics.
+This function has been deprecated. This function is a wrapper to the standard \code{plott()} function in the \pkg{graphics} package. It is tailored to generating a time series plot, and adds detail to the stored object so that a better text description can be formulated using the \code{VI()} method in the \pkg{BrailleR} package. The function will become redundant once all other \pkg{BrailleR} functionality is working well with ggplot style graphics.
 }
 \details{
 This function was originally designed to be a wrapper that would draw the base graphics plot for a time series. The saved object can be plotted later with a call to \code{plot}.
@@ -35,20 +35,6 @@ This function was originally designed to be a wrapper that would draw the base g
 From v0.33.0 onwards, the function can complete the original intention, but the ggplot2 package's improved  interaction with BrailleR means this is the now the preferred style of plot. This plot wont be plotted by default so you need to expressly call the plot or print method.
 }
 \examples{
-\donttest{
-# with base
-attach(airquality)
-op = par(mfcol=c(3,2))
-plot(as.ts(Wind), ylab="Wind", col=4)
-test1 = TimeSeriesPlot(x=Wind, col=4, base=TRUE)
-test1 #does the plot method work?
-plot(as.ts(Ozone), ylab="Ozone")
-test2 = TimeSeriesPlot(x=Ozone, base=TRUE)
-test2 # does the plot method work?
-par(op)
-detach(airquality)
-
-# with ggplot
 if(require(ggplot2)){
    basic = TimeSeriesPlot(airquality, x=airquality$Temp)
    basic
@@ -59,7 +45,6 @@ if(require(ggplot2)){
    withTitle
    withLabs = TimeSeriesPlot(sunspots, ylab="Number of spots", xlab="Year")
    withLabs
-}
 }
 
 }

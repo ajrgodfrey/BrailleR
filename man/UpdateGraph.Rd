@@ -29,29 +29,10 @@ YLab(graph, label = NULL)
 The graph object will be updated in the global environment if a new value is assigned.
 }
 \description{
-Either grabs the specified label or sets it to a newly specified value. In this case the graph is re-drawn and the graph object is updated.
+This has been deprecated. Either grabs the specified label or sets it to a newly specified value. In this case the graph is re-drawn and the graph object is updated.
 }
 \details{
 Specify the label to be an empty text string if the desire is to delete the current label.
-}
-\examples{
-\donttest{
-attach(airquality)
-op = par(mfcol=c(3,2))
-#test1 = TimeSeriesPlot(x=Wind, col=4, base=TRUE)
-#XLab(test1, "Day")
-# check the change is permanent by doing another change
-#test1 |> Main("titles are important") # nice that the pipe works!
-
-#test2 = TimeSeriesPlot(x=Ozone, base=TRUE)
-# using the update method
-#update(test2, main="important title", sub="subtitles aren't always present", ylab="Ozone (ppb)")
-# finally, change the graph to use different plotting characters/line types
-#update(test2) # to fix
-par(op)
-detach(airquality)
-}
-
 }
 \author{
 A. Jonathan R. Godfrey
