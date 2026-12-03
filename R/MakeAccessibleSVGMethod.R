@@ -1,13 +1,24 @@
-
 #' @export
-MakeAccessibleSVG <- function(x, file = paste0(deparse(substitute(x)), "-SVG"), view = interactive(), cleanup = TRUE, ...) {
+MakeAccessibleSVG <- function(
+  x,
+  file = paste0(deparse(substitute(x)), "-SVG"),
+  view = interactive(),
+  cleanup = TRUE,
+  ...
+) {
   UseMethod("MakeAccessibleSVG")
 }
 
 #' @export MakeAccessibleSVG.default
 #' @exportS3Method MakeAccessibleSVG default
 MakeAccessibleSVG.default <-
-  function(x, file = paste0(deparse(substitute(x)), "-SVG"), view = interactive(), cleanup = TRUE, ...) {
+  function(
+    x,
+    file = paste0(deparse(substitute(x)), "-SVG"),
+    view = interactive(),
+    cleanup = TRUE,
+    ...
+  ) {
     svgfile <- SVGThis(x, paste0(file, ".svg"))
     xmlfile <- AddXML(x, paste0(file, ".xml"))
     BrowseSVG(file = file, view = view, ...)
@@ -27,7 +38,13 @@ MakeAccessibleSVG.histogram <- MakeAccessibleSVG.scatterplot <- MakeAccessibleSV
 #' @export MakeAccessibleSVG.tsplot
 #' @exportS3Method MakeAccessibleSVG tsplot
 MakeAccessibleSVG.tsplot <-
-  function(x, file = paste0(deparse(substitute(x)), "-SVG"), view = interactive(), cleanup = TRUE, ...) {
+  function(
+    x,
+    file = paste0(deparse(substitute(x)), "-SVG"),
+    view = interactive(),
+    cleanup = TRUE,
+    ...
+  ) {
     svgfile <- SVGThis(x, paste0(file, ".svg"))
     if (x$Continuous) {
       .RewriteSVG.tsplot(x, paste0(file, ".svg"))
@@ -100,7 +117,14 @@ MakeAccessibleSVG.tsplot <-
 #' @export MakeAccessibleSVG.ggplot
 #' @exportS3Method MakeAccessibleSVG ggplot
 MakeAccessibleSVG.ggplot <-
-  function(x, file = paste0(deparse(substitute(x)), "-SVG"), view = interactive(), cleanup = TRUE, VI_and_Describe = TRUE, ...) {
+  function(
+    x,
+    file = paste0(deparse(substitute(x)), "-SVG"),
+    view = interactive(),
+    cleanup = TRUE,
+    VI_and_Describe = TRUE,
+    ...
+  ) {
     pdf(NULL) # create non-displaying graphics device for SVGThis and AddXML
     svgfile <- SVGThis(x, paste0(file, ".svg"), createDevice = FALSE)
     xmlfile <- AddXML(x, paste0(file, ".xml"))
@@ -111,7 +135,6 @@ MakeAccessibleSVG.ggplot <-
     } else {
       BrowseSVG(file = file, view = view, ...)
     }
-
 
     .SVGAndXMLMade()
 

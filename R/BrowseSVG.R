@@ -44,13 +44,21 @@
 #'
 #' @name BrowseSVG
 #' @export
-BrowseSVG <- function(file = "test", key = TRUE, footer = TRUE, view = interactive(), ggplot_object = NULL) {
+BrowseSVG <- function(
+  file = "test",
+  key = TRUE,
+  footer = TRUE,
+  view = interactive(),
+  ggplot_object = NULL
+) {
   # Required file for correct execution
   xmlFileName <- paste0(file, ".xml")
   svgFileName <- paste0(file, ".svg")
 
   if (!(file.exists(xmlFileName) && file.exists(svgFileName))) {
-    warning("You do not have both a svg and xml file in current wd. Please create these with SVGThis()/AddXML() or use MakeAccessibleSVG()")
+    warning(
+      "You do not have both a svg and xml file in current wd. Please create these with SVGThis()/AddXML() or use MakeAccessibleSVG()"
+    )
     return(invisible())
   }
 
@@ -89,7 +97,6 @@ BrowseSVG <- function(file = "test", key = TRUE, footer = TRUE, view = interacti
     VI.text <- Description <- NULL
   }
 
-
   # Whiskers prep and rendering
   data <- list(
     xml = xmlString,
@@ -102,7 +109,10 @@ BrowseSVG <- function(file = "test", key = TRUE, footer = TRUE, view = interacti
     vi = VI.text
   )
 
-  htmlTemplate <- system.file("whisker/SVG/template.html", package = "BrailleR") |>
+  htmlTemplate <- system.file(
+    "whisker/SVG/template.html",
+    package = "BrailleR"
+  ) |>
     readLines()
 
   renderedText <- whisker.render(htmlTemplate, data = data) |>

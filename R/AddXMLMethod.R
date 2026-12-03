@@ -81,24 +81,55 @@ AddXML.boxplot <- function(x, file) {
     YMax <- max(yValues)
   }
   if (x$horizontal) {
-    xSpeech <- paste("x axis", x$ExtraArgs$xlab, "ranges from", YMin, "to", YMax)
+    xSpeech <- paste(
+      "x axis",
+      x$ExtraArgs$xlab,
+      "ranges from",
+      YMin,
+      "to",
+      YMax
+    )
     ySpeech <- paste("y axis with values", paste(yValues, collapse = ", "))
   } else {
     xSpeech <- paste("x axis with values", paste(xValues, collapse = ", "))
-    ySpeech <- paste("y axis", x$ExtraArgs$ylab, "ranges from", YMin, "to", YMax)
+    ySpeech <- paste(
+      "y axis",
+      x$ExtraArgs$ylab,
+      "ranges from",
+      YMin,
+      "to",
+      YMax
+    )
   }
 
+  xAxis <- .AddXMLAddAxis(
+    annotations,
+    axis = "x",
+    label = x$ExtraArgs$xlab,
+    values = xValues,
+    speechLong = xSpeech
+  )
 
-  xAxis <- .AddXMLAddAxis(annotations, axis = "x", label = x$ExtraArgs$xlab, values = xValues, speechLong = xSpeech)
-
-  yAxis <- .AddXMLAddAxis(annotations, axis = "y", label = x$ExtraArgs$ylab, values = yValues, speechLong = ySpeech)
+  yAxis <- .AddXMLAddAxis(
+    annotations,
+    axis = "y",
+    label = x$ExtraArgs$ylab,
+    values = yValues,
+    speechLong = ySpeech
+  )
 
   center <- .AddXMLAddBoxplotCenter(annotations, boxplot = x)
 
-  chart <- .AddXMLAddChart(annotations,
+  chart <- .AddXMLAddChart(
+    annotations,
     type = "BoxPlot",
     speech = paste(x$Boxplots, "for", x$ExtraArgs$main),
-    speech2 = paste(x$Boxplots, "for", x$ExtraArgs$xlab, paste(x$names, collapse = ", ")),
+    speech2 = paste(
+      x$Boxplots,
+      "for",
+      x$ExtraArgs$xlab,
+      paste(x$names, collapse = ", ")
+    ),
     children = list(title, xAxis, yAxis, center)
   )
   .AddXMLAddComponents(chart, list(title, xAxis, yAxis, center))
@@ -162,7 +193,8 @@ AddXML.ggplot <- function(x, file) {
     ".1"
   )
 
-  xAxis <- .AddXMLAddAxis(annotations,
+  xAxis <- .AddXMLAddAxis(
+    annotations,
     axis = "x",
     label = xs$xaxis$xlabel,
     values = xs$xaxis$xticklabels,
@@ -185,7 +217,8 @@ AddXML.ggplot <- function(x, file) {
     )$name,
     ".1"
   )
-  yAxis <- .AddXMLAddAxis(annotations,
+  yAxis <- .AddXMLAddAxis(
+    annotations,
     axis = "y",
     label = xs$yaxis$ylabel,
     values = xs$yaxis$yticklabels,
@@ -197,9 +230,11 @@ AddXML.ggplot <- function(x, file) {
   if (xs$npanels == 1) {
     for (layerNum in 1:xs$nlayers) {
       layerGroupID <- paste("center", 1, layerNum, sep = "-")
-      layerAnnotation <- .AddXMLAddAnnotation(annotations,
+      layerAnnotation <- .AddXMLAddAnnotation(
+        annotations,
         position = 3 + layerNum,
-        id = layerGroupID, kind = "grouped"
+        id = layerGroupID,
+        kind = "grouped"
       )
 
       layerStruct <- xs$panels[[1]]$panellayers[[layerNum]]
@@ -223,7 +258,8 @@ AddXML.ggplot <- function(x, file) {
     }
   }
   # Else, should warn about not handling faceted charts -- or else handle them!
-  chart <- .AddXMLAddChart(annotations,
+  chart <- .AddXMLAddChart(
+    annotations,
     type = "Chart",
     speech = paste(
       ifelse(
@@ -231,8 +267,10 @@ AddXML.ggplot <- function(x, file) {
         "Chart",
         paste("Chart with title ", xs$title)
       ),
-      " with x-axis ", xs$xaxis$xlabel,
-      " and y-axis ", xs$yaxis$ylabel
+      " with x-axis ",
+      xs$xaxis$xlabel,
+      " and y-axis ",
+      xs$yaxis$ylabel
     ),
     # Currently speech2 is same as speech
     speech2 = paste(
@@ -241,8 +279,10 @@ AddXML.ggplot <- function(x, file) {
         "Chart",
         paste("Chart with title ", xs$title)
       ),
-      " with x-axis ", xs$xaxis$xlabel,
-      " and y-axis ", xs$yaxis$ylabel
+      " with x-axis ",
+      xs$xaxis$xlabel,
+      " and y-axis ",
+      xs$yaxis$ylabel
     ),
     children = components
   )
@@ -264,8 +304,11 @@ AddXML.histogram <- function(x, file) {
 
   xValues <- x$xTicks
   XMax <- max(x$breaks, x$xTicks)
-  xAxis <- .AddXMLAddAxis(annotations,
-    axis = "x", label = x$ExtraArgs$xlab, values = xValues,
+  xAxis <- .AddXMLAddAxis(
+    annotations,
+    axis = "x",
+    label = x$ExtraArgs$xlab,
+    values = xValues,
     speechLong = paste("x axis", x$ExtraArgs$xlab, "ranges from 0 to", XMax)
   )
 
@@ -274,24 +317,43 @@ AddXML.histogram <- function(x, file) {
     AboveY[i] <- length(x$counts[x$counts > x$yTicks[i]])
   }
   yValues <- x$yTicks
-  DetYValues <- paste(AboveY, "of the", x$NBars, "bars exceed the", x$ExtraArgs$ylab, x$yTicks)
+  DetYValues <- paste(
+    AboveY,
+    "of the",
+    x$NBars,
+    "bars exceed the",
+    x$ExtraArgs$ylab,
+    x$yTicks
+  )
   YMax <- max(x$counts, x$yTicks)
-  yAxis <- .AddXMLAddAxis(annotations,
-    axis = "y", label = x$ExtraArgs$ylab,
-    values = yValues, detailedValues = DetYValues,
+  yAxis <- .AddXMLAddAxis(
+    annotations,
+    axis = "y",
+    label = x$ExtraArgs$ylab,
+    values = yValues,
+    detailedValues = DetYValues,
     speechLong = paste("y axis", x$ExtraArgs$ylab, "ranges from 0 to", YMax)
   )
 
   center <- .AddXMLAddHistogramCenter(annotations, hist = x)
 
-  chart <- .AddXMLAddChart(annotations,
+  chart <- .AddXMLAddChart(
+    annotations,
     type = "Histogram",
     speech = paste("Histogram of", x$ExtraArgs$xlab),
     speech2 = paste(
-      "Histogram showing ", x$NBars, "bars for ",
-      x$ExtraArgs$xlab, "over the range", min(x$breaks),
-      "to", max(x$breaks), "and", x$ExtraArgs$ylab,
-      "from 0 to", max(x$counts)
+      "Histogram showing ",
+      x$NBars,
+      "bars for ",
+      x$ExtraArgs$xlab,
+      "over the range",
+      min(x$breaks),
+      "to",
+      max(x$breaks),
+      "and",
+      x$ExtraArgs$ylab,
+      "from 0 to",
+      max(x$counts)
     ), # must allow for density
     children = list(title, xAxis, yAxis, center)
   )
@@ -316,8 +378,17 @@ AddXML.scatterplot <- function(x, file) {
   XMax <- max(x$xTicks)
   xAxis <- .AddXMLAddAxis(
     annotations,
-    axis = "x", label = x$ExtraArgs$xlab, values = xValues,
-    speechLong = paste("x axis", x$ExtraArgs$xlab, "ranges from", XMin, "to", XMax)
+    axis = "x",
+    label = x$ExtraArgs$xlab,
+    values = xValues,
+    speechLong = paste(
+      "x axis",
+      x$ExtraArgs$xlab,
+      "ranges from",
+      XMin,
+      "to",
+      XMax
+    )
   )
 
   yValues <- x$yTicks
@@ -325,21 +396,39 @@ AddXML.scatterplot <- function(x, file) {
   YMax <- max(x$yTicks)
   yAxis <- .AddXMLAddAxis(
     annotations,
-    axis = "y", label = x$ExtraArgs$ylab, values = yValues,
-    speechLong = paste("y axis", x$ExtraArgs$ylab, "ranges from", YMin, "to", YMax)
+    axis = "y",
+    label = x$ExtraArgs$ylab,
+    values = yValues,
+    speechLong = paste(
+      "y axis",
+      x$ExtraArgs$ylab,
+      "ranges from",
+      YMin,
+      "to",
+      YMax
+    )
   )
 
   ## now to add the other content related bits
   center <- .AddXMLAddScatterCenter(annotations, sp = x)
 
-  chart <- .AddXMLAddChart(annotations,
+  chart <- .AddXMLAddChart(
+    annotations,
     type = "ScatterPlot",
     speech = paste("Scatter plot of", x$ExtraArgs$ylab),
     speech2 = paste(
       "Scatter plot showing ",
-      x$ExtraArgs$ylab, "over the range", YMin,
-      "to", YMax, "for", x$ExtraArgs$ylab,
-      "which ranges from", XMin, "to", XMax
+      x$ExtraArgs$ylab,
+      "over the range",
+      YMin,
+      "to",
+      YMax,
+      "for",
+      x$ExtraArgs$ylab,
+      "which ranges from",
+      XMin,
+      "to",
+      XMax
     ),
     children = list(title, xAxis, yAxis, center)
   )
@@ -364,8 +453,17 @@ AddXML.tsplot <- function(x, file) {
   XMax <- max(x$xTicks)
   xAxis <- .AddXMLAddAxis(
     annotations,
-    axis = "x", label = x$ExtraArgs$xlab, values = xValues,
-    speechLong = paste("x axis", x$ExtraArgs$xlab, "ranges from", XMin, "to", XMax)
+    axis = "x",
+    label = x$ExtraArgs$xlab,
+    values = xValues,
+    speechLong = paste(
+      "x axis",
+      x$ExtraArgs$xlab,
+      "ranges from",
+      XMin,
+      "to",
+      XMax
+    )
   )
 
   yValues <- x$yTicks
@@ -373,21 +471,39 @@ AddXML.tsplot <- function(x, file) {
   YMax <- max(x$yTicks)
   yAxis <- .AddXMLAddAxis(
     annotations,
-    axis = "x", label = x$ExtraArgs$ylab, values = yValues,
-    speechLong = paste("y axis", x$ExtraArgs$ylab, "ranges from", YMin, "to", YMax)
+    axis = "x",
+    label = x$ExtraArgs$ylab,
+    values = yValues,
+    speechLong = paste(
+      "y axis",
+      x$ExtraArgs$ylab,
+      "ranges from",
+      YMin,
+      "to",
+      YMax
+    )
   )
 
   ## now to add the other content related bits
   center <- .AddXMLAddTimeseriesCenter(annotations, ts = x)
 
-  chart <- .AddXMLAddChart(annotations,
+  chart <- .AddXMLAddChart(
+    annotations,
     type = "TimeSeriesPlot",
     speech = paste("Time series plot of", x$ExtraArgs$ylab),
     speech2 = paste(
       "Time series plot showing ",
-      x$ExtraArgs$ylab, "over the range", YMin,
-      "to", YMax, "for", x$ExtraArgs$ylab,
-      "which ranges from", XMin, "to", XMax
+      x$ExtraArgs$ylab,
+      "over the range",
+      YMin,
+      "to",
+      YMax,
+      "for",
+      x$ExtraArgs$ylab,
+      "which ranges from",
+      XMin,
+      "to",
+      XMax
     ),
     children = list(title, xAxis, yAxis, center)
   )

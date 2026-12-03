@@ -1,15 +1,15 @@
 #' @export
-MyBrailleR = function(){
-      if (interactive()) {
-        if (.Platform$OS.type == "windows") {
-          browseURL(getOption("BrailleR.Folder"))
-        } else {
-          .WindowsOnly()
-        }
-      } else {
-        .InteractiveOnly()
-      }
-return(invisible(NULL))
+MyBrailleR <- function() {
+  if (interactive()) {
+    if (.Platform$OS.type == "windows") {
+      browseURL(getOption("BrailleR.Folder"))
+    } else {
+      .WindowsOnly()
+    }
+  } else {
+    .InteractiveOnly()
+  }
+  return(invisible(NULL))
 }
 
 #' @title Open standard Windows tools quickly
@@ -30,47 +30,45 @@ return(invisible(NULL))
 #' @rdname notepad
 #' @aliases notepad Explorer explorer cmd CMD
 #' @export Notepad notepad
-Notepad = notepad = function(file=""){
-      if (interactive()) {
-        if (.Platform$OS.type == "windows") {
-shell(paste('notepad', file), wait=FALSE)
-        } else {
-          .WindowsOnly()
-        }
-      } else {
-        .InteractiveOnly()
-      }
-return(invisible(NULL))
+Notepad <- notepad <- function(file = "") {
+  if (interactive()) {
+    if (.Platform$OS.type == "windows") {
+      shell(paste('notepad', file), wait = FALSE)
+    } else {
+      .WindowsOnly()
+    }
+  } else {
+    .InteractiveOnly()
+  }
+  return(invisible(NULL))
 }
 
 
-
 #' @export Explorer explorer
-Explorer = explorer = function(){
-      if (interactive()) {
-        if (.Platform$OS.type == "windows") {
-shell('explorer "."', wait=FALSE)
-        } else {
-          .WindowsOnly()
-        }
-      } else {
-        .InteractiveOnly()
-      }
-return(invisible(NULL))
+Explorer <- explorer <- function() {
+  if (interactive()) {
+    if (.Platform$OS.type == "windows") {
+      shell('explorer "."', wait = FALSE)
+    } else {
+      .WindowsOnly()
+    }
+  } else {
+    .InteractiveOnly()
+  }
+  return(invisible(NULL))
 }
 
 
 #' @export CMD cmd
-CMD = cmd = function(){
-      if (interactive()) {
-        if (.Platform$OS.type == "windows") {
-shell('cmd', wait=FALSE)
-        } else {
-          .WindowsOnly()
-        }
-      } else {
-        .InteractiveOnly()
-      }
-return(invisible(NULL))
+CMD <- cmd <- function() {
+  if (interactive()) {
+    if (.Platform$OS.type == "windows") {
+      shell('cmd', wait = FALSE)
+    } else {
+      .WindowsOnly()
+    }
+  } else {
+    .InteractiveOnly()
+  }
+  return(invisible(NULL))
 }
-

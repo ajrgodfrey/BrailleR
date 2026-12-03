@@ -2,7 +2,6 @@
 #' the xml and svg then putting it togather. It is only for functions that are
 #' used by both the svg and xml pathways
 
-
 #' Search graphic for ID of Geom
 #' This can be used by the AddXML function as well as SVG functions to know how to
 #' modify and create the XML / svg. These IDs are the link that is between the XML and the SVG
@@ -27,10 +26,17 @@
     return()
   }
 
-  geomGrobs <- grid.grep(gPath("panel", "panel-1", thisLayerIDBase), grep = TRUE, global = TRUE) |>
-    Filter(function(element) {
-      element$n == 4
-    }, x = _)
+  geomGrobs <- grid.grep(
+    gPath("panel", "panel-1", thisLayerIDBase),
+    grep = TRUE,
+    global = TRUE
+  ) |>
+    Filter(
+      function(element) {
+        element$n == 4
+      },
+      x = _
+    )
 
   numberOfPreviousMatches <- if (layer == 1) {
     # No previous matches if this is the first layer
@@ -95,7 +101,8 @@
   nSections <- 5
   pointsSplit <- split(
     dataToBeSplit,
-    cut(seq_along(dataToBeSplit),
+    cut(
+      seq_along(dataToBeSplit),
       nSections,
       labels = FALSE,
       include.lowest = TRUE

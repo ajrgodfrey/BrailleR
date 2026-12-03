@@ -1,5 +1,3 @@
-
-
 #' @title Create a standard time series plot with a few extra elements added to the output object
 #'
 #' @description This function has been deprecated. This function is a wrapper to the standard `plott()` function in the \pkg{graphics} package. It is tailored to generating a time series plot, and adds detail to the stored object so that a better text description can be formulated using the `VI()` method in the \pkg{BrailleR} package. The function will become redundant once all other \pkg{BrailleR} functionality is working well with ggplot style graphics.
@@ -44,66 +42,95 @@
 NULL
 
 #' @export
-TimeSeriesPlot = function(.data, x, time=NULL, base=FALSE, ...){
+TimeSeriesPlot <- function(.data, x, time = NULL, base = FALSE, ...) {
   .Deprecated(
     msg = "TSPlot() is deprecated and will be removed in a future release. Please use ggplot() instead."
   )
-  Out = list()
-  MC = match.call(expand.dots = TRUE)
-  if(base){
-    Out = list(x=as.ts(x))
-    MC$ylab= ifelse(is.null(MC$ylab), as.character(MC$x), MC$ylab)
+  Out <- list()
+  MC <- match.call(expand.dots = TRUE)
+  if (base) {
+    Out <- list(x = as.ts(x))
+    MC$ylab <- ifelse(is.null(MC$ylab), as.character(MC$x), MC$ylab)
     MC[[1L]] <- quote(graphics::plot)
     MC$x <- Out$x
-    
-    Out$graph <- eval(MC, envir=parent.frame())
-    
-    Out$par = par()
-    class(Out) = "tsplot"
-    if (length(MC$main) > 0) Out$main = as.character(MC$main) else {Out$main = ""}
-    if (length(MC$sub) > 0) Out$sub = as.character(MC$sub)
-    if (length(MC$xlab) > 0) Out$xlab = as.character(MC$xlab) else {Out$xlab = "Time"}
-    if (length(MC$ylab) > 0) Out$ylab = as.character(MC$ylab)
-    Out=Augment(Out)
-  }
-  else{ ## do it in ggplot2
-    MC$ylab = ifelse(is.null(MC$ylab), tail(strsplit(as.character(MC$x), "$"),n=1), MC$ylab)
-    if (length(MC$sub) > 0) Out$sub = as.character(MC$sub)
-    if (length(MC$xlab) > 0) Out$xlab = as.character(MC$xlab) else {Out$xlab = "Time"}
-    if (length(MC$ylab) > 0) Out$ylab = as.character(MC$ylab)
-    if (length(MC$main) > 0) Out$main = as.character(MC$main)
-    
+
+    Out$graph <- eval(MC, envir = parent.frame())
+
+    Out$par <- par()
+    class(Out) <- "tsplot"
+    if (length(MC$main) > 0) {
+      Out$main <- as.character(MC$main)
+    } else {
+      Out$main <- ""
+    }
+    if (length(MC$sub) > 0) {
+      Out$sub <- as.character(MC$sub)
+    }
+    if (length(MC$xlab) > 0) {
+      Out$xlab <- as.character(MC$xlab)
+    } else {
+      Out$xlab <- "Time"
+    }
+    if (length(MC$ylab) > 0) {
+      Out$ylab <- as.character(MC$ylab)
+    }
+    Out <- Augment(Out)
+  } else {
+    ## do it in ggplot2
+    MC$ylab <- ifelse(
+      is.null(MC$ylab),
+      tail(strsplit(as.character(MC$x), "$"), n = 1),
+      MC$ylab
+    )
+    if (length(MC$sub) > 0) {
+      Out$sub <- as.character(MC$sub)
+    }
+    if (length(MC$xlab) > 0) {
+      Out$xlab <- as.character(MC$xlab)
+    } else {
+      Out$xlab <- "Time"
+    }
+    if (length(MC$ylab) > 0) {
+      Out$ylab <- as.character(MC$ylab)
+    }
+    if (length(MC$main) > 0) {
+      Out$main <- as.character(MC$main)
+    }
+
     #Special care has to be taken if it is a dataframe
     if (is.ts(.data)) {
       #Sort out data frame
-      .data = data.frame(Y=as.matrix(.data), date=time(.data))
-      time = .data$date
-      x = .data$Y
+      .data <- data.frame(Y = as.matrix(.data), date = time(.data))
+      time <- .data$date
+      x <- .data$Y
       #Get correct ylab
-      Out$ylab = ifelse(is.null(MC$ylab[[1]]), deparse(MC$.data), MC$ylab)
+      Out$ylab <- ifelse(is.null(MC$ylab[[1]]), deparse(MC$.data), MC$ylab)
     } else if (!is.data.frame(.data)) {
-      x = .data
-      .data = data.frame(x=x)
+      x <- .data
+      .data <- data.frame(x = x)
     }
-    
-    if (is.null(time)) time = 1:length(x)
-    
-    Out = ggplot(.data, aes(y=x, x=time)) +
+
+    if (is.null(time)) {
+      time <- 1:length(x)
+    }
+
+    Out <- ggplot(.data, aes(y = x, x = time)) +
       geom_line() +
-      ylab(Out$ylab) + xlab(Out$xlab) +
-      labs(title=Out$main, subtitle=Out$sub)
-}
+      ylab(Out$ylab) +
+      xlab(Out$xlab) +
+      labs(title = Out$main, subtitle = Out$sub)
+  }
   return(invisible(Out))
 }
 
 #' @export plot.tsplot
 #' @exportS3Method plot tsplot
-plot.tsplot = function(x, ...){
-  x = .RemoveExtraGraphPars(x) # see ScatterPlot.R for this function
+plot.tsplot <- function(x, ...) {
+  x <- .RemoveExtraGraphPars(x) # see ScatterPlot.R for this function
   suppressWarnings(do.call(plot, x))
   return(invisible(x))
 }
 
 #' @export print.tsplot
 #' @exportS3Method print tsplot
-print.tsplot = plot.tsplot
+print.tsplot <- plot.tsplot

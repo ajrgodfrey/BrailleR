@@ -1,4 +1,3 @@
-
 #' @title Load a package by installing it if necessary
 #'
 #' @description It is easier to run a script if we know the packages will be installed if this additional step is necessary.
@@ -16,11 +15,21 @@
 #'
 #' @name Require
 #' @export
-Require = function(pkg){
-pkg = as.character(substitute(pkg))
-if(!suppressPackageStartupMessages(base::require(pkg, character.only=TRUE, warn.conflicts=FALSE))){
-utils::chooseCRANmirror(ind=1)
-utils::install.packages(pkg)
-}
-suppressPackageStartupMessages(base::require(pkg, character.only=TRUE, warn.conflicts=FALSE))
+Require <- function(pkg) {
+  pkg <- as.character(substitute(pkg))
+  if (
+    !suppressPackageStartupMessages(base::require(
+      pkg,
+      character.only = TRUE,
+      warn.conflicts = FALSE
+    ))
+  ) {
+    utils::chooseCRANmirror(ind = 1)
+    utils::install.packages(pkg)
+  }
+  suppressPackageStartupMessages(base::require(
+    pkg,
+    character.only = TRUE,
+    warn.conflicts = FALSE
+  ))
 }

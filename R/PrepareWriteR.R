@@ -3,20 +3,17 @@
 ## preparing for deprecation
 ## substituted with temporarily unavailable while testing the impact of removal
 
-PrepareWriteR =
-    function(Author = getOption("BrailleR.Author")) {
-      if (interactive()) {
-        if (.Platform$OS.type == "windows") {
-
-
-        } else {
-          .WindowsOnly()
-        }
-      } else {
-        .InteractiveOnly()
+PrepareWriteR <-
+  function(Author = getOption("BrailleR.Author")) {
+    if (interactive()) {
+      if (.Platform$OS.type == "windows") {} else {
+        .WindowsOnly()
       }
-      return(invisible(NULL))
+    } else {
+      .InteractiveOnly()
     }
+    return(invisible(NULL))
+  }
 
 
 #' @title Getting started with WriteR
@@ -48,8 +45,8 @@ PrepareWriteR =
 #' @rdname PrepareWriteR
 #' @aliases TestPython TestWX
 #' @export
-PrepareWriteR =
-    function(Author = getOption("BrailleR.Author")) {
-      .TempUnavailable()
-      return(invisible(NULL))
-}
+PrepareWriteR <-
+  function(Author = getOption("BrailleR.Author")) {
+    .TempUnavailable()
+    return(invisible(NULL))
+  }

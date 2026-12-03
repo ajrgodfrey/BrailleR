@@ -4,7 +4,10 @@
 ## Each object is rendered using the template of the same name
 ## found within the template file.  Partial templates can also
 ## be present in the template file and will be used if needed.
-.VItextify <- function(x, template = system.file("whisker/VIdefault.txt", package = "BrailleR")) {
+.VItextify <- function(
+  x,
+  template = system.file("whisker/VIdefault.txt", package = "BrailleR")
+) {
   temp <- read.csv(template, header = FALSE, as.is = TRUE)
   templates <- as.list(gsub("\n", "", temp[, 2]))
   names(templates) <- temp[, 1]
@@ -13,7 +16,11 @@
     if (is.null(x[[i]])) {
       result[[i]] <- character(0)
     } else {
-      render <- whisker::whisker.render(templates[names(x[i])], x[[i]], partials = templates)
+      render <- whisker::whisker.render(
+        templates[names(x[i])],
+        x[[i]],
+        partials = templates
+      )
       result[[i]] <- as.vector(strsplit(render, "<br>", fixed = TRUE)[[1]])
     }
   }
@@ -80,10 +87,14 @@
   for (paneli in 1:x$npanels) {
     # Othewise they're within the panels
     if (!is.null(x$panels[[paneli]]$xticklabels)) {
-      x$panels[[paneli]]$xtickitems <- .listifyVars(list(label = x$panels[[paneli]]$xticklabels))
+      x$panels[[paneli]]$xtickitems <- .listifyVars(list(
+        label = x$panels[[paneli]]$xticklabels
+      ))
     }
     if (!is.null(x$panels[[paneli]]$yticklabels)) {
-      x$panels[[paneli]]$ytickitems <- .listifyVars(list(label = x$panels[[paneli]]$yticklabels))
+      x$panels[[paneli]]$ytickitems <- .listifyVars(list(
+        label = x$panels[[paneli]]$yticklabels
+      ))
     }
     for (layeri in 1:x$nlayers) {
       layer <- x$panels[[paneli]]$panellayers[[layeri]]
@@ -97,7 +108,8 @@
         if (n > threshold) {
           layer$largecount <- TRUE
         } else {
-          if (layer$type == "line") { # Lines are special, items are within groups
+          if (layer$type == "line") {
+            # Lines are special, items are within groups
             for (i in 1:length(layer$lines)) {
               layer$lines[[i]]$linenum <- i
               npoints <- nrow(layer$lines[[i]]$scaledata)
@@ -105,7 +117,9 @@
               if (npoints > threshold) {
                 layer$lines[[i]]$largecount <- TRUE
               } else {
-                layer$lines[[i]]$items <- .listifyVars(layer$lines[[i]]$scaledata)
+                layer$lines[[i]]$items <- .listifyVars(
+                  layer$lines[[i]]$scaledata
+                )
               }
             }
           } else {
@@ -127,7 +141,8 @@
 # This code isn't efficient, but hopefully we aren't printing a huge number of points
 .listifyVars <- function(varlist) {
   itemlist <- list()
-  for (i in seq_along(varlist[[1]])) { # Assumes all varlists are the same length
+  for (i in seq_along(varlist[[1]])) {
+    # Assumes all varlists are the same length
     item <- list()
     for (j in seq_along(varlist)) {
       item$itemnum <- i
@@ -215,14 +230,28 @@ sort.VIgraph <- function(x, decreasing = FALSE, by = "x", ...) {
         return(x) # Return unchanged
       }
       df <- VIgg$panel[[i]]$panellayers[[j]]$scaledata
-      VIgg$panels[[i]]$panellayers[[j]] <- within(VIgg$panels[[i]]$panellayers[[j]], {
-        sortorder <- order(if (by == "x") scaledata$x else scaledata$y, decreasing = decreasing)
-        scaledata <- scaledata[sortorder, ]
-      })
+      VIgg$panels[[i]]$panellayers[[j]] <- within(
+        VIgg$panels[[i]]$panellayers[[j]],
+        {
+          sortorder <- order(
+            if (by == "x") scaledata$x else scaledata$y,
+            decreasing = decreasing
+          )
+          scaledata <- scaledata[sortorder, ]
+        }
+      )
     }
   }
-  text <- .VItextify(list(VIgg = .VIpreprocess(VIgg, x$threshold)), x$template)[[1]]
-  VIgraph <- list(VIgg = VIgg, text = text, threshold = x$threshold, template = x$template)
+  text <- .VItextify(
+    list(VIgg = .VIpreprocess(VIgg, x$threshold)),
+    x$template
+  )[[1]]
+  VIgraph <- list(
+    VIgg = VIgg,
+    text = text,
+    threshold = x$threshold,
+    template = x$template
+  )
   class(VIgraph) <- "VIgraph"
   return(VIgraph)
 }
@@ -235,7 +264,17 @@ grep <- function(pattern, x, ...) {
 
 #' @export grep.default
 #' @exportS3Method grep default
-grep.default <- function(pattern, x, ignore.case = FALSE, perl = FALSE, value = FALSE, fixed = FALSE, useBytes = FALSE, invert = FALSE, ...) {
+grep.default <- function(
+  pattern,
+  x,
+  ignore.case = FALSE,
+  perl = FALSE,
+  value = FALSE,
+  fixed = FALSE,
+  useBytes = FALSE,
+  invert = FALSE,
+  ...
+) {
   base::grep(pattern, x, ignore.case, perl, value, fixed, useBytes, invert)
 }
 
@@ -295,12 +334,24 @@ gsub <- function(pattern, replacement, x, ...) {
 #' @export gsub.default
 #' @exportS3Method gsub default
 gsub.default <-
-  function(pattern, replacement, x,
-           ignore.case = FALSE, perl = FALSE,
-           fixed = FALSE, useBytes = FALSE, ...) {
+  function(
+    pattern,
+    replacement,
+    x,
+    ignore.case = FALSE,
+    perl = FALSE,
+    fixed = FALSE,
+    useBytes = FALSE,
+    ...
+  ) {
     base::gsub(
-      pattern, replacement, x, ignore.case, perl,
-      fixed, useBytes
+      pattern,
+      replacement,
+      x,
+      ignore.case,
+      perl,
+      fixed,
+      useBytes
     )
   }
 
@@ -316,10 +367,24 @@ gsub.VIgraph <- function(pattern, replacement, x, ...) {
 # "is a set of 3 horizontal lines at 5, 7.5, 10")
 #' @export VI.ggplot
 #' @exportS3Method VI ggplot
-VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.file("whisker/VIdefault.txt", package = "BrailleR"), ...) {
+VI.ggplot <- function(
+  x,
+  Describe = FALSE,
+  threshold = 10,
+  template = system.file("whisker/VIdefault.txt", package = "BrailleR"),
+  ...
+) {
   VIstruct <- .VIstruct.ggplot(x)
-  text <- .VItextify(list(VIgg = .VIpreprocess(VIstruct, threshold)), template)[[1]]
-  VIgraph <- list(VIgg = VIstruct, text = text, threshold = threshold, template = template)
+  text <- .VItextify(
+    list(VIgg = .VIpreprocess(VIstruct, threshold)),
+    template
+  )[[1]]
+  VIgraph <- list(
+    VIgg = VIstruct,
+    text = text,
+    threshold = threshold,
+    template = template
+  )
   class(VIgraph) <- "VIgraph"
   return(VIgraph)
 }
@@ -350,7 +415,8 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
   annotations <- .VIlist(title = title, subtitle = subtitle, caption = caption)
   xlabel <- .getGGAxisLab(x, xbuild, "x")
   ylabel <- .getGGAxisLab(x, xbuild, "y")
-  if (!.getGGScaleFree(x, xbuild)) { # Can talk about axis ticks at top level unless scale_free
+  if (!.getGGScaleFree(x, xbuild)) {
+    # Can talk about axis ticks at top level unless scale_free
     samescale <- TRUE
     xticklabels <- .getGGTicks(x, xbuild, 1, "x")
     yticklabels <- .getGGTicks(x, xbuild, 1, "y")
@@ -359,17 +425,34 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
     xticklabels <- NULL
     yticklabels <- NULL
   }
-  xaxis <- .VIlist(xlabel = xlabel, xticklabels = xticklabels, samescale = samescale)
-  yaxis <- .VIlist(ylabel = ylabel, yticklabels = yticklabels, samescale = samescale)
+  xaxis <- .VIlist(
+    xlabel = xlabel,
+    xticklabels = xticklabels,
+    samescale = samescale
+  )
+  yaxis <- .VIlist(
+    ylabel = ylabel,
+    yticklabels = yticklabels,
+    samescale = samescale
+  )
   legends <- .buildLegends(x, xbuild)
   panels <- .buildPanels(x, xbuild)
   panelrows <- as.list(.getGGFacetRows(x, xbuild))
   panelcols <- as.list(.getGGFacetCols(x, xbuild))
   layerCount <- .getGGLayerCount(x, xbuild)
   VIstruct <- .VIlist(
-    annotations = annotations, xaxis = xaxis, yaxis = yaxis, legends = legends, panels = panels,
-    npanels = length(panels), nlayers = layerCount,
-    panelrows = panelrows, panelcols = panelcols, coord = coord, coordInformation = coordInformation, type = "ggplot"
+    annotations = annotations,
+    xaxis = xaxis,
+    yaxis = yaxis,
+    legends = legends,
+    panels = panels,
+    npanels = length(panels),
+    nlayers = layerCount,
+    panelrows = panelrows,
+    panelcols = panelcols,
+    coord = coord,
+    coordInformation = coordInformation,
+    type = "ggplot"
   )
   class(VIstruct) <- "VIstruct"
   return(VIstruct)
@@ -391,7 +474,10 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
     }
     scalediscrete <- if ("ScaleDiscrete" %in% class(scale)) TRUE
     hidden <- if (.isGuideHidden(x, xbuild, name)) TRUE
-    maplevels <- data.frame(col1 = scale$map(scale$range$range), stringsAsFactors = FALSE)
+    maplevels <- data.frame(
+      col1 = scale$map(scale$range$range),
+      stringsAsFactors = FALSE
+    )
     colnames(maplevels) <- name
     maplevels <- .convertAes(maplevels)
     maplevels <- maplevels[[name]]
@@ -400,9 +486,13 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       scalelevels <- scale$range$range
       scalemaps <- maplevels
       legend <- .VIlist(
-        aes = name, mapping = unname(mapping), scalediscrete = scalediscrete,
-        scalenlevels = scalenlevels, scalelevels = scalelevels,
-        scalemaps = scalemaps, hidden = hidden
+        aes = name,
+        mapping = unname(mapping),
+        scalediscrete = scalediscrete,
+        scalenlevels = scalenlevels,
+        scalelevels = scalelevels,
+        scalemaps = scalemaps,
+        hidden = hidden
       )
     } else {
       scalefrom <- scale$range$range[1]
@@ -410,9 +500,14 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       scalemapfrom <- maplevels[1]
       scalemapto <- maplevels[2]
       legend <- .VIlist(
-        aes = name, mapping = unname(mapping), scalediscrete = scalediscrete,
-        scalefrom = scalefrom, scaleto = scaleto,
-        scalemapfrom = scalemapfrom, scalemapto = scalemapto, hidden = hidden
+        aes = name,
+        mapping = unname(mapping),
+        scalediscrete = scalediscrete,
+        scalefrom = scalefrom,
+        scaleto = scaleto,
+        scalemapfrom = scalemapfrom,
+        scalemapto = scalemapto,
+        hidden = hidden
       )
     }
     legends[[i]] <- legend
@@ -424,7 +519,9 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
   f <- .getGGFacetLayout(x, xbuild)
   panels <- list()
   names <- colnames(f)
-  panelvars <- names[which(!names %in% c("PANEL", "ROW", "COL", "SCALE_X", "SCALE_Y"))]
+  panelvars <- names[which(
+    !names %in% c("PANEL", "ROW", "COL", "SCALE_X", "SCALE_Y")
+  )]
   for (i in seq_along(f$PANEL)) {
     panel <- list()
     panel[["panelnum"]] <- as.character(f$PANEL[i])
@@ -440,7 +537,10 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
     }
     vars <- list()
     for (j in seq_along(panelvars)) {
-      vars[[j]] <- list(varname = as.character(panelvars[j]), value = as.character(f[[i, panelvars[j]]]))
+      vars[[j]] <- list(
+        varname = as.character(panelvars[j]),
+        value = as.character(f[[i, panelvars[j]]])
+      )
     }
     panel[["vars"]] <- vars
     panel[["panellayers"]] <- .buildLayers(x, xbuild, i)
@@ -456,7 +556,8 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
     layeraes <- .getGGLayerAes(x, xbuild, layeri)
     layer <- .VIlist(layernum = layeri, layeraes = layeraes)
     layer$data <- .getGGPlotData(x, xbuild, layeri, panel)
-    if (length(layer$data$group) > 0 && max(layer$data$group) > 0) { # ungrouped data have group = -1
+    if (length(layer$data$group) > 0 && max(layer$data$group) > 0) {
+      # ungrouped data have group = -1
       ngroups <- length(unique(layer$data$group))
     } else {
       ngroups <- 1
@@ -470,7 +571,13 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       # as they won't be displayed
       cleandata <- layer$data[!is.na(layer$data$yintercept), ]
       layer$n <- nrow(cleandata)
-      map <- .mapDataValues(x, xbuild, list("yintercept"), panel, list(yintercept = cleandata$yintercept))
+      map <- .mapDataValues(
+        x,
+        xbuild,
+        list("yintercept"),
+        panel,
+        list(yintercept = cleandata$yintercept)
+      )
       if (!is.null(map$badTransform)) {
         layer$badtransform <- TRUE
         layer$transform <- map$badTransform
@@ -487,7 +594,10 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       cleandata <- layer$data[!is.na(layer$data$x) & !is.na(layer$data$y), ]
       layer$n <- nrow(cleandata)
       map <- .mapDataValues(
-        x, xbuild, list("x", "y"), panel,
+        x,
+        xbuild,
+        list("x", "y"),
+        panel,
         list(x = cleandata$x, y = cleandata$y)
       )
       if (!is.null(map$badTransform)) {
@@ -504,25 +614,27 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
           paste0("%")
       }
 
-
       # Check to see if the shape parameter has been set.
       if (is.null(cleandata$aes_params[["shape"]])) {
         # Make sure there is only one shape for all points
         # We know this is the default from the previous conditional
         if (length(unique(xbuild$data[[layeri]]$shape)) == 1) {
-          layer$defaultShape <- .convertAes(data.frame(shape = xbuild$data[[layeri]]$shape[1]))$shape[1]
+          layer$defaultShape <- .convertAes(data.frame(
+            shape = xbuild$data[[layeri]]$shape[1]
+          ))$shape[1]
         }
       }
       # Also report on any aesthetic variables that vary across the layer
       layer <- .addAesVars(x, xbuild, cleandata, layeri, layer, panel)
-
 
       # BAR
     } else if (layerClass == "GeomBar" | layerClass == "GeomCol") {
       layer$type <- "bar"
       # Discard bars that go outside the bounds of the plot,
       # as they won't be displayed
-      cleandata <- layer$data[!is.na(layer$data$xmin) & !is.na(layer$data$xmax), ]
+      cleandata <- layer$data[
+        !is.na(layer$data$xmin) & !is.na(layer$data$xmax),
+      ]
       # Recount rows
 
       # Whether the bar is vertical or horizontal
@@ -536,13 +648,24 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       # If bar width varies then we should report xmin and xmax instead
       if (layer$orientation == "vertical") {
         width <- cleandata$xmax - cleandata$xmin
-        valueList <- list(loc = cleandata$x, min = cleandata$ymin, max = cleandata$ymax)
+        valueList <- list(
+          loc = cleandata$x,
+          min = cleandata$ymin,
+          max = cleandata$ymax
+        )
       } else {
         width <- cleandata$ymax - cleandata$ymin
-        valueList <- list(loc = cleandata$y, min = cleandata$xmin, max = cleandata$xmax)
+        valueList <- list(
+          loc = cleandata$y,
+          min = cleandata$xmin,
+          max = cleandata$xmax
+        )
       }
       map <- .mapDataValues(
-        x, xbuild, list("loc", "min", "max"), panel,
+        x,
+        xbuild,
+        list("loc", "min", "max"),
+        panel,
         valueList
       )
 
@@ -553,11 +676,20 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       layer$scaledata <- map$value
 
       # Print out information of width of bar if they vary
-      if (max(width) - min(width) > .0001) { # allow for small rounding error
+      if (max(width) - min(width) > .0001) {
+        # allow for small rounding error
         if (layer$orientation == "vertical") {
-          layer$scaledata <- cbind(layer$scaledata, widthmin = cleandata$xmin, widthmin = cleandata$xmax)
+          layer$scaledata <- cbind(
+            layer$scaledata,
+            widthmin = cleandata$xmin,
+            widthmin = cleandata$xmax
+          )
         } else {
-          layer$scaledata <- cbind(layer$scaledata, widthmin = cleandata$ymin, widthmin = cleandata$ymax)
+          layer$scaledata <- cbind(
+            layer$scaledata,
+            widthmin = cleandata$ymin,
+            widthmin = cleandata$ymax
+          )
         }
         layer$varyingWidths <- T
       } else {
@@ -587,7 +719,13 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
         groupdata <- cleandata[cleandata$group == groupi, ]
         groupx <- groupdata$x
         groupy <- groupdata$y
-        map <- .mapDataValues(x, xbuild, list("x", "y"), panel, list(x = groupx, y = groupy))
+        map <- .mapDataValues(
+          x,
+          xbuild,
+          list("x", "y"),
+          panel,
+          list(x = groupx, y = groupy)
+        )
         if (!is.null(map$badTransform)) {
           layer$badtransform <- TRUE
           layer$transform <- map$badTransform
@@ -606,24 +744,35 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       cleandata <- layer$data # No need for cleaning since this data is already aggregated
       layer$n <- nrow(layer$data)
 
-
       # Deal with them either being horizontal or vertical
       flipped <- sum(cleandata$flipped_aes) == length(cleandata$flipped_aes)
       if (flipped) {
         map <- .mapDataValues(
-          x, xbuild, list("loc", "min", "lower", "middle", "upper", "max"), panel,
+          x,
+          xbuild,
+          list("loc", "min", "lower", "middle", "upper", "max"),
+          panel,
           list(
-            loc = cleandata$y, min = cleandata$xmin, lower = cleandata$xlower,
-            middle = cleandata$xmiddle, upper = cleandata$xupper,
+            loc = cleandata$y,
+            min = cleandata$xmin,
+            lower = cleandata$xlower,
+            middle = cleandata$xmiddle,
+            upper = cleandata$xupper,
             max = cleandata$xmax
           )
         )
       } else {
         map <- .mapDataValues(
-          x, xbuild, list("loc", "min", "lower", "middle", "upper", "max"), panel,
+          x,
+          xbuild,
+          list("loc", "min", "lower", "middle", "upper", "max"),
+          panel,
           list(
-            loc = cleandata$x, min = cleandata$ymin, lower = cleandata$lower,
-            middle = cleandata$middle, upper = cleandata$upper,
+            loc = cleandata$x,
+            min = cleandata$ymin,
+            lower = cleandata$lower,
+            middle = cleandata$middle,
+            upper = cleandata$upper,
             max = cleandata$ymax
           )
         )
@@ -643,8 +792,16 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       # https://codereview.stackexchange.com/questions/281708/calculate-number-of-max-and-min-outliers-from-data-frame/281730#281730
 
       middle <- if (flipped) cleandata$xmiddle else cleandata$middle
-      layer$scaledata[["minoutliers"]] <- mapply(function(x, y) sum(x < y), cleandata$outliers, middle)
-      layer$scaledata[["maxoutliers"]] <- mapply(function(x, y) sum(x > y), cleandata$outliers, middle)
+      layer$scaledata[["minoutliers"]] <- mapply(
+        function(x, y) sum(x < y),
+        cleandata$outliers,
+        middle
+      )
+      layer$scaledata[["maxoutliers"]] <- mapply(
+        function(x, y) sum(x > y),
+        cleandata$outliers,
+        middle
+      )
 
       # Also report on any aesthetic variables that vary across the layer
       layer <- .addAesVars(x, xbuild, cleandata, layeri, layer, panel)
@@ -666,7 +823,6 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
     } else if (layerClass == "GeomRibbon" | layerClass == "GeomArea") {
       layer$type <- "ribbon"
       data <- xbuild$data[[layeri]]
-
 
       # Width of the ribbon
       yMin <- data$ymin
@@ -727,7 +883,8 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
           lapply(function(.x) signif((.x / 2)))
       }
 
-      if (length(unique(centres)) == 1) { # Centre is constant
+      if (length(unique(centres)) == 1) {
+        # Centre is constant
         layer$constantcentre <- T
         centres <- centres[1]
       }
@@ -763,8 +920,12 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
 
       # Helper function to calculate the increase
       getIncrease <- function(max, min, dataRange) {
-        if (max < dataRange[2]) max <- dataRange[2]
-        if (min > dataRange[1]) min <- dataRange[1]
+        if (max < dataRange[2]) {
+          max <- dataRange[2]
+        }
+        if (min > dataRange[1]) {
+          min <- dataRange[1]
+        }
         dataSize <- (dataRange[2] - dataRange[1])
         if (dataSize == 0) {
           increase <- (max - min) / 0.1
@@ -786,7 +947,9 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       yLocations <- c("y", "ymin", "ymax", "yintercept")
       xLocations <- c("x", "xmin", "xmax", "xintercept")
       for (layerNum in 1:layerCount) {
-        if (layerNum == layeri) break
+        if (layerNum == layeri) {
+          break
+        }
         currentLayer <- xbuild$data[[layerNum]]
 
         # x min
@@ -826,13 +989,18 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
       for (axis in axises) {
         bound <- bounds[[axis]]
         if (!is.null(bound) && !is.null(dataRange[[axis]])) {
-          increase[axis] <- getIncrease(max(bound), min(bound), dataRange[[axis]])
+          increase[axis] <- getIncrease(
+            max(bound),
+            min(bound),
+            dataRange[[axis]]
+          )
         }
       }
 
       # Setup ready for moustache template
       if (!is.null(increase[["x"]]) && increase[["x"]] > 1) {
-        if (increase[["x"]] < 1.01) { # Format really small changes differently
+        if (increase[["x"]] < 1.01) {
+          # Format really small changes differently
           layer$xIncrease <- sprintf("%0.1f%%", (increase[["x"]] - 1) * 100)
         } else {
           layer$xIncrease <- sprintf("%0.0f%%", (increase[["x"]] - 1) * 100)
@@ -904,12 +1072,15 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
     value <- valuelist[[var]]
     scale <- .getGGScale(x, xbuild, var)
 
-    if (is.null(scale)) { # No scale found
+    if (is.null(scale)) {
+      # No scale found
       next
-    } else if (("ScaleDiscrete" %in% class(scale))) { # Try to map back to levels
+    } else if (("ScaleDiscrete" %in% class(scale))) {
+      # Try to map back to levels
       match <- match(value, scale$palette.cache)
       transformed[[var]] <- scale$range$range[match]
-    } else { # Continuous scale - We can't currently map these
+    } else {
+      # Continuous scale - We can't currently map these
       next
     }
   }
@@ -925,23 +1096,28 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
     value <- valuelist[[var]]
     scale <- .getGGPanelScale(x, xbuild, var, panel)
 
-    if (is.null(scale)) { # No scale - just return the stored value
+    if (is.null(scale)) {
+      # No scale - just return the stored value
       r <- value
-    } else if (("ScaleDiscrete" %in% class(scale))) { # Try to map back to levels
+    } else if (("ScaleDiscrete" %in% class(scale))) {
+      # Try to map back to levels
       map <- scale$range$range
       if (is.null(map)) {
         r <- value
       } else {
         mapping <- as.character(map[value])
-        if (length(mapping) != length(value)) { # Can happen with jittered data
+        if (length(mapping) != length(value)) {
+          # Can happen with jittered data
+          # Something's gone wrong - bail
           r <- value
-        } # Something's gone wrong - bail
-        else {
+        } else {
           r <- mapping
         }
       }
-    } else { # Continuous scale - try to undo any transform
-      if (is.null(scale$trans)) { # No transform
+    } else {
+      # Continuous scale - try to undo any transform
+      if (is.null(scale$trans)) {
+        # No transform
         r <- value
       } else if (is.null(scale$trans$inverse)) {
         badTransform <- scale$trans$name
@@ -961,26 +1137,57 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
 # Colours defined using roloc and related packages
 .convertAes <- function(values) {
   linetypes <- c(
-    "0" = "blank", "1" = "solid", "2" = "dashed",
-    "3" = "dotted", "4" = "dotdash", "5" = "longdash", "6" = "twodash"
+    "0" = "blank",
+    "1" = "solid",
+    "2" = "dashed",
+    "3" = "dotted",
+    "4" = "dotdash",
+    "5" = "longdash",
+    "6" = "twodash"
   )
   shapes <- c(
-    "open square", "open circle", "open triangle", "plus", "X", "open diamond", "downward triangle",
-    "boxed X", "star", "crossed diamond", "circled plus", "six-pointed star", "boxed plus",
-    "crossed circle", "boxed triangle", "solid square", "solid circle", "solid triangle",
-    "solid diamond", "big solid circle", "small solid circle", "fillable circle",
-    "fillable square", "fillable diamond", "fillable triangle", "fillable downward triangle"
+    "open square",
+    "open circle",
+    "open triangle",
+    "plus",
+    "X",
+    "open diamond",
+    "downward triangle",
+    "boxed X",
+    "star",
+    "crossed diamond",
+    "circled plus",
+    "six-pointed star",
+    "boxed plus",
+    "crossed circle",
+    "boxed triangle",
+    "solid square",
+    "solid circle",
+    "solid triangle",
+    "solid diamond",
+    "big solid circle",
+    "small solid circle",
+    "fillable circle",
+    "fillable square",
+    "fillable diamond",
+    "fillable triangle",
+    "fillable downward triangle"
   )
   c <- values
   for (col in seq_along(values)) {
     aes <- names(values)[col]
     if (aes == "linetype") {
-      c[, col] <- ifelse(values[[col]] %in% names(linetypes),
+      c[, col] <- ifelse(
+        values[[col]] %in% names(linetypes),
         linetypes[as.character(values[[col]])],
         c[, col]
       ) # If not found just return what we got
     } else if (aes == "shape") {
-      c[, col] <- ifelse(values[, col] %in% 1:25, shapes[values[, col] + 1], c[, col])
+      c[, col] <- ifelse(
+        values[, col] %in% 1:25,
+        shapes[values[, col] + 1],
+        c[, col]
+      )
     } else if (aes %in% c("colour", "fill")) {
       c[, col] <- colourName(values[, col], ISCCNBScolours)
     }
@@ -1001,7 +1208,10 @@ VI.ggplot <- function(x, Describe = FALSE, threshold = 10, template = system.fil
   ## Use unconverted aesthetics for reverse lookup of mappings
   ## groupdata[1,aesvars,drop=FALSE] rather than aesvals[1,,drop=FALSE]
   aesmap <- .mapAesDataValues(
-    x, xbuild, layeri, aesvars,
+    x,
+    xbuild,
+    layeri,
+    aesvars,
     groupdata[1, aesvars, drop = FALSE]
   )
   line[aesvars] <- aesvals

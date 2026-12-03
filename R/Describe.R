@@ -1,11 +1,13 @@
-
-
 # The heavy lifting of this function is done with these internal functions which
 # Interact with the mustache templates.
 
 # This method is somewhat inefficient as it will just get slower and slower as more templates are added.
 .readTxtCSV <- function(location) {
-  temp <- read.csv(system.file(paste0("whisker/", location), package = "BrailleR"), header = T, as.is = T)
+  temp <- read.csv(
+    system.file(paste0("whisker/", location), package = "BrailleR"),
+    header = T,
+    as.is = T
+  )
   sublists <- length(temp) > 2
   templates <- list()
   for (plot in 1:length(temp[, 1])) {
@@ -29,9 +31,18 @@
   generics <- .readTxtCSV("Describe/generics.txt")
 
   rendered <- list(
-    title = whisker::whisker.render(template = template[[name]]["title"], data = generics),
-    general = whisker::whisker.render(template = template[[name]]["general"], data = generics),
-    RHints = whisker::whisker.render(template = template[[name]]["RHints"], data = generics)
+    title = whisker::whisker.render(
+      template = template[[name]]["title"],
+      data = generics
+    ),
+    general = whisker::whisker.render(
+      template = template[[name]]["general"],
+      data = generics
+    ),
+    RHints = whisker::whisker.render(
+      template = template[[name]]["RHints"],
+      data = generics
+    )
   )
   class(rendered) <- "description"
   return(rendered)
@@ -47,7 +58,13 @@ Describe <-
 #' @exportS3Method print description
 print.description <-
   function(x, ...) {
-    template <- paste(readLines(system.file("whisker/Describe/Describedefault.txt", package = "BrailleR")), collapse = "\n")
+    template <- paste(
+      readLines(system.file(
+        "whisker/Describe/Describedefault.txt",
+        package = "BrailleR"
+      )),
+      collapse = "\n"
+    )
     output <- whisker::whisker.render(template, x)
     cat(output, "\n\n")
     return(invisible(x))
@@ -67,7 +84,9 @@ print.multiDescription <-
 #' @exportS3Method Describe default
 Describe.default <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
+    if (VI) {
+      VI(x)
+    }
     .renderDescription("default")
   }
 
@@ -75,7 +94,9 @@ Describe.default <-
 #' @exportS3Method Describe histogram
 Describe.histogram <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
+    if (VI) {
+      VI(x)
+    }
     .renderDescription("histogram")
   }
 
@@ -83,7 +104,9 @@ Describe.histogram <-
 #' @exportS3Method Describe scatterplot
 Describe.scatterplot <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
+    if (VI) {
+      VI(x)
+    }
     .renderDescription("scatterplot")
   }
 
@@ -91,7 +114,9 @@ Describe.scatterplot <-
 #' @exportS3Method Describe tsplot
 Describe.tsplot <-
   function(x, VI = FALSE, ...) {
-    if (VI) VI(x)
+    if (VI) {
+      VI(x)
+    }
     .renderDescription("tsplot")
   }
 
@@ -140,7 +165,9 @@ Describe.tsplot <-
 #' @exportS3Method Describe ggplot
 Describe.ggplot <-
   function(x, VI = FALSE, whichLayer = NULL, ...) {
-    if (VI) VI(x)
+    if (VI) {
+      VI(x)
+    }
     layers <- x$layers
 
     # Interactive version to find out which layers to print
@@ -178,9 +205,9 @@ Describe.ggplot <-
         \(desc) {
           nchar(desc$title) + nchar(desc$general) + nchar(desc$RHints) != 0
         }
-      ) |> unlist()
+      ) |>
+        unlist()
     ]
-
 
     # Output multiple descriptions
     if (length(descriptions) > 1) {
