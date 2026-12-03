@@ -1,9 +1,16 @@
-
-Require = function(pkg){
-pkg = as.character(substitute(pkg))
-if(!suppressPackageStartupMessages(base::require(pkg, character.only=TRUE, warn.conflicts=FALSE))){
-utils::chooseCRANmirror(ind=1)
-utils::install.packages(pkg)
-}
-suppressPackageStartupMessages(base::require(pkg, character.only=TRUE, warn.conflicts=FALSE))
+Require <- function(pkg) {
+  pkg <- as.character(substitute(pkg))
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    stop(
+      "Package \"",
+      pkg,
+      "\" is needed for this function. Please install it.",
+      call. = FALSE
+    )
+  }
+  suppressPackageStartupMessages(base::require(
+    pkg,
+    character.only = TRUE,
+    warn.conflicts = FALSE
+  ))
 }
