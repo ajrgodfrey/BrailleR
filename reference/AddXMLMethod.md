@@ -78,7 +78,7 @@ AddXML(simpleHist, file = "histogram.xml")
 
 # Close the current PDF graphic device
 dev.off()
-#> agg_record_1e2a2292baca 
+#> agg_record_1c0537100d75 
 #>                       2 
 
 #Cleaning up afterwards
