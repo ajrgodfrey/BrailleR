@@ -1,4 +1,4 @@
-# BrailleR (development version)
+# BrailleR 1.2.3
 - Function names now start with a capital letter. `txtStart()`, `txtOut()`,
   `txtStop()`, `txtComment()` and `txtSkip()` are now `TxtStart()`,
   `TxtOut()`, `TxtStop()`, `TxtComment()` and `TxtSkip()`, and `pdf2html()`
