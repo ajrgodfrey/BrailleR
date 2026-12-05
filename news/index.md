@@ -1,44 +1,47 @@
 # Changelog
 
-## BrailleR (development version)
+## BrailleR 1.2.3
 
-- Function names now start with a capital letter.
-  [`txtStart()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
-  [`txtOut()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
-  [`txtStop()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
-  [`txtComment()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
-  and
-  [`txtSkip()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
-  are now
-  [`TxtStart()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
-  [`TxtOut()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
-  [`TxtStop()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
-  [`TxtComment()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
-  and
-  [`TxtSkip()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
-  and
-  [`pdf2html()`](http://ajrgodfrey.github.io/BrailleR/reference/pdf2html.md)
-  is now
-  [`Pdf2HTML()`](http://ajrgodfrey.github.io/BrailleR/reference/pdf2html.md).
-  The old names still work.
-- Breaking change: the `ggplot_object` argument of
-  [`BrowseSVG()`](http://ajrgodfrey.github.io/BrailleR/reference/BrowseSVG.md)
-  is now `ggplotObject`. Code that calls
-  `BrowseSVG(ggplot_object = ...)` needs updating;
-  [`MakeAccessibleSVG()`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)
-  is unaffected.
-- Code is formatted with Air and uses `<-` for assignment.
+- re-wrote tests of VI on ggplot2 functions; specifically removed tests
+  using qplot() which is now deprecated.- - removed qplot.Rmd from
+  vignettes
 
 ## BrailleR 1.2.2
 
-Changes at Melbourne Hackathon - re-factored help pages to use Roxygen
-style (Michael) - fixed commented out code in examples (Rachel) - Sorted
-file writing in examples (Maliny) - added RHub and removed old style
-package checking (Di + Jonathan) making changes on CRAN submission
-rejection. - added don’t test” flag to five examples- removed don’t run
-from examples - ensured use of a temporary directory and/or file where
-possible. N.B. Some commands are designed with the express purpose of
-writing to the user’s working directory.
+Changes at Melbourne Hackathon - Function names now start with a capital
+letter.
+[`txtStart()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+[`txtOut()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+[`txtStop()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+[`txtComment()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
+and
+[`txtSkip()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
+are now
+[`TxtStart()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+[`TxtOut()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+[`TxtStop()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+[`TxtComment()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md)
+and
+[`TxtSkip()`](http://ajrgodfrey.github.io/BrailleR/reference/R2txtJG.md),
+and
+[`pdf2html()`](http://ajrgodfrey.github.io/BrailleR/reference/pdf2html.md)
+is now
+[`Pdf2HTML()`](http://ajrgodfrey.github.io/BrailleR/reference/pdf2html.md).
+The old names still work. - Breaking change: the `ggplot_object`
+argument of
+[`BrowseSVG()`](http://ajrgodfrey.github.io/BrailleR/reference/BrowseSVG.md)
+is now `ggplotObject`. Code that calls `BrowseSVG(ggplot_object = ...)`
+needs updating;
+[`MakeAccessibleSVG()`](http://ajrgodfrey.github.io/BrailleR/reference/MakeAccessibleSVGMethod.md)
+is unaffected. - Code is formatted with Air and uses `<-` for
+assignment. - re-factored help pages to use Roxygen style (Michael) -
+fixed commented out code in examples (Rachel) - Sorted file writing in
+examples (Maliny) - added RHub and removed old style package checking
+(Di + Jonathan) Changes prior to Melbourne Hackathon = making changes on
+CRAN submission rejection. - added don’t test” flag to five examples-
+removed don’t run from examples - ensured use of a temporary directory
+and/or file where possible. N.B. Some commands are designed with the
+express purpose of writing to the user’s working directory.
 
 ## BrailleR 1.2.1
 
