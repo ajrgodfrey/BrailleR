@@ -1,4 +1,10 @@
 # BrailleR 1.2.3
+
+- re-wrote tests of VI on ggplot2 functions; specifically removed tests using qplot() which is now deprecated.
+
+
+# BrailleR 1.2.2
+Changes at Melbourne Hackathon
 - Function names now start with a capital letter. `txtStart()`, `txtOut()`,
   `txtStop()`, `txtComment()` and `txtSkip()` are now `TxtStart()`,
   `TxtOut()`, `TxtStop()`, `TxtComment()` and `TxtSkip()`, and `pdf2html()`
@@ -7,14 +13,11 @@
   `ggplotObject`. Code that calls `BrowseSVG(ggplot_object = ...)` needs
   updating; `MakeAccessibleSVG()` is unaffected.
 - Code is formatted with Air and uses `<-` for assignment.
-
-# BrailleR 1.2.2
-Changes at Melbourne Hackathon
 - re-factored help pages to use Roxygen style (Michael)
 - fixed commented out code in examples (Rachel)
 - Sorted file writing in examples (Maliny)
 - added RHub and removed old style package checking (Di + Jonathan)
- making changes on CRAN submission rejection.
+Changes prior to Melbourne Hackathon = making changes on CRAN submission rejection.
 - added don't test" flag to five examples- removed don't run from examples
 - ensured use of a temporary directory and/or file where possible. N.B. Some commands are designed with the express purpose of writing to the user's working directory.
 
