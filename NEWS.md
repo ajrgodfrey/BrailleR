@@ -1,6 +1,6 @@
 # BrailleR 1.2.3
 
-- re-wrote tests of VI on ggplot2 functions; specifically removed tests using qplot() which is now deprecated.
+- re-wrote tests of VI on ggplot2 functions; specifically removed tests using qplot() which is now deprecated.- - removed qplot.Rmd from vignettes
 
 
 # BrailleR 1.2.2

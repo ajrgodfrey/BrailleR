@@ -14,7 +14,7 @@ articles:
     Various sets of example pages
   contents:
   - starts_with("Ex")
-  - qplot
+
 
 reference:
 - title: Explore Graphs
