@@ -1,5 +1,8 @@
 #' @export
 UseTemplateList <- function(newfile, fileList, find = NULL, replace = NULL) {
+
+    .MovingToPackageIsPlanned("NVDA")
+
   if (interactive()) {
     for (Template in fileList) {
       cat(

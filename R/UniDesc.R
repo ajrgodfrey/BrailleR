@@ -46,6 +46,9 @@ UniDesc <-
     View = getOption("BrailleR.View"),
     PValDigits = getOption("BrailleR.PValDigits")
   ) {
+
+    .MovingToPackageIsPlanned("NVDA")
+
     if (is.null(Response)) {
       if (length(ResponseName) == 0) {
         .NoResponse()

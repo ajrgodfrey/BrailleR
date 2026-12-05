@@ -42,6 +42,9 @@ OnePredictor <-
     View = getOption("BrailleR.View"),
     Modern = TRUE
   ) {
+
+    .MovingToPackageIsPlanned("NVDA")
+
     # Need to redefine the environment for VI.lm function
     VI.env <- environment(VI.lm)
     environment(VI.lm) <- environment()

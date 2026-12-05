@@ -43,6 +43,9 @@ OneFactor <-
     View = getOption("BrailleR.View"),
     Modern = TRUE
   ) {
+
+    .MovingToPackageIsPlanned("NVDA")
+
     if (length(Response) == 1) {
       if (is.character(Response)) {
         ResponseName <- Response

@@ -48,6 +48,9 @@ TwoFactors <-
     View = getOption("BrailleR.View"),
     Modern = TRUE
   ) {
+
+    .MovingToPackageIsPlanned("NVDA")
+
     # Check inputs are right form
     if (length(Response) == 1) {
       if (is.character(Response)) {

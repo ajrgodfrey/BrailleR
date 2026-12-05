@@ -29,7 +29,7 @@
 }
 
 .ExperimentalFunction <- function() {
-  warning("This function is purely experimental. Use it at your own risk.")
+  warning("This function is purely experimental. Use it at your own risk. It could be removed from BrailleR without notice.")
   return(invisible(NULL))
 }
 
@@ -58,6 +58,16 @@
 
 .InteractiveOnly <- function() {
   warning("This function is meant for use in interactive mode only.")
+  return(invisible(NULL))
+}
+
+.MovedToPackage <- function(pkg="NVDA") {
+  warning("This function has been removed from BrailleR and moved to the", pkg, "package.\nNo action has been taken.")
+  return(invisible(NULL))
+}
+
+.MovingToPackageIsPlanned <- function(pkg="NVDA") {
+  warning("Planning is underway to remove this function from BrailleR. It is not being updated.\nYou will need to use the", pkg, "package in future where this functionality is being more actively maintained.")
   return(invisible(NULL))
 }
 
