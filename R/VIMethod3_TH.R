@@ -211,7 +211,9 @@ print.VIgraph <- function(x, ...) {
 #'
 #' @examples
 #' if (require(ggplot2)) {
-#'     sort(VI(qplot(x=1:5, y=c(2,5,1,4,3))), decreasing=TRUE, by="y")
+#'     sort(VI(
+#'     ggplot(data.frame(x = 1:5, y = c(2, 5, 1, 4, 3)), aes(x = x, y = y)) +
+#'       geom_point()), decreasing=TRUE, by="y")
 #' }
 #'
 #' @name sort.VIgraph
@@ -319,8 +321,9 @@ grep.VIgraph <- function(pattern, x, ...) {
 #'
 #' @examples
 #' if (require(ggplot2)) {
-#'     grep("axis", VI(qplot(1,1)))
-#'     gsub("labels", "tick labels", VI(qplot(1,1)))
+#'     grep("axis", VI(ggplot() +
+#'       geom_point(aes(x = 1, y = 1))))
+#'     gsub("labels", "tick labels", VI(#'       geom_point(aes(x = 1, y = 1))))
 #' }
 #'
 #' @name grep.VIgraph
