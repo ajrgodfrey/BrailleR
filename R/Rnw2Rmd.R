@@ -33,6 +33,7 @@
 #' @aliases UseTemplate UseTemplateList
 #' @export
 Rnw2Rmd <- function(file) {
+  .ExperimentalFunction()
   if (interactive()) {
     FindReplace(file, "<<>>=", "```{r}")
     FindReplace(file, "<<", "```{r ")

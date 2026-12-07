@@ -1,6 +1,7 @@
 # to be named more helpfully
 #' @export
 wtf <- function() {
+  .ExperimentalFunction()
   recordedPlot <- recordPlot()
   Out <- summary(recordedPlot) #now pass each list element through a whisker template by using .VI_*() below
   for (Element in seq_along(names(Out))) {

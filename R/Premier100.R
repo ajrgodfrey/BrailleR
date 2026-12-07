@@ -40,6 +40,7 @@
 #' @export
 Premier100 <-
   function() {
+    .ExperimentalFunction()
     ChooseEmbosser("Premier100")
     SetPaperWidth(10, TRUE)
     SetPaperHeight(10, TRUE)
