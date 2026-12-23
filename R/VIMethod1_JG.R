@@ -263,7 +263,7 @@ VI.dotplot <-
 VI.histogram <-
   function(x, Describe = FALSE, ...) {
     cat(paste0(
-      'This is a histogram, with the title: ',
+      'This is a histogram, ',
       .GetGraphName(
         x,
         titlePreamble = "with the title:",
