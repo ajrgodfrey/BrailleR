@@ -80,6 +80,15 @@ Data values may be reported incorrectly.
 {{sep}}{{/items}}
 {{/largecount}}.<br>
 {{/typehline}}
+{{#typeabline}}
+{{n}} straight line{{#s}}s{{/s}}
+{{^largecount}} as follows:{{#items}}<br>Line with intercept {{intercept}} and slope {{slope}}
+{{#size}} with size {{size}}{{#sizemap}} which maps to {{sizelabel}} = {{sizemap}}{{/sizemap}},{{/size}}
+{{#linetype}} with line type {{linetype}}{{#linetypemap}} which maps to {{linetypelabel}} = {{linetypemap}}{{/linetypemap}},{{/linetype}}
+{{#colour}} with colour {{colour}}{{#colourmap}} which maps to {{colourlabel}} = {{colourmap}}{{/colourmap}}{{/colour}}
+{{sep}}{{/items}}
+{{/largecount}}.<br>
+{{/typeabline}}
 {{#typebar}}
 a bar chart with {{numberOfBars}} {{orientation}} bar{{#s}}s{{/s}}.<br>
 {{^largecount}}
