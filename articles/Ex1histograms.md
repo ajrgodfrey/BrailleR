@@ -18,7 +18,7 @@ distribution](Ex1histograms_files/figure-html/hist-1.png)
 
 A histogram of 1000 random values from a normal distribution
 
-    This is a histogram, with the title: with the title: Histogram of x
+    This is a histogram, with the title: Histogram of x
     "x" is marked on the x-axis.
     Tick marks for the x-axis are at: -3, -2, -1, 0, 1, 2, and 3 
     There are a total of 1000 elements for this variable.
@@ -165,7 +165,7 @@ example(hist)
 
     hist> # The VI() method then uses the extra information stored
     hist> VI(MyHist)
-    This is a histogram, with the title: with the title: Example histogram (BrailleR package)
+    This is a histogram, with the title: Example histogram (BrailleR package)
     "x" is marked on the x-axis.
     Tick marks for the x-axis are at: -3, -2, -1, 0, 1, 2, and 3 
     There are a total of 1000 elements for this variable.

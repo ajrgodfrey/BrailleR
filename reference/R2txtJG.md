@@ -167,7 +167,7 @@ TxtStart(tempfile())
 #> use TxtStop() to end.
 TxtComment('This is todays transcript')
 date()
-#> [1] "Sat Dec  5 04:14:02 2026"
+#> [1] "Fri Dec 25 05:29:46 2026"
 x <- rnorm(25)
 summary(x)
 #>     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
@@ -194,9 +194,9 @@ TxtSkip(?hist)
 hist(x)
 
 Sys.Date()
-#> [1] "2026-12-05"
+#> [1] "2026-12-25"
 Sys.time()
-#> [1] "2026-12-05 04:14:03 UTC"
+#> [1] "2026-12-25 05:29:46 UTC"
 TxtStop()
 setwd(oldwd)
 # }

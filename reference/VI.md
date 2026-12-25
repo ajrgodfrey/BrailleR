@@ -111,7 +111,7 @@ RandomX=rnorm(500)
 PlottedFig=hist(RandomX)
 
 VI(PlottedFig)
-#> This is a histogram, with the title: with the title: Histogram of RandomX
+#> This is a histogram, with the title: Histogram of RandomX
 #> "RandomX" is marked on the x-axis.
 #> Tick marks for the x-axis are at: -3, -2, -1, 0, 1, 2, and 3 
 #> There are a total of 500 elements for this variable.
