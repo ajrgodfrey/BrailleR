@@ -588,7 +588,21 @@ VI.ggplot <- function(
       layer$scaledata <- map$value
       # Also report on any aesthetic variables that vary across the layer
       layer <- .AddAesVars(x, xbuild, cleandata, layeri, layer, panel)
+      # ABLINE
+    } else if (layerClass == "GeomAbline") {
+      layer$type <- "abline"
+      # Only choose lines with finite intercept & slope
+      cleandata <- layer$data[
+        is.finite(layer$data$intercept) &
+        is.finite(layer$data$slope), 
+      ]
+      layer$n <- nrow(cleandata)
+      layer$scaledata <- data.frame(
+        intercept = cleandata$intercept,
+        slope = cleandata$slope
+      )
 
+      layer <- .AddAesVars(x, xbuild, cleandata, layeri, layer, panel)
       # POINT
     } else if (layerClass == "GeomPoint") {
       layer$type <- "point"
